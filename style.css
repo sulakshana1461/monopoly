@@ -166,6 +166,60 @@ h1, h2, h3, .font-display, .font-mono-num {
   animation: diceShake 0.35s infinite;
 }
 
+/* Floating non-blocking panels (Trade Hub, Incoming Trade, Auction) */
+.floating-panel {
+  box-shadow: 0 24px 55px rgba(0, 0, 0, 0.7), 0 0 0 1px rgba(255, 255, 255, 0.08);
+  transition: box-shadow 0.15s ease;
+}
+
+.floating-panel.minimized {
+  max-width: 440px !important;
+  align-self: flex-end;
+  margin-bottom: 8px;
+}
+
+.panel-drag-handle {
+  touch-action: none;
+}
+
+/* Player Roster Property Swatches */
+.prop-swatch {
+  height: 16px;
+  min-width: 16px;
+  padding: 0 4px;
+  border-radius: 3px;
+  border: 1.5px solid rgba(15, 23, 42, 0.85);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 9px;
+  font-weight: 800;
+  line-height: 1;
+  cursor: pointer;
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+
+.prop-swatch:hover {
+  transform: translateY(-1px) scale(1.08);
+  box-shadow: 0 0 0 1.5px #ffffff;
+  z-index: 5;
+}
+
+.prop-swatch.monopoly-swatch {
+  box-shadow: 0 0 0 1.5px #facc15;
+}
+
+.prop-swatch.mortgaged-swatch {
+  opacity: 0.55;
+  background-image: repeating-linear-gradient(
+    45deg,
+    rgba(0, 0, 0, 0.35),
+    rgba(0, 0, 0, 0.35) 3px,
+    transparent 3px,
+    transparent 6px
+  );
+}
+
 /* Custom Scrollbar */
 ::-webkit-scrollbar {
   width: 6px;
