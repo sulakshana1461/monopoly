@@ -16,7 +16,7 @@ const MY_FIREBASE_CONFIG = {
 };
 
 // ============================================================================
-// 1. CLASSIC 40-TILE MONOPOLY BOARD DEFINITION
+// 1. CLASSIC 40-TILE MONOPOLY BOARD DEFINITION (SRI LANKA EDITION)
 // ============================================================================
 const GROUP_COLORS = {
   brown:     { hex: '#8B4513', label: 'Brown Group',      text: '#ffffff', size: 2 },
@@ -32,46 +32,46 @@ const GROUP_COLORS = {
 };
 
 const BOARD_TILES = [
-  { id: 0,  name: 'START LINE',            type: 'go',      price: 0,   icon: '🏁', sub: 'Collect $200' },
-  { id: 1,  name: 'Rusty Alley',           type: 'prop',    group: 'brown',     price: 60,  houseCost: 50,  rent: [2, 10, 30, 90, 160, 250] },
-  { id: 2,  name: 'Karma Vault',           type: 'chest',   price: 0,   icon: '📦' },
-  { id: 3,  name: 'Cobble Lane',           type: 'prop',    group: 'brown',     price: 60,  houseCost: 50,  rent: [4, 20, 60, 180, 320, 450] },
-  { id: 4,  name: 'Income Audit Tax',      type: 'tax',     price: 200, icon: '💸', sub: 'Pay $200' },
-  { id: 5,  name: 'North Metro Line',      type: 'transit', group: 'transit',   price: 200, icon: '🚂', rent: [25, 50, 100, 200] },
-  { id: 6,  name: 'Breeze Avenue',         type: 'prop',    group: 'lightblue', price: 100, houseCost: 50,  rent: [6, 30, 90, 270, 400, 550] },
-  { id: 7,  name: 'Plot Twist',            type: 'chance',  price: 0,   icon: '❓' },
-  { id: 8,  name: 'Cloud Nine Rd',         type: 'prop',    group: 'lightblue', price: 100, houseCost: 50,  rent: [6, 30, 90, 270, 400, 550] },
-  { id: 9,  name: 'Skyline Terrace',       type: 'prop',    group: 'lightblue', price: 120, houseCost: 50,  rent: [8, 40, 100, 300, 450, 600] },
-  { id: 10, name: 'THE SLAMMER',           type: 'jail',    price: 0,   icon: '⛓️', sub: 'Just Visiting / In Jail' },
-  { id: 11, name: 'Neon Plaza',            type: 'prop',    group: 'pink',      price: 140, houseCost: 100, rent: [10, 50, 150, 450, 625, 750] },
-  { id: 12, name: 'GigaWatt Electric Co.', type: 'utility', group: 'utility',   price: 150, icon: '💡' },
-  { id: 13, name: 'Velvet Arcade',         type: 'prop',    group: 'pink',      price: 140, houseCost: 100, rent: [10, 50, 150, 450, 625, 750] },
-  { id: 14, name: 'Flamingo Blvd',         type: 'prop',    group: 'pink',      price: 160, houseCost: 100, rent: [12, 60, 180, 500, 700, 900] },
-  { id: 15, name: 'East Hyperloop',        type: 'transit', group: 'transit',   price: 200, icon: '🚂', rent: [25, 50, 100, 200] },
-  { id: 16, name: 'Amber Way',             type: 'prop',    group: 'orange',    price: 180, houseCost: 100, rent: [14, 70, 200, 550, 750, 950] },
-  { id: 17, name: 'Karma Vault',           type: 'chest',   price: 0,   icon: '📦' },
-  { id: 18, name: 'Tangerine Drive',       type: 'prop',    group: 'orange',    price: 180, houseCost: 100, rent: [14, 70, 200, 550, 750, 950] },
-  { id: 19, name: 'Sunburst Square',       type: 'prop',    group: 'orange',    price: 200, houseCost: 100, rent: [16, 80, 220, 600, 800, 1000] },
-  { id: 20, name: 'FREE LOUNGE',           type: 'parking', price: 0,   icon: '🚗', sub: 'Free Parking' },
-  { id: 21, name: 'Crimson Strand',        type: 'prop',    group: 'red',       price: 220, houseCost: 150, rent: [18, 90, 250, 700, 875, 1050] },
-  { id: 22, name: 'Plot Twist',            type: 'chance',  price: 0,   icon: '❓' },
-  { id: 23, name: 'Scarlet Cross',         type: 'prop',    group: 'red',       price: 220, houseCost: 150, rent: [18, 90, 250, 700, 875, 1050] },
-  { id: 24, name: 'Ruby Heights',          type: 'prop',    group: 'red',       price: 240, houseCost: 150, rent: [20, 100, 300, 750, 925, 1100] },
-  { id: 25, name: 'South Monorail',        type: 'transit', group: 'transit',   price: 200, icon: '🚂', rent: [25, 50, 100, 200] },
-  { id: 26, name: 'Lemon Drop St',         type: 'prop',    group: 'yellow',    price: 260, houseCost: 150, rent: [22, 110, 330, 800, 975, 1150] },
-  { id: 27, name: 'Gold Rush Ave',         type: 'prop',    group: 'yellow',    price: 260, houseCost: 150, rent: [22, 110, 330, 800, 975, 1150] },
-  { id: 28, name: 'HydroFlow Water Works', type: 'utility', group: 'utility',   price: 150, icon: '🚰' },
-  { id: 29, name: 'Sovereign Gardens',     type: 'prop',    group: 'yellow',    price: 280, houseCost: 150, rent: [24, 120, 360, 850, 1025, 1200] },
-  { id: 30, name: 'BUSTED!',               type: 'gotojail',price: 0,   icon: '🚓', sub: 'Go To Jail' },
-  { id: 31, name: 'Emerald Park',          type: 'prop',    group: 'green',     price: 300, houseCost: 200, rent: [26, 130, 390, 900, 1100, 1275] },
-  { id: 32, name: 'Jade Vista',            type: 'prop',    group: 'green',     price: 300, houseCost: 200, rent: [26, 130, 390, 900, 1100, 1275] },
-  { id: 33, name: 'Karma Vault',           type: 'chest',   price: 0,   icon: '📦' },
-  { id: 34, name: 'Forest Canopy Blvd',    type: 'prop',    group: 'green',     price: 320, houseCost: 200, rent: [28, 150, 450, 1000, 1200, 1400] },
-  { id: 35, name: 'West Maglev Station',   type: 'transit', group: 'transit',   price: 200, icon: '🚂', rent: [25, 50, 100, 200] },
-  { id: 36, name: 'Plot Twist',            type: 'chance',  price: 0,   icon: '❓' },
-  { id: 37, name: 'Sapphire Promenade',    type: 'prop',    group: 'darkblue',  price: 350, houseCost: 200, rent: [35, 175, 500, 1100, 1300, 1500] },
-  { id: 38, name: 'Luxury Tariff',         type: 'tax',     price: 100, icon: '💍', sub: 'Pay $100' },
-  { id: 39, name: 'Apex Citadel',          type: 'prop',    group: 'darkblue',  price: 400, houseCost: 200, rent: [50, 200, 600, 1400, 1700, 2000] }
+  { id: 0,  name: 'GO',                      type: 'go',      price: 0,   icon: '🏁', sub: 'Collect $200' },
+  { id: 1,  name: 'Padukka',                 type: 'prop',    group: 'brown',     price: 60,  houseCost: 50,  rent: [2, 10, 30, 90, 160, 250] },
+  { id: 2,  name: 'Community Chest',         type: 'chest',   price: 0,   icon: '📦' },
+  { id: 3,  name: 'Homagama',                type: 'prop',    group: 'brown',     price: 60,  houseCost: 50,  rent: [4, 20, 60, 180, 320, 450] },
+  { id: 4,  name: 'Income Tax',              type: 'tax',     price: 200, icon: '💸', sub: 'Pay $200' },
+  { id: 5,  name: 'Maradana Station',        type: 'transit', group: 'transit',   price: 200, icon: '🚂', rent: [25, 50, 100, 200] },
+  { id: 6,  name: 'Piliyandala',             type: 'prop',    group: 'lightblue', price: 100, houseCost: 50,  rent: [6, 30, 90, 270, 400, 550] },
+  { id: 7,  name: 'Chance',                  type: 'chance',  price: 0,   icon: '❓' },
+  { id: 8,  name: 'Maharagama',              type: 'prop',    group: 'lightblue', price: 100, houseCost: 50,  rent: [6, 30, 90, 270, 400, 550] },
+  { id: 9,  name: 'Kottawa',                 type: 'prop',    group: 'lightblue', price: 120, houseCost: 50,  rent: [8, 40, 100, 300, 450, 600] },
+  { id: 10, name: 'Jail',                    type: 'jail',    price: 0,   icon: '⛓️', sub: 'Just Visiting / In Jail' },
+  { id: 11, name: 'Moratuwa',                type: 'prop',    group: 'pink',      price: 140, houseCost: 100, rent: [10, 50, 150, 450, 625, 750] },
+  { id: 12, name: 'Kelanitissa Power Plant', type: 'utility', group: 'utility',   price: 150, icon: '💡' },
+  { id: 13, name: 'Dehiwala',                type: 'prop',    group: 'pink',      price: 140, houseCost: 100, rent: [10, 50, 150, 450, 625, 750] },
+  { id: 14, name: 'Battaramulla',            type: 'prop',    group: 'pink',      price: 160, houseCost: 100, rent: [12, 60, 180, 500, 700, 900] },
+  { id: 15, name: 'Colombo Fort Station',    type: 'transit', group: 'transit',   price: 200, icon: '🚂', rent: [25, 50, 100, 200] },
+  { id: 16, name: 'Kohuwala',                type: 'prop',    group: 'orange',    price: 180, houseCost: 100, rent: [14, 70, 200, 550, 750, 950] },
+  { id: 17, name: 'Community Chest',         type: 'chest',   price: 0,   icon: '📦' },
+  { id: 18, name: 'Nugegoda',                type: 'prop',    group: 'orange',    price: 180, houseCost: 100, rent: [14, 70, 200, 550, 750, 950] },
+  { id: 19, name: 'Rajagiriya',              type: 'prop',    group: 'orange',    price: 200, houseCost: 100, rent: [16, 80, 220, 600, 800, 1000] },
+  { id: 20, name: 'Free Parking',            type: 'parking', price: 0,   icon: '🚗', sub: 'Free Parking' },
+  { id: 21, name: 'Maradana',                type: 'prop',    group: 'red',       price: 220, houseCost: 150, rent: [18, 90, 250, 700, 875, 1050] },
+  { id: 22, name: 'Chance',                  type: 'chance',  price: 0,   icon: '❓' },
+  { id: 23, name: 'Borella',                 type: 'prop',    group: 'red',       price: 220, houseCost: 150, rent: [18, 90, 250, 700, 875, 1050] },
+  { id: 24, name: 'Bambalapitiya',           type: 'prop',    group: 'red',       price: 240, houseCost: 150, rent: [20, 100, 300, 750, 925, 1100] },
+  { id: 25, name: 'Bambalapitiya Station',   type: 'transit', group: 'transit',   price: 200, icon: '🚂', rent: [25, 50, 100, 200] },
+  { id: 26, name: 'Kollupitiya',             type: 'prop',    group: 'yellow',    price: 260, houseCost: 150, rent: [22, 110, 330, 800, 975, 1150] },
+  { id: 27, name: 'Havelock City',           type: 'prop',    group: 'yellow',    price: 260, houseCost: 150, rent: [22, 110, 330, 800, 975, 1150] },
+  { id: 28, name: 'Ambatale Water Works',    type: 'utility', group: 'utility',   price: 150, icon: '🚰' },
+  { id: 29, name: 'Colombo Fort',            type: 'prop',    group: 'yellow',    price: 280, houseCost: 150, rent: [24, 120, 360, 850, 1025, 1200] },
+  { id: 30, name: 'Go To Jail',              type: 'gotojail',price: 0,   icon: '🚓', sub: 'Go To Jail' },
+  { id: 31, name: 'Ward Place',              type: 'prop',    group: 'green',     price: 300, houseCost: 200, rent: [26, 130, 390, 900, 1100, 1275] },
+  { id: 32, name: 'Rosmead Place',           type: 'prop',    group: 'green',     price: 300, houseCost: 200, rent: [26, 130, 390, 900, 1100, 1275] },
+  { id: 33, name: 'Community Chest',         type: 'chest',   price: 0,   icon: '📦' },
+  { id: 34, name: 'Cinnamon Gardens',        type: 'prop',    group: 'green',     price: 320, houseCost: 200, rent: [28, 150, 450, 1000, 1200, 1400] },
+  { id: 35, name: 'Dehiwala Station',        type: 'transit', group: 'transit',   price: 200, icon: '🚂', rent: [25, 50, 100, 200] },
+  { id: 36, name: 'Chance',                  type: 'chance',  price: 0,   icon: '❓' },
+  { id: 37, name: 'Galle Face',              type: 'prop',    group: 'darkblue',  price: 350, houseCost: 200, rent: [35, 175, 500, 1100, 1300, 1500] },
+  { id: 38, name: 'Luxury Tax',              type: 'tax',     price: 100, icon: '💍', sub: 'Pay $100' },
+  { id: 39, name: 'Port City Marina',        type: 'prop',    group: 'darkblue',  price: 400, houseCost: 200, rent: [50, 200, 600, 1400, 1700, 2000] }
 ];
 
 const PLAYER_TOKENS = [
@@ -86,15 +86,15 @@ const PLAYER_TOKENS = [
 ];
 
 const PLOT_TWIST_CARDS = [
-  { title: 'Advance to Start Line', desc: 'Advance to START LINE (Collect $200).', action: 'move', target: 0 },
-  { title: 'Walk to Apex Citadel', desc: 'Advance directly to Apex Citadel.', action: 'move', target: 39 },
-  { title: 'Advance to Ruby Heights', desc: 'Advance to Ruby Heights. Collect $200 if you pass Start Line.', action: 'move', target: 24 },
-  { title: 'Take a Trip on North Metro', desc: 'Advance to North Metro Line. Collect $200 if you pass Start Line.', action: 'move', target: 5 },
-  { title: 'Advance to Neon Plaza', desc: 'Advance to Neon Plaza. Collect $200 if you pass Start Line.', action: 'move', target: 11 },
+  { title: 'Advance to GO', desc: 'Advance to GO (Collect $200).', action: 'move', target: 0 },
+  { title: 'Walk to Port City Marina', desc: 'Advance directly to Port City Marina.', action: 'move', target: 39 },
+  { title: 'Advance to Bambalapitiya', desc: 'Advance to Bambalapitiya. Collect $200 if you pass GO.', action: 'move', target: 24 },
+  { title: 'Take a Trip to Maradana Station', desc: 'Advance to Maradana Station. Collect $200 if you pass GO.', action: 'move', target: 5 },
+  { title: 'Advance to Moratuwa', desc: 'Advance to Moratuwa. Collect $200 if you pass GO.', action: 'move', target: 11 },
   { title: 'Bank Dividend', desc: 'Bank pays you a dividend of $50.', action: 'cash', amount: 50 },
   { title: 'Building Loan Matures', desc: 'Your building loan matures. Collect $150.', action: 'cash', amount: 150 },
-  { title: 'Get Out of Jail Free', desc: 'Get Out of The Slammer Free. Keep this card or trade it!', action: 'jailcard' },
-  { title: 'Go to Jail', desc: 'Go directly to The Slammer. Do not pass Start Line, do not collect $200.', action: 'gotojail' },
+  { title: 'Get Out of Jail Free', desc: 'Get Out of Jail Free. Keep this card or trade it!', action: 'jailcard' },
+  { title: 'Go to Jail', desc: 'Go directly to Jail. Do not pass GO, do not collect $200.', action: 'gotojail' },
   { title: 'Chairman of the Board', desc: 'You have been elected Chairman! Pay each player $50.', action: 'payeach', amount: 50 },
   { title: 'General Property Repairs', desc: 'Make general repairs on all your properties: Pay $25 per House and $100 per Hotel.', action: 'repairs', house: 25, hotel: 100 },
   { title: 'Speeding Fine', desc: 'Pay a speeding fine of $15.', action: 'cash', amount: -15 },
@@ -102,12 +102,12 @@ const PLOT_TWIST_CARDS = [
 ];
 
 const KARMA_VAULT_CARDS = [
-  { title: 'Advance to Start Line', desc: 'Advance to START LINE (Collect $200).', action: 'move', target: 0 },
+  { title: 'Advance to GO', desc: 'Advance to GO (Collect $200).', action: 'move', target: 0 },
   { title: 'Bank Error in Your Favor', desc: 'Collect $200 from the bank!', action: 'cash', amount: 200 },
   { title: 'Doctor Fee', desc: 'Pay medical fee of $50.', action: 'cash', amount: -50 },
   { title: 'Sale of Stock', desc: 'From sale of stock, you get $50.', action: 'cash', amount: 50 },
-  { title: 'Get Out of Jail Free', desc: 'Get Out of The Slammer Free. Keep or trade with other players!', action: 'jailcard' },
-  { title: 'Go to Jail', desc: 'Go directly to The Slammer. Do not pass Start Line.', action: 'gotojail' },
+  { title: 'Get Out of Jail Free', desc: 'Get Out of Jail Free. Keep or trade with other players!', action: 'jailcard' },
+  { title: 'Go to Jail', desc: 'Go directly to Jail. Do not pass GO.', action: 'gotojail' },
   { title: 'It Is Your Birthday!', desc: 'Collect $20 from every active player!', action: 'collecteach', amount: 20 },
   { title: 'Income Tax Refund', desc: 'Collect $20 tax refund.', action: 'cash', amount: 20 },
   { title: 'Second Prize in Contest', desc: 'Collect $10 prize money.', action: 'cash', amount: 10 },
@@ -162,6 +162,7 @@ function playSfx(type) {
 
 function showToast(msg, variant = 'emerald') {
   const container = document.getElementById('toastContainer');
+  if (!container) return;
   const colors = {
     emerald: 'bg-emerald-900 border-emerald-500 text-emerald-100',
     cyan:    'bg-sky-900 border-sky-500 text-sky-100',
@@ -179,13 +180,14 @@ function showToast(msg, variant = 'emerald') {
 }
 
 // ============================================================================
-// 3. DATABASE CONNECTION & TOP-RIGHT STATUS INDICATOR
+// 3. DATABASE CONNECTION, STATE & FLOATING PANEL HELPERS
 // ============================================================================
 const appId = typeof __app_id !== 'undefined' ? __app_id : 'copypoly-vibe-app';
 let db = null;
 let auth = null;
 let currentUser = null;
 let isCloudConnected = false;
+let hasReceivedFirstSnapshot = false;
 let dbDiagnosticMessage = "Checking database connection...";
 
 let myAccount = null;
@@ -196,8 +198,8 @@ let currentRoomId = null;
 let selectedInspectTileId = 39;
 let selectedPortfolioPlayerId = '__ALL__';
 let authMode = 'register';
-let selectedAuthToken = PLAYER_TOKENS[0].id;
 let isRollingAnim = false;
+let globalAuctionInterval = null;
 
 // Floating non-blocking panel states
 let tradeHubMinimized = false;
@@ -217,11 +219,10 @@ function makePanelDraggable(panelEl) {
   let startX = 0, startY = 0;
   let origTx = 0, origTy = 0;
 
-  const getCurrentTranslate = () => {
-    const tx = parseFloat(panelEl.dataset.tx || '0') || 0;
-    const ty = parseFloat(panelEl.dataset.ty || '0') || 0;
-    return { tx, ty };
-  };
+  const getCurrentTranslate = () => ({
+    tx: parseFloat(panelEl.dataset.tx || '0') || 0,
+    ty: parseFloat(panelEl.dataset.ty || '0') || 0
+  });
 
   const applyTranslate = (tx, ty) => {
     panelEl.dataset.tx = String(tx);
@@ -297,12 +298,14 @@ function setIncomingTradeMinimized(min) {
     panel.classList.add('minimized');
     resetPanelPosition(panel);
     if (txt) txt.textContent = 'Review';
-    if (btn) btn.querySelector('i').className = 'fa-solid fa-window-maximize text-[11px]';
+    const ic = btn ? btn.querySelector('i') : null;
+    if (ic) ic.className = 'fa-solid fa-window-maximize text-[11px]';
   } else {
     body.classList.remove('hidden');
     panel.classList.remove('minimized');
     if (txt) txt.textContent = 'Hide';
-    if (btn) btn.querySelector('i').className = 'fa-solid fa-window-minimize text-[11px]';
+    const ic = btn ? btn.querySelector('i') : null;
+    if (ic) ic.className = 'fa-solid fa-window-minimize text-[11px]';
   }
 }
 
@@ -318,31 +321,36 @@ function setAuctionMinimized(min) {
     panel.classList.add('minimized');
     resetPanelPosition(panel);
     if (txt) txt.textContent = 'Bid';
-    if (btn) btn.querySelector('i').className = 'fa-solid fa-window-maximize text-[11px]';
+    const ic = btn ? btn.querySelector('i') : null;
+    if (ic) ic.className = 'fa-solid fa-window-maximize text-[11px]';
   } else {
     body.classList.remove('hidden');
     panel.classList.remove('minimized');
     if (txt) txt.textContent = 'Hide';
-    if (btn) btn.querySelector('i').className = 'fa-solid fa-window-minimize text-[11px]';
+    const ic = btn ? btn.querySelector('i') : null;
+    if (ic) ic.className = 'fa-solid fa-window-minimize text-[11px]';
   }
 }
 
-function canLocalUserControlPlayer(player) {
+function canLocalUserControlPlayer(player, room = null) {
   if (!player) return false;
-  if (player.isSimulated) return true;
   if (!myAccount) return true;
-  return player.username === myAccount.username;
+  if (player.username === myAccount.username) return true;
+  if (player.isSimulated) {
+    return !room || !room.hostUsername || room.hostUsername === myAccount.username;
+  }
+  return false;
 }
 
 function colorGroupHasHouses(room, groupKey) {
   if (!groupKey) return false;
-  return BOARD_TILES.some(t => t.group === groupKey && (room.properties[t.id]?.houses || 0) > 0);
+  return BOARD_TILES.some(t => t.group === groupKey && ((room.properties || {})[t.id]?.houses || 0) > 0);
 }
 
 function getPlayerLiquidatableValue(room, username) {
   let total = 0;
   BOARD_TILES.forEach(t => {
-    const st = room.properties[t.id];
+    const st = (room.properties || {})[t.id];
     if (!st || st.owner !== username) return;
     if ((st.houses || 0) > 0 && t.houseCost) {
       total += st.houses * Math.floor(t.houseCost / 2);
@@ -370,8 +378,19 @@ function updateDbIndicator(status, labelText, diagnosticDetail) {
     txt.className = 'text-amber-300';
   } else {
     dot.className = 'w-2.5 h-2.5 rounded-full bg-red-500';
-    txt.textContent = labelText || 'Local Mode (Offline)';
+    txt.textContent = labelText || 'Local Mode';
     txt.className = 'text-red-300';
+  }
+}
+
+async function safeCloudWrite(writePromise, contextLabel) {
+  if (!isCloudConnected || !db) return;
+  try {
+    await writePromise;
+  } catch (err) {
+    console.error(`Firestore write error (${contextLabel}):`, err);
+    updateDbIndicator('offline', 'DB Rules Error', `Firestore blocked saving (${err.code || err.message}).`);
+    showToast(`Cloud sync warning: ${err.code || err.message}`, 'amber');
   }
 }
 
@@ -391,39 +410,37 @@ async function initDatabaseAndAuth() {
     if (!firebaseConfig || !firebaseConfig.apiKey || firebaseConfig.apiKey === "YOUR_API_KEY") {
       currentUser = { uid: 'local-' + Math.random().toString(36).slice(2, 9) };
       isCloudConnected = false;
-      updateDbIndicator(
-        'offline',
-        'Local Mode (No Keys)',
-        'You are running in Local Mode because MY_FIREBASE_CONFIG in script.js still has "YOUR_API_KEY". Paste your real Firebase keys at the top of script.js!'
-      );
+      updateDbIndicator('offline', 'Local Mode (No Keys)', 'Paste your real Firebase config keys into MY_FIREBASE_CONFIG.');
       return;
     }
 
     const app = initializeApp(firebaseConfig);
     db = getFirestore(app);
+    currentUser = { uid: 'user-' + Math.random().toString(36).slice(2, 9) };
+    isCloudConnected = true;
 
-    // Try anonymous auth if enabled, but do NOT fail if user hasn't turned on Anonymous Auth in Firebase Console
+    setupRealtimeListeners(firebaseConfig.projectId);
+
     try {
       auth = getAuth(app);
       if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
-        await signInWithCustomToken(auth, __initial_auth_token);
+        signInWithCustomToken(auth, __initial_auth_token).then((cred) => {
+          if (cred && cred.user) currentUser = cred.user;
+        }).catch(() => {});
       } else {
-        await signInAnonymously(auth);
+        signInAnonymously(auth).then((cred) => {
+          if (cred && cred.user) currentUser = cred.user;
+        }).catch(() => {});
       }
-      currentUser = auth.currentUser;
       onAuthStateChanged(auth, (u) => { if (u) currentUser = u; });
-    } catch (authErr) {
-      console.warn("Firebase Auth skipped (using Firestore Test Mode directly):", authErr.message);
-      currentUser = { uid: 'user-' + Math.random().toString(36).slice(2, 9) };
-    }
+    } catch (e) {}
 
-    if (!currentUser) {
-      currentUser = { uid: 'user-' + Math.random().toString(36).slice(2, 9) };
-    }
+    setTimeout(() => {
+      if (!hasReceivedFirstSnapshot && isCloudConnected) {
+        updateDbIndicator('offline', 'Check Firestore Setup', 'Firebase initialized, but Firestore has not responded yet. Enable Test Mode!');
+      }
+    }, 5000);
 
-    isCloudConnected = true;
-    setupRealtimeListeners(firebaseConfig.projectId);
-    await restoreExistingSession();
   } catch (err) {
     console.error("Database connection error:", err);
     currentUser = { uid: 'local-' + Math.random().toString(36).slice(2, 9) };
@@ -435,29 +452,20 @@ async function initDatabaseAndAuth() {
 function setupRealtimeListeners(projectId) {
   if (!isCloudConnected || !db) return;
 
-  // 1. Listen to users collection & confirm live connection
   onSnapshot(colUsers(), (snap) => {
+    hasReceivedFirstSnapshot = true;
     const nextMap = {};
     snap.forEach((d) => { nextMap[d.id] = d.data(); });
     registeredUsersMap = nextMap;
     renderRegisteredUsersDirectory();
-    updateDbIndicator(
-      'connected',
-      'DB Connected',
-      `Connected to Firebase Firestore project "${projectId || 'cloud'}" (${ Object.keys(nextMap).length } registered users).`
-    );
+    updateDbIndicator('connected', 'DB Connected', `Connected to Firebase project "${projectId || 'cloud'}"`);
   }, (err) => {
     console.error("Firestore users listener error:", err);
-    isCloudConnected = false;
-    updateDbIndicator(
-      'offline',
-      'DB Blocked / Rules',
-      `Firestore Error: ${err.message}. Make sure your Firestore Database is created and Rules are set to Test Mode!`
-    );
+    updateDbIndicator('offline', 'DB Blocked / Rules', `Firestore Error: ${err.message}. Check Rules.`);
   });
 
-  // 2. Listen to rooms
   onSnapshot(colRooms(), (snap) => {
+    hasReceivedFirstSnapshot = true;
     const nextRooms = {};
     snap.forEach((d) => {
       const data = d.data();
@@ -466,13 +474,24 @@ function setupRealtimeListeners(projectId) {
       }
     });
     allRoomsMap = nextRooms;
+
+    if (currentRoomId && !allRoomsMap[currentRoomId]) {
+      currentRoomId = null;
+      const badge = document.getElementById('navRoomBadge');
+      if (badge) badge.classList.add('hidden');
+      if (myAccount) {
+        showViewSection('lobby');
+        showToast('The room was deleted by the host.', 'amber');
+      }
+    }
+
     renderLobbyViews();
+    renderIncomingInvites();
     if (currentRoomId && allRoomsMap[currentRoomId]) {
       syncActiveRoomUI(allRoomsMap[currentRoomId]);
     }
   }, (err) => console.error("Rooms listener error:", err));
 
-  // 3. Listen to invites
   onSnapshot(colInvites(), (snap) => {
     const nextInvites = {};
     snap.forEach((d) => { nextInvites[d.id] = d.data(); });
@@ -485,31 +504,58 @@ function normalizeRoomData(raw) {
   const room = { ...raw };
   if (typeof room.playersJson === 'string') {
     try { room.players = JSON.parse(room.playersJson); } catch (e) { room.players = []; }
+    delete room.playersJson;
   }
   if (typeof room.propertiesJson === 'string') {
     try { room.properties = JSON.parse(room.propertiesJson); } catch (e) { room.properties = {}; }
+    delete room.propertiesJson;
   }
   if (typeof room.logsJson === 'string') {
     try { room.logs = JSON.parse(room.logsJson); } catch (e) { room.logs = []; }
+    delete room.logsJson;
   }
   if (typeof room.activeTradeJson === 'string') {
     try { room.activeTrade = JSON.parse(room.activeTradeJson); } catch (e) { room.activeTrade = null; }
+    delete room.activeTradeJson;
   }
   if (typeof room.activeAuctionJson === 'string') {
     try { room.activeAuction = JSON.parse(room.activeAuctionJson); } catch (e) { room.activeAuction = null; }
+    delete room.activeAuctionJson;
   }
   if (typeof room.pendingDebtJson === 'string') {
     try { room.pendingDebt = JSON.parse(room.pendingDebtJson); } catch (e) { room.pendingDebt = null; }
+    delete room.pendingDebtJson;
   }
-  room.players = room.players || [];
-  room.properties = room.properties || {};
-  room.logs = room.logs || [];
+  if (typeof room.activeEndVoteJson === 'string') {
+    try { room.activeEndVote = JSON.parse(room.activeEndVoteJson); } catch (e) { room.activeEndVote = null; }
+    delete room.activeEndVoteJson;
+  }
+  if (typeof room.orderRollsJson === 'string') {
+    try { room.orderRolls = JSON.parse(room.orderRollsJson); } catch (e) { room.orderRolls = {}; }
+    delete room.orderRollsJson;
+  }
+  if (typeof room.activeRollersJson === 'string') {
+    try { room.activeRollers = JSON.parse(room.activeRollersJson); } catch (e) { room.activeRollers = []; }
+    delete room.activeRollersJson;
+  }
+
+  room.players = Array.isArray(room.players) ? room.players : [];
+  room.properties = (room.properties && typeof room.properties === 'object') ? room.properties : {};
+  room.logs = Array.isArray(room.logs) ? room.logs : [];
+  room.endGameVotes = Array.isArray(room.endGameVotes) ? room.endGameVotes : [];
+  room.orderRolls = room.orderRolls || {};
+  room.activeRollers = Array.isArray(room.activeRollers) ? room.activeRollers : [];
   return room;
 }
 
 async function saveRoomState(room) {
   const normalized = normalizeRoomData(room);
   allRoomsMap[normalized.id] = normalized;
+
+  renderLobbyViews();
+  if (currentRoomId === normalized.id) {
+    syncActiveRoomUI(normalized);
+  }
 
   if (isCloudConnected && db) {
     const payload = {
@@ -532,78 +578,39 @@ async function saveRoomState(room) {
       logsJson: JSON.stringify((normalized.logs || []).slice(0, 60)),
       activeTradeJson: JSON.stringify(normalized.activeTrade || null),
       activeAuctionJson: JSON.stringify(normalized.activeAuction || null),
-      pendingDebtJson: JSON.stringify(normalized.pendingDebt || null)
+      pendingDebtJson: JSON.stringify(normalized.pendingDebt || null),
+      activeEndVoteJson: JSON.stringify(normalized.activeEndVote || null),
+      orderRollsJson: JSON.stringify(normalized.orderRolls || {}),
+      activeRollersJson: JSON.stringify(normalized.activeRollers || [])
     };
-    await setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'copypoly_rooms', normalized.id), payload);
-  } else {
-    renderLobbyViews();
-    if (currentRoomId === normalized.id) {
-      syncActiveRoomUI(normalized);
-    }
+    await safeCloudWrite(
+      setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'copypoly_rooms', normalized.id), payload),
+      'saveRoomState'
+    );
   }
 }
 
-async function restoreExistingSession() {
-  if (!isCloudConnected || !db || !currentUser) return;
-  try {
-    const profSnap = await getDoc(doc(db, 'artifacts', appId, 'public', 'data', 'copypoly_profiles', currentUser.uid));
-    if (profSnap.exists()) {
-      const prof = profSnap.data();
-      if (prof && prof.username) {
-        myAccount = prof;
-        enterAuthenticatedState();
-      }
-    }
-  } catch (e) {}
-}
-
 // ============================================================================
-// 4. AUTHENTICATION & @USERNAME REGISTRATION LOGIC
+// 4. AUTHENTICATION LOGIC
 // ============================================================================
-function renderAuthTokenPicker() {
-  const grid = document.getElementById('authTokenGrid');
-  grid.innerHTML = PLAYER_TOKENS.map((t) => {
-    const active = t.id === selectedAuthToken;
-    return `
-      <button type="button" data-token="${t.id}"
-        class="auth-token-btn p-2 rounded-lg border flex flex-col items-center gap-1 transition ${
-          active
-            ? 'bg-slate-700 border-emerald-400 shadow'
-            : 'bg-slate-900 border-slate-700 hover:border-slate-500'
-        }">
-        <span class="w-7 h-7 rounded-full flex items-center justify-center text-base" style="background:${t.color}30; border: 1.5px solid ${t.color}">
-          ${t.emoji}
-        </span>
-        <span class="text-[11px] font-medium text-slate-200 truncate w-full text-center">${t.name}</span>
-      </button>
-    `;
-  }).join('');
-
-  grid.querySelectorAll('.auth-token-btn').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      selectedAuthToken = btn.dataset.token;
-      renderAuthTokenPicker();
-    });
-  });
-}
-
 function setAuthTab(mode) {
   authMode = mode;
   const tabReg = document.getElementById('tabAuthRegister');
   const tabLog = document.getElementById('tabAuthLogin');
   const fieldDisp = document.getElementById('fieldDisplayName');
-  const fieldTok = document.getElementById('fieldTokenPicker');
+  const btnSubmit = document.getElementById('btnAuthSubmit');
+  if (!tabReg) return;
 
   if (mode === 'register') {
     tabReg.className = 'py-2 text-xs font-bold rounded-md bg-emerald-600 text-white transition';
     tabLog.className = 'py-2 text-xs font-bold rounded-md text-slate-400 hover:text-white transition';
     fieldDisp.classList.remove('hidden');
-    fieldTok.classList.remove('hidden');
+    btnSubmit.innerHTML = '<span>Create Account & Enter</span><i class="fa-solid fa-arrow-right ml-2"></i>';
   } else {
     tabLog.className = 'py-2 text-xs font-bold rounded-md bg-emerald-600 text-white transition';
     tabReg.className = 'py-2 text-xs font-bold rounded-md text-slate-400 hover:text-white transition';
     fieldDisp.classList.add('hidden');
-    fieldTok.classList.add('hidden');
+    btnSubmit.innerHTML = '<span>Sign In to Lobby</span><i class="fa-solid fa-arrow-right ml-2"></i>';
   }
   document.getElementById('authErrorMsg').classList.add('hidden');
 }
@@ -635,27 +642,31 @@ async function handleAuthSubmit(e) {
       errBox.classList.remove('hidden');
       return;
     }
+    const uid = currentUser?.uid || ('u-' + Date.now());
     const userRecord = {
-      uid: currentUser?.uid || ('u-' + Date.now()),
+      uid: uid,
       username: rawUsername,
       displayName: displayName,
-      token: selectedAuthToken,
       pin: pin,
       createdAt: Date.now()
     };
+
     registeredUsersMap[rawUsername] = userRecord;
     myAccount = userRecord;
 
-    if (isCloudConnected && db) {
-      await setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'copypoly_users', rawUsername), userRecord);
-      await setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'copypoly_profiles', userRecord.uid), userRecord);
-    }
     playSfx('buy');
     showToast(`Signed in as @${rawUsername}`, 'emerald');
     enterAuthenticatedState();
+
+    if (isCloudConnected && db) {
+      safeCloudWrite(
+        setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'copypoly_users', rawUsername), userRecord),
+        'registerUser'
+      );
+    }
   } else {
     if (!existing) {
-      errBox.textContent = `Account @${rawUsername} not found.`;
+      errBox.textContent = `Account @${rawUsername} not found. Click "Create Account" first.`;
       errBox.classList.remove('hidden');
       return;
     }
@@ -665,35 +676,61 @@ async function handleAuthSubmit(e) {
       return;
     }
     myAccount = existing;
-    if (isCloudConnected && db && currentUser) {
-      await setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'copypoly_profiles', currentUser.uid), existing);
-    }
     playSfx('buy');
     showToast(`Welcome back, @${rawUsername}!`, 'cyan');
     enterAuthenticatedState();
   }
 }
 
+function showViewSection(viewName) {
+  const vAuth = document.getElementById('viewAuth');
+  const vLobby = document.getElementById('viewLobby');
+  const vGame = document.getElementById('viewGame');
+  if (!vAuth || !vLobby || !vGame) return;
+
+  vAuth.classList.add('hidden');
+  vAuth.classList.remove('flex');
+  vLobby.classList.add('hidden');
+  vLobby.classList.remove('grid');
+  vGame.classList.add('hidden');
+  vGame.classList.remove('grid');
+
+  if (viewName === 'auth') {
+    vAuth.classList.remove('hidden');
+    vAuth.classList.add('flex');
+  } else if (viewName === 'lobby') {
+    vLobby.classList.remove('hidden');
+    vLobby.classList.add('grid');
+  } else if (viewName === 'game') {
+    vGame.classList.remove('hidden');
+    vGame.classList.add('grid');
+  }
+}
+
 function enterAuthenticatedState() {
-  const tokObj = PLAYER_TOKENS.find(t => t.id === myAccount.token) || PLAYER_TOKENS[0];
   const navUserBox = document.getElementById('navUserBox');
-  navUserBox.classList.remove('hidden');
-  navUserBox.classList.add('flex');
+  if (navUserBox) {
+    navUserBox.classList.remove('hidden');
+    navUserBox.classList.add('flex');
+  }
 
   const avatarEl = document.getElementById('navUserAvatar');
-  avatarEl.style.backgroundColor = tokObj.color + '33';
-  avatarEl.style.borderColor = tokObj.color;
-  avatarEl.textContent = tokObj.emoji;
+  if (avatarEl) {
+    avatarEl.style.backgroundColor = '#10b98133';
+    avatarEl.style.borderColor = '#10b981';
+    avatarEl.textContent = (myAccount.displayName || myAccount.username).charAt(0).toUpperCase();
+  }
 
-  document.getElementById('navUserDisplay').textContent = myAccount.displayName;
-  document.getElementById('navUsername').textContent = '@' + myAccount.username;
+  const nameDisp = document.getElementById('navUserDisplay');
+  if (nameDisp) nameDisp.textContent = myAccount.displayName || myAccount.username;
 
-  document.getElementById('viewAuth').classList.add('hidden');
+  const userDisp = document.getElementById('navUsername');
+  if (userDisp) userDisp.textContent = '@' + myAccount.username;
+
   if (currentRoomId && allRoomsMap[currentRoomId]) {
     syncActiveRoomUI(allRoomsMap[currentRoomId]);
   } else {
-    document.getElementById('viewGame').classList.add('hidden');
-    document.getElementById('viewLobby').classList.remove('hidden');
+    showViewSection('lobby');
     renderLobbyViews();
     renderIncomingInvites();
     renderRegisteredUsersDirectory();
@@ -701,14 +738,50 @@ function enterAuthenticatedState() {
 }
 
 // ============================================================================
-// 5. LOBBY, ROOM CREATION & @USERNAME INVITATION SYSTEM
+// 5. ROOM CREATION, JOINING, & TOKEN PICKER MODAL
 // ============================================================================
-function createPlayerSeatObject(acc, seatIdx, startingCash, isSimulated = false) {
-  const tok = PLAYER_TOKENS[seatIdx % PLAYER_TOKENS.length];
+let activeTokenPickerCallback = null;
+
+function openTokenPickerModal(takenTokenIds, callback) {
+  activeTokenPickerCallback = callback;
+  const grid = document.getElementById('gridRoomTokenPicker');
+  const modal = document.getElementById('modalTokenPicker');
+  if (!grid || !modal) return;
+
+  grid.innerHTML = PLAYER_TOKENS.map(t => {
+    const isTaken = takenTokenIds.includes(t.id);
+    return `
+      <button type="button" ${isTaken ? 'disabled' : ''} data-token="${t.id}"
+        class="room-token-btn p-2 rounded-lg border flex flex-col items-center gap-1 transition ${
+          isTaken
+            ? 'bg-slate-900 border-slate-800 opacity-40 cursor-not-allowed grayscale'
+            : 'bg-slate-700 border-slate-500 hover:border-emerald-400 hover:bg-slate-600 shadow-sm'
+        }">
+        <span class="w-8 h-8 rounded-full flex items-center justify-center text-lg" style="background:${t.color}30; border: 2px solid ${t.color}">
+          ${t.emoji}
+        </span>
+        <span class="text-[11px] font-bold text-slate-200 truncate w-full text-center">${t.name}</span>
+        ${isTaken ? '<span class="text-[9px] text-red-400 uppercase font-bold mt-0.5">Taken</span>' : ''}
+      </button>
+    `;
+  }).join('');
+
+  grid.querySelectorAll('.room-token-btn:not([disabled])').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      modal.classList.add('hidden');
+      if (activeTokenPickerCallback) activeTokenPickerCallback(btn.dataset.token);
+    });
+  });
+
+  modal.classList.remove('hidden');
+}
+
+function createPlayerSeatObject(acc, startingCash, isSimulated = false, selectedTokenId = null) {
+  const tok = PLAYER_TOKENS.find(t => t.id === selectedTokenId) || PLAYER_TOKENS[0];
   return {
     id: acc.username,
     username: acc.username,
-    displayName: acc.displayName,
+    displayName: acc.displayName || acc.username,
     token: tok.id,
     emoji: tok.emoji,
     color: tok.color,
@@ -728,40 +801,85 @@ async function handleCreateRoom(e) {
 
   const title = document.getElementById('inputRoomTitle').value.trim() || `${myAccount.displayName}'s Game`;
   const startingCash = parseInt(document.getElementById('selectStartingCash').value, 10) || 1500;
-  const roomId = 'room_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6);
-  const code = Math.random().toString(36).substring(2, 7).toUpperCase();
 
-  const hostSeat = createPlayerSeatObject(myAccount, 0, startingCash, false);
+  openTokenPickerModal([], async (selectedTokenId) => {
+    const roomId = 'room_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6);
+    const code = Math.random().toString(36).substring(2, 7).toUpperCase();
 
-  const newRoom = {
-    id: roomId,
-    title,
-    code,
-    hostUsername: myAccount.username,
-    status: 'waiting',
-    startingCash,
-    turnIndex: 0,
-    turnNumber: 1,
-    turnPhase: 'PRE_ROLL',
-    lastDice: [6, 6],
-    doublesCount: 0,
-    lastCard: null,
-    winnerName: null,
-    players: [hostSeat],
-    properties: {},
-    logs: [
-      { time: Date.now(), text: `Room "${title}" created by @${myAccount.username}.` }
-    ],
-    activeTrade: null,
-    activeAuction: null,
-    pendingDebt: null
-  };
+    const hostSeat = createPlayerSeatObject(myAccount, startingCash, false, selectedTokenId);
 
-  currentRoomId = roomId;
-  await saveRoomState(newRoom);
-  playSfx('buy');
-  showToast(`Room "${title}" created!`, 'emerald');
-  syncActiveRoomUI(newRoom);
+    const newRoom = {
+      id: roomId,
+      title,
+      code,
+      hostUsername: myAccount.username,
+      status: 'waiting',
+      startingCash,
+      turnIndex: 0,
+      turnNumber: 1,
+      turnPhase: 'PRE_ROLL',
+      lastDice: [6, 6],
+      doublesCount: 0,
+      lastCard: null,
+      winnerName: null,
+      players: [hostSeat],
+      properties: {},
+      logs: [
+        { time: Date.now(), text: `Room "${title}" created by @${myAccount.username}.` }
+      ],
+      activeTrade: null,
+      activeAuction: null,
+      pendingDebt: null,
+      activeEndVote: null,
+      endGameVotes: [],
+      orderRolls: {},
+      activeRollers: []
+    };
+
+    currentRoomId = roomId;
+    document.getElementById('inputRoomTitle').value = '';
+    playSfx('buy');
+    showToast(`Room "${title}" created!`, 'emerald');
+    await saveRoomState(newRoom);
+  });
+}
+
+async function deleteRoomById(roomId) {
+  if (!myAccount) return;
+  const room = allRoomsMap[roomId];
+  if (!room) return;
+
+  if (room.hostUsername !== myAccount.username) {
+    showToast('Only the room creator (@' + room.hostUsername + ') can delete this room.', 'rose');
+    return;
+  }
+
+  delete allRoomsMap[roomId];
+  if (currentRoomId === roomId) {
+    currentRoomId = null;
+    const badge = document.getElementById('navRoomBadge');
+    if (badge) badge.classList.add('hidden');
+    showViewSection('lobby');
+  }
+
+  renderLobbyViews();
+  showToast(`Room "${room.title}" deleted.`, 'amber');
+
+  if (isCloudConnected && db) {
+    await safeCloudWrite(
+      deleteDoc(doc(db, 'artifacts', appId, 'public', 'data', 'copypoly_rooms', roomId)),
+      'deleteRoom'
+    );
+    Object.values(allInvitesMap).forEach((inv) => {
+      if (inv.roomId === roomId) {
+        delete allInvitesMap[inv.id];
+        safeCloudWrite(
+          deleteDoc(doc(db, 'artifacts', appId, 'public', 'data', 'copypoly_invites', inv.id)),
+          'deleteRoomInvite'
+        );
+      }
+    });
+  }
 }
 
 async function sendUsernameInvite(targetUsernameRaw) {
@@ -792,20 +910,27 @@ async function sendUsernameInvite(targetUsernameRaw) {
   };
 
   allInvitesMap[inviteId] = inviteObj;
-  if (isCloudConnected && db) {
-    await setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'copypoly_invites', inviteId), inviteObj);
+  if (feedback) {
+    feedback.textContent = `Invite sent to @${cleanUser}!`;
+    feedback.className = 'text-xs mt-2 text-emerald-400 font-semibold';
+    feedback.classList.remove('hidden');
   }
-
-  feedback.textContent = `Invite sent to @${cleanUser}!`;
-  feedback.className = 'text-xs mt-2 text-emerald-400 font-semibold';
-  feedback.classList.remove('hidden');
   playSfx('cash');
   showToast(`Invite sent to @${cleanUser}`, 'emerald');
+
+  if (isCloudConnected && db) {
+    await safeCloudWrite(
+      setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'copypoly_invites', inviteId), inviteObj),
+      'sendInvite'
+    );
+  }
 }
 
 async function addHotseatSimulatedPlayer() {
   if (!currentRoomId || !allRoomsMap[currentRoomId]) return;
   const room = allRoomsMap[currentRoomId];
+  if (!room.players) room.players = [];
+
   if (room.players.length >= 8) {
     showToast('Maximum of 8 players reached!', 'rose');
     return;
@@ -827,76 +952,112 @@ async function addHotseatSimulatedPlayer() {
     displayName: 'Guest ' + (room.players.length + 1)
   };
 
+  const takenTokens = room.players.map(p => p.token);
+  const availableToken = PLAYER_TOKENS.find(t => !takenTokens.includes(t.id));
+
   const seatIdx = room.players.length;
-  const newSeat = createPlayerSeatObject(pick, seatIdx, room.startingCash || 1500, true);
+  const newSeat = createPlayerSeatObject(pick, room.startingCash || 1500, true, availableToken ? availableToken.id : null);
   room.players.push(newSeat);
+
+  if (!room.logs) room.logs = [];
   room.logs.unshift({
     time: Date.now(),
     text: `Seat #${seatIdx + 1} joined: @${newSeat.username}.`
   });
 
-  await saveRoomState(room);
   playSfx('buy');
+  await saveRoomState(room);
 }
 
 async function joinRoomById(roomId) {
-  if (!myAccount || !allRoomsMap[roomId]) return;
+  if (!myAccount) return;
+
   const room = allRoomsMap[roomId];
+  if (!room) {
+    showToast('This room no longer exists.', 'rose');
+    return;
+  }
+  if (!room.players) room.players = [];
 
   const alreadyIn = room.players.some(p => p.username === myAccount.username);
-  if (!alreadyIn) {
-    if (room.players.length >= 8) {
-      showToast('This room is full (8/8 players)!', 'rose');
-      return;
-    }
-    const seatIdx = room.players.length;
-    const newSeat = createPlayerSeatObject(myAccount, seatIdx, room.startingCash || 1500, false);
+  if (alreadyIn) {
+    currentRoomId = roomId;
+    syncActiveRoomUI(room);
+    return;
+  }
+
+  if (room.players.length >= 8) {
+    showToast('This room is full (8/8 players)!', 'rose');
+    return;
+  }
+
+  const takenTokens = room.players.map(p => p.token);
+
+  openTokenPickerModal(takenTokens, async (selectedTokenId) => {
+    const newSeat = createPlayerSeatObject(myAccount, room.startingCash || 1500, false, selectedTokenId);
     room.players.push(newSeat);
+
+    if (!room.logs) room.logs = [];
     room.logs.unshift({
       time: Date.now(),
       text: `@${myAccount.username} joined the room (${room.players.length}/8).`
     });
-    await saveRoomState(room);
-  }
 
-  const invId = `inv_${roomId}_${myAccount.username}`;
-  if (allInvitesMap[invId]) {
-    delete allInvitesMap[invId];
-    if (isCloudConnected && db) {
-      try { await deleteDoc(doc(db, 'artifacts', appId, 'public', 'data', 'copypoly_invites', invId)); } catch (e) {}
+    const invId = `inv_${roomId}_${myAccount.username}`;
+    if (allInvitesMap[invId]) {
+      delete allInvitesMap[invId];
+      renderIncomingInvites();
+      if (isCloudConnected && db) {
+        safeCloudWrite(
+          deleteDoc(doc(db, 'artifacts', appId, 'public', 'data', 'copypoly_invites', invId)),
+          'deleteInvite'
+        );
+      }
     }
-  }
 
-  currentRoomId = roomId;
-  playSfx('buy');
-  syncActiveRoomUI(room);
+    currentRoomId = roomId;
+    playSfx('buy');
+    showToast(`Joined room "${room.title}"!`, 'emerald');
+    await saveRoomState(room);
+    syncActiveRoomUI(room);
+  });
 }
 
 async function startRoomBoardGame() {
   if (!currentRoomId || !allRoomsMap[currentRoomId]) return;
   const room = allRoomsMap[currentRoomId];
-  if (room.players.length < 2) {
+
+  if (!room.players || room.players.length < 2) {
     showToast('Add at least 2 players to start the game.', 'amber');
     return;
   }
 
-  room.status = 'playing';
-  room.turnIndex = 0;
-  room.turnNumber = 1;
-  room.turnPhase = 'PRE_ROLL';
+  room.status = 'rolling_order';
+  room.activeRollers = room.players.map(p => p.username);
+  room.orderRolls = {};
+  room.endGameVotes = [];
+  room.activeEndVote = null;
+
+  if (!room.logs) room.logs = [];
   room.logs.unshift({
     time: Date.now(),
-    text: `Game started with ${room.players.length} players! @${room.players[0].username} rolls first.`
+    text: `Rolling for initiative! Everyone roll your dice to see who goes first.`
   });
 
-  await saveRoomState(room);
   playSfx('trade');
+  await saveRoomState(room);
 }
 
+// ============================================================================
+// LOBBY RENDERING FUNCTIONS
+// ============================================================================
 function renderRegisteredUsersDirectory() {
   const container = document.getElementById('listRegisteredUsers');
+  if (!container) return;
   const users = Object.values(registeredUsersMap);
-  document.getElementById('badgeUserCount').textContent = `${users.length} users`;
+
+  const countBadge = document.getElementById('badgeUserCount');
+  if (countBadge) countBadge.textContent = `${users.length} users`;
 
   if (users.length === 0) {
     container.innerHTML = `<span class="text-xs text-slate-400">No players registered yet.</span>`;
@@ -935,12 +1096,14 @@ function renderRegisteredUsersDirectory() {
 
 function renderIncomingInvites() {
   const container = document.getElementById('listIncomingInvites');
-  if (!myAccount) return;
+  if (!container || !myAccount) return;
 
   const myInvites = Object.values(allInvitesMap).filter(
     inv => inv.toUsername === myAccount.username && allRoomsMap[inv.roomId]
   );
-  document.getElementById('badgeInviteCount').textContent = String(myInvites.length);
+
+  const invBadge = document.getElementById('badgeInviteCount');
+  if (invBadge) invBadge.textContent = String(myInvites.length);
 
   if (myInvites.length === 0) {
     container.innerHTML = `
@@ -955,10 +1118,10 @@ function renderIncomingInvites() {
     <div class="p-3 rounded-lg bg-slate-900 border border-emerald-500/40 flex items-center justify-between gap-2">
       <div>
         <div class="text-xs font-bold text-white">${inv.roomTitle}</div>
-        <div class="text-[11px] text-slate-300">From @${inv.fromUsername}</div>
+        <div class="text-[11px] text-slate-300">Invited by @${inv.fromUsername}</div>
       </div>
       <button data-room="${inv.roomId}" class="btn-accept-invite px-3 py-1.5 rounded bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs transition">
-        Join
+        Accept & Join
       </button>
     </div>
   `).join('');
@@ -970,6 +1133,7 @@ function renderIncomingInvites() {
 
 function renderLobbyViews() {
   const listEl = document.getElementById('listPublicRooms');
+  if (!listEl) return;
   const rooms = Object.values(allRoomsMap).sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0));
 
   if (rooms.length === 0) {
@@ -981,9 +1145,12 @@ function renderLobbyViews() {
     `;
   } else {
     listEl.innerHTML = rooms.map(r => {
-      const isMember = myAccount && r.players.some(p => p.username === myAccount.username);
+      const isMember = myAccount && (r.players || []).some(p => p.username === myAccount.username);
+      const isHost = myAccount && r.hostUsername === myAccount.username;
       const statusBadge = r.status === 'waiting'
         ? `<span class="text-[10px] px-2 py-0.5 rounded bg-emerald-600/20 text-emerald-300 border border-emerald-500/30 font-semibold">Waiting</span>`
+        : r.status === 'finished'
+        ? `<span class="text-[10px] px-2 py-0.5 rounded bg-slate-600/30 text-slate-300 border border-slate-500/30 font-semibold">Finished</span>`
         : `<span class="text-[10px] px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-500/30 font-semibold">Turn #${r.turnNumber || 1}</span>`;
 
       return `
@@ -995,12 +1162,22 @@ function renderLobbyViews() {
               <span class="text-xs text-slate-400">#${r.code}</span>
             </div>
             <div class="text-xs text-slate-400 mt-1">
-              Host: <strong class="text-slate-200">@${r.hostUsername}</strong> • Players: <strong class="text-white">${r.players.length}/8</strong>
+              Host: <strong class="text-slate-200">@${r.hostUsername}</strong> • Players: <strong class="text-white">${(r.players || []).length}/8</strong>
+            </div>
+            <div class="flex flex-wrap gap-1 mt-1.5">
+              ${(r.players || []).map(p => `<span class="text-[10px] px-2 py-0.5 rounded bg-slate-800 border border-slate-700 text-slate-300">${p.emoji || ''} @${p.username}</span>`).join('')}
             </div>
           </div>
-          <button data-room="${r.id}" class="btn-join-room px-4 py-2 rounded-lg font-bold text-xs bg-emerald-600 hover:bg-emerald-500 text-white transition">
-            ${isMember ? 'Return to Game' : 'Join Room'}
-          </button>
+          <div class="flex items-center gap-2">
+            <button data-room="${r.id}" class="btn-join-room px-4 py-2 rounded-lg font-bold text-xs bg-emerald-600 hover:bg-emerald-500 text-white transition">
+              ${isMember ? 'Open Room' : 'Join Room'}
+            </button>
+            ${isHost ? `
+              <button data-delete-room="${r.id}" class="btn-delete-room px-3 py-2 rounded-lg font-bold text-xs bg-red-600/20 hover:bg-red-600/35 text-red-300 border border-red-500/40 transition" title="Delete this room">
+                <i class="fa-solid fa-trash"></i> Delete
+              </button>
+            ` : ''}
+          </div>
         </div>
       `;
     }).join('');
@@ -1008,28 +1185,48 @@ function renderLobbyViews() {
     listEl.querySelectorAll('.btn-join-room').forEach(btn => {
       btn.addEventListener('click', () => joinRoomById(btn.dataset.room));
     });
+
+    listEl.querySelectorAll('.btn-delete-room').forEach(btn => {
+      btn.addEventListener('click', () => deleteRoomById(btn.dataset.deleteRoom));
+    });
   }
 
   const stagingPanel = document.getElementById('panelRoomStaging');
   if (currentRoomId && allRoomsMap[currentRoomId] && allRoomsMap[currentRoomId].status === 'waiting') {
     const room = allRoomsMap[currentRoomId];
+    const isHost = myAccount && room.hostUsername === myAccount.username;
     stagingPanel.classList.remove('hidden');
-    document.getElementById('stagingRoomTitle').textContent = room.title;
-    document.getElementById('stagingRoomCode').textContent = `ROOM CODE: ${room.code}`;
-    document.getElementById('stagingSeatCounter').textContent = `${room.players.length} / 8 Players`;
+
+    const titleEl = document.getElementById('stagingRoomTitle');
+    if (titleEl) titleEl.textContent = room.title;
+
+    const codeEl = document.getElementById('stagingRoomCode');
+    if (codeEl) codeEl.textContent = `ROOM CODE: ${room.code}`;
+
+    const seatCounterEl = document.getElementById('stagingSeatCounter');
+    if (seatCounterEl) {
+      seatCounterEl.innerHTML = `
+        <span>${(room.players || []).length} / 8 Players</span>
+        ${isHost ? `<button id="btnDeleteStagingRoom" type="button" class="ml-3 px-2.5 py-1 rounded bg-red-600 hover:bg-red-500 text-white text-xs font-bold transition"><i class="fa-solid fa-trash mr-1"></i>Delete Room</button>` : ''}
+      `;
+    }
+    const btnDelStage = document.getElementById('btnDeleteStagingRoom');
+    if (btnDelStage) {
+      btnDelStage.onclick = () => deleteRoomById(room.id);
+    }
 
     const slotsHtml = [];
     for (let i = 0; i < 8; i++) {
-      const p = room.players[i];
+      const p = (room.players || [])[i];
       if (p) {
         slotsHtml.push(`
           <div class="p-2.5 rounded-lg bg-slate-900 border border-slate-700 flex items-center justify-between">
             <div class="flex items-center gap-2.5">
-              <div class="w-8 h-8 rounded-full flex items-center justify-center text-base" style="background:${p.color}30; border:2px solid ${p.color}">
-                ${p.emoji}
+              <div class="w-8 h-8 rounded-full flex items-center justify-center text-base" style="background:${p.color || '#fff'}30; border:2px solid ${p.color || '#fff'}">
+                ${p.emoji || ''}
               </div>
               <div>
-                <div class="text-xs font-bold text-white">${p.displayName}</div>
+                <div class="text-xs font-bold text-white">${p.displayName || p.username}</div>
                 <div class="text-[11px] text-emerald-400">@${p.username}</div>
               </div>
             </div>
@@ -1044,32 +1241,37 @@ function renderLobbyViews() {
         `);
       }
     }
-    document.getElementById('gridStagingPlayers').innerHTML = slotsHtml.join('');
-  } else {
+    const gridStg = document.getElementById('gridStagingPlayers');
+    if (gridStg) gridStg.innerHTML = slotsHtml.join('');
+  } else if (stagingPanel) {
     stagingPanel.classList.add('hidden');
   }
 }
 
 function syncActiveRoomUI(room) {
   const navBadge = document.getElementById('navRoomBadge');
-  navBadge.classList.remove('hidden');
-  navBadge.classList.add('flex');
-  document.getElementById('navRoomName').textContent = room.title;
-  document.getElementById('navRoomCode').textContent = `#${room.code}`;
+  if (navBadge) {
+    navBadge.classList.remove('hidden');
+    navBadge.classList.add('flex');
+  }
+
+  const nameEl = document.getElementById('navRoomName');
+  if (nameEl) nameEl.textContent = room.title;
+
+  const codeEl = document.getElementById('navRoomCode');
+  if (codeEl) codeEl.textContent = `#${room.code}`;
 
   if (room.status === 'waiting') {
-    document.getElementById('viewGame').classList.add('hidden');
-    document.getElementById('viewLobby').classList.remove('hidden');
+    showViewSection('lobby');
     renderLobbyViews();
   } else {
-    document.getElementById('viewLobby').classList.add('hidden');
-    document.getElementById('viewGame').classList.remove('hidden');
+    showViewSection('game');
     renderFullBoardGame(room);
   }
 }
 
 // ============================================================================
-// 6. CLASSIC 11x11 MONOPOLY BOARD RENDERER & CLASSIC TITLE DEED CARD
+// 6. CLASSIC 11x11 MONOPOLY BOARD RENDERER & COMMAND HUB
 // ============================================================================
 function getGridPositionForTile(tileId) {
   if (tileId >= 0 && tileId <= 10) return { row: 11, col: 11 - tileId };
@@ -1086,23 +1288,27 @@ function renderFullBoardGame(room) {
   renderActivityLog(room);
   syncTradeAndAuctionModals(room);
   refreshOpenTradeHubIfVisible(room);
+  syncEndGameVoteModal(room);
+  syncResignModal(room);
+  syncOrderRollModal(room);
 }
 
 function renderMonopolyGrid(room) {
   const boardEl = document.getElementById('monopolyBoardGrid');
+  if (!boardEl) return;
   const propsState = room.properties || {};
+  const activePlayer = (room.players || [])[room.turnIndex || 0] || {};
 
   const tilesHtml = BOARD_TILES.map((tile) => {
     const pos = getGridPositionForTile(tile.id);
     const propData = propsState[tile.id] || null;
     const owner = propData && propData.owner
-      ? room.players.find(p => p.username === propData.owner)
+      ? (room.players || []).find(p => p.username === propData.owner)
       : null;
     const houses = propData ? (propData.houses || 0) : 0;
     const isMortgaged = propData && propData.mortgaged;
 
-    const standingPlayers = room.players.filter(p => !p.bankrupt && p.position === tile.id);
-    const activePlayer = room.players[room.turnIndex];
+    const standingPlayers = (room.players || []).filter(p => !p.bankrupt && p.position === tile.id);
 
     let headerBarHtml = '';
     if (tile.group && GROUP_COLORS[tile.group]) {
@@ -1121,7 +1327,7 @@ function renderMonopolyGrid(room) {
     }
 
     const ownerStripHtml = owner
-      ? `<div class="w-full h-2 border-t border-black/40" style="background-color: ${owner.color}" title="Owned by @${owner.username}"></div>`
+      ? `<div class="w-full h-2 border-t border-black/40" style="background-color: ${owner.color || '#fff'}" title="Owned by @${owner.username}"></div>`
       : '';
 
     const isSelected = selectedInspectTileId === tile.id;
@@ -1139,9 +1345,9 @@ function renderMonopolyGrid(room) {
         <div class="tile-tokens">
           ${standingPlayers.map(p => `
             <div class="player-token-pin ${activePlayer && activePlayer.username === p.username ? 'active-turn' : ''}"
-              style="background-color: ${p.color}"
+              style="background-color: ${p.color || '#fff'}"
               title="@${p.username} ($${p.money})">
-              ${p.emoji}
+              ${p.emoji || '👤'}
             </div>
           `).join('')}
         </div>
@@ -1155,77 +1361,92 @@ function renderMonopolyGrid(room) {
 
   boardEl.querySelectorAll('.board-tile').forEach(el => {
     el.addEventListener('click', () => {
+      const latestRoom = allRoomsMap[currentRoomId] || room;
       selectedInspectTileId = parseInt(el.dataset.tileId, 10);
-      renderMonopolyGrid(room);
-      renderDeedInspector(room, selectedInspectTileId);
+      renderMonopolyGrid(latestRoom);
+      renderDeedInspector(latestRoom, selectedInspectTileId);
     });
   });
 
   bindCenterHubEvents(room);
 }
 
+function calculateNetWorth(room, player) {
+  let nw = player.money || 0;
+  Object.entries(room.properties || {}).forEach(([tid, st]) => {
+    if (st.owner === player.username) {
+      const tile = BOARD_TILES.find(t => t.id == tid);
+      if (tile) {
+        if (st.mortgaged) {
+          nw += Math.floor(tile.price / 2);
+        } else {
+          nw += tile.price;
+          if (st.houses > 0) {
+            nw += st.houses * (tile.houseCost || 0);
+          }
+        }
+      }
+    }
+  });
+  return nw;
+}
+
 function buildCenterCommandHubHtml(room) {
-  const activePlayer = room.players[room.turnIndex] || room.players[0];
-  const currentTile = BOARD_TILES[activePlayer.position];
+  const activePlayer = (room.players || [])[room.turnIndex || 0] || { username: 'unknown', position: 0, money: 0 };
+  const currentTile = BOARD_TILES[activePlayer.position || 0];
   const d1 = room.lastDice ? room.lastDice[0] : 6;
   const d2 = room.lastDice ? room.lastDice[1] : 6;
 
-  if (room.status === 'finished' && room.winnerName) {
+  if (room.activeEndVote && Date.now() > room.activeEndVote.expiresAt) {
+    room.activeEndVote = null;
+  }
+
+  if (room.status === 'finished') {
+    const activeSurvivors = (room.players || []).filter(p => !p.bankrupt);
+    const ranked = activeSurvivors.map(p => ({
+      ...p,
+      nw: calculateNetWorth(room, p)
+    })).sort((a, b) => b.nw - a.nw);
+
+    const lbRows = ranked.map((p, i) => `
+      <div class="flex items-center justify-between p-2.5 rounded-lg ${i === 0 ? 'bg-amber-100 border-2 border-amber-400' : 'bg-white border border-slate-300'} mb-2 shadow-sm">
+        <div class="flex items-center gap-3">
+          <span class="font-extrabold text-sm ${i === 0 ? 'text-amber-600' : 'text-slate-400'}">#${i + 1}</span>
+          <div class="w-7 h-7 rounded-full flex items-center justify-center text-xs" style="background:${p.color}30; border:1px solid ${p.color}">
+            ${p.emoji}
+          </div>
+          <span class="text-sm font-bold text-slate-900">${p.displayName}</span>
+        </div>
+        <div class="text-base font-extrabold ${i === 0 ? 'text-emerald-700' : 'text-slate-700'}">$${p.nw}</div>
+      </div>
+    `).join('');
+
     return `
-      <div class="board-center items-center justify-center text-center p-6">
-        <div class="text-5xl mb-3">🏆</div>
-        <h2 class="text-2xl font-extrabold text-slate-900">GAME OVER!</h2>
-        <p class="text-base font-bold text-emerald-800 mt-2">${room.winnerName} wins COPYPOLY!</p>
+      <div class="board-center items-center justify-center p-3">
+        <div class="bg-slate-50 border-2 border-slate-800 rounded-xl shadow-2xl w-full max-w-sm flex flex-col h-full overflow-hidden">
+          <div class="text-center py-3 bg-slate-900 text-white shadow-md z-10">
+            <div class="text-3xl mb-1">🏆</div>
+            <h2 class="text-lg font-extrabold tracking-wide">FINAL LEADERBOARD</h2>
+            <p class="text-[10px] text-slate-400 uppercase">Ranked by Total Net Worth</p>
+          </div>
+          <div class="flex-1 overflow-y-auto p-3 bg-slate-100">
+            ${lbRows}
+          </div>
+        </div>
       </div>
     `;
   }
 
+  const isMyTurn = canLocalUserControlPlayer(activePlayer, room);
+
   let phaseActionsHtml = '';
-  if (room.turnPhase === 'PRE_ROLL') {
-    if (activePlayer.inJail) {
-      phaseActionsHtml = `
-        <div class="flex flex-wrap items-center justify-center gap-2">
-          <button id="btnRollDice" class="px-4 py-2 rounded-lg bg-emerald-700 hover:bg-emerald-600 text-white font-bold text-xs shadow">
-            Roll for Doubles (${activePlayer.jailTurns + 1}/3)
-          </button>
-          <button id="btnPayBail" ${activePlayer.money < 50 ? 'disabled' : ''} class="px-3.5 py-2 rounded-lg bg-amber-600 hover:bg-amber-500 disabled:opacity-40 text-white font-bold text-xs">
-            Pay $50 Bail
-          </button>
-          ${activePlayer.jailFreeCards > 0 ? `
-            <button id="btnUseJailCard" class="px-3.5 py-2 rounded-lg bg-blue-700 hover:bg-blue-600 text-white font-bold text-xs">
-              Use Jail Free Card
-            </button>
-          ` : ''}
-        </div>
-      `;
-    } else {
-      phaseActionsHtml = `
-        <button id="btnRollDice" class="px-7 py-2.5 rounded-lg bg-red-600 hover:bg-red-500 text-white font-bold text-sm shadow-md transition flex items-center gap-2">
-          <i class="fa-solid fa-dice"></i> Roll Dice
-        </button>
-      `;
-    }
-  } else if (room.turnPhase === 'BUY_DECISION') {
-    const canAfford = activePlayer.money >= currentTile.price;
-    phaseActionsHtml = `
-      <div class="flex flex-col items-center gap-2">
-        <div class="text-xs font-bold text-slate-800">Unowned Property: <span>${currentTile.name} ($${currentTile.price})</span></div>
-        <div class="flex flex-wrap items-center justify-center gap-2">
-          <button id="btnBuyProperty" ${!canAfford ? 'disabled' : ''} class="px-5 py-2 rounded-lg bg-emerald-700 hover:bg-emerald-600 disabled:opacity-40 text-white font-bold text-xs shadow">
-            Buy for $${currentTile.price}
-          </button>
-          <button id="btnStartAuction" class="px-4 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-white font-bold text-xs">
-            Auction
-          </button>
-        </div>
-      </div>
-    `;
-  } else if (room.turnPhase === 'AUCTION' || room.activeAuction) {
+
+  if (room.turnPhase === 'AUCTION' || room.activeAuction) {
     const aucTile = room.activeAuction ? BOARD_TILES[room.activeAuction.tileId] : currentTile;
     const highBid = room.activeAuction ? (room.activeAuction.highBid || 0) : 0;
     const highBidder = room.activeAuction && room.activeAuction.highBidder ? `@${room.activeAuction.highBidder}` : 'No bids yet';
     phaseActionsHtml = `
-      <div class="flex flex-col items-center gap-2 bg-emerald-50 border-2 border-emerald-600 rounded-lg px-4 py-2.5 text-center">
+      <div class="flex flex-col items-center gap-2 bg-emerald-50 border-2 border-emerald-600 rounded-lg px-4 py-2.5 text-center mt-1">
         <div class="text-xs font-extrabold text-emerald-900">
           Auction in Progress: ${aucTile ? aucTile.name : 'Property'}
         </div>
@@ -1242,8 +1463,7 @@ function buildCenterCommandHubHtml(room) {
     const canPayNow = activePlayer.money >= debt.amount;
     const shortfall = Math.max(0, debt.amount - activePlayer.money);
     const liquidVal = getPlayerLiquidatableValue(room, activePlayer.username);
-    const debtorProps = BOARD_TILES.filter(t => room.properties[t.id]?.owner === activePlayer.username);
-    const canControlDebtor = canLocalUserControlPlayer(activePlayer);
+    const debtorProps = BOARD_TILES.filter(t => (room.properties || {})[t.id]?.owner === activePlayer.username);
     const creditorLabel = debt.creditor === 'ALL_PLAYERS'
       ? 'all players'
       : (debt.creditor ? `@${debt.creditor}` : 'the Bank');
@@ -1267,7 +1487,7 @@ function buildCenterCommandHubHtml(room) {
                 ${st.mortgaged ? '<span class="text-[9px] px-1 rounded bg-red-200 text-red-900 font-bold">MORT</span>' : ''}
                 ${(st.houses || 0) > 0 ? `<span class="text-[9px] px-1 rounded bg-emerald-200 text-emerald-900 font-bold">${st.houses === 5 ? 'H' : st.houses + '🏠'}</span>` : ''}
               </button>
-              ${canControlDebtor ? `
+              ${isMyTurn ? `
                 <div class="flex items-center gap-1 shrink-0">
                   ${canSellH ? `<button type="button" data-tile="${t.id}" class="btn-debt-sell-house px-1.5 py-0.5 rounded bg-amber-600 hover:bg-amber-500 text-white font-bold text-[10px]">-🏠 +$${sellVal}</button>` : ''}
                   ${canMort ? `<button type="button" data-tile="${t.id}" class="btn-debt-mortgage px-1.5 py-0.5 rounded bg-slate-700 hover:bg-slate-600 text-white font-bold text-[10px]">Mort +$${mortVal}</button>` : ''}
@@ -1283,11 +1503,11 @@ function buildCenterCommandHubHtml(room) {
     const hasAssetsLeft = liquidVal > 0 || debtorProps.length > 0 || (activePlayer.jailFreeCards || 0) > 0;
 
     phaseActionsHtml = `
-      <div class="bg-red-100 border-2 border-red-600 rounded-lg p-2.5 text-center space-y-2 w-full max-w-md">
+      <div class="bg-red-100 border-2 border-red-600 rounded-lg p-2.5 mt-1 text-center space-y-2 w-full max-w-md">
         <div class="text-xs font-extrabold text-red-900">
           @${activePlayer.username} owes $${debt.amount} to ${creditorLabel} (${debt.reason})
         </div>
-        <div class="flex items-center justify-center flex-wrap gap-2 text-[11px]">
+        <div class="flex items-center justify-center flex-wrap gap-1.5 text-[11px]">
           <span class="px-2 py-0.5 rounded bg-white border border-red-300 font-bold text-slate-900">Cash: $${activePlayer.money}</span>
           ${shortfall > 0
             ? `<span class="px-2 py-0.5 rounded bg-red-600 text-white font-bold">Need $${shortfall} more</span>`
@@ -1295,45 +1515,105 @@ function buildCenterCommandHubHtml(room) {
           ${liquidVal > 0 ? `<span class="px-2 py-0.5 rounded bg-amber-100 border border-amber-400 text-amber-900 font-semibold">Bank Value: $${liquidVal}</span>` : ''}
         </div>
         ${quickPropsHtml}
-        <div class="flex flex-wrap items-center justify-center gap-1.5 pt-1">
-          <button id="btnPayPendingDebt" ${!canPayNow ? 'disabled' : ''} class="px-3.5 py-1.5 rounded bg-emerald-700 hover:bg-emerald-600 disabled:opacity-40 text-white font-bold text-xs shadow">
-            Pay $${debt.amount}
-          </button>
-          <button id="btnDebtOpenTrade" class="px-3 py-1.5 rounded bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs shadow">
-            Trade with Players
-          </button>
-          <button id="btnDeclareBankruptcy" class="px-3 py-1.5 rounded ${confirmBankruptcyArmed ? 'bg-red-900 ring-2 ring-red-400' : 'bg-red-700 hover:bg-red-600'} text-white font-bold text-xs">
-            ${confirmBankruptcyArmed && hasAssetsLeft ? 'Confirm Bankruptcy?' : 'Declare Bankruptcy'}
-          </button>
-        </div>
+        ${isMyTurn ? `
+          <div class="flex flex-wrap items-center justify-center gap-1.5 pt-1">
+            <button id="btnPayPendingDebt" ${!canPayNow ? 'disabled' : ''} class="px-3.5 py-1.5 rounded bg-emerald-700 hover:bg-emerald-600 disabled:opacity-40 text-white font-bold text-xs shadow">
+              Pay $${debt.amount}
+            </button>
+            <button id="btnDebtOpenTrade" class="px-3 py-1.5 rounded bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs shadow">
+              Trade with Players
+            </button>
+            <button id="btnDeclareBankruptcy" class="px-3 py-1.5 rounded ${confirmBankruptcyArmed ? 'bg-red-900 ring-2 ring-red-400' : 'bg-red-700 hover:bg-red-600'} text-white font-bold text-xs">
+              ${confirmBankruptcyArmed && hasAssetsLeft ? 'Confirm Bankruptcy?' : 'Declare Bankruptcy'}
+            </button>
+          </div>
+        ` : `<div class="text-[11px] font-bold text-red-800">Waiting for @${activePlayer.username} to raise funds or declare bankruptcy...</div>`}
       </div>
     `;
-  } else if (room.turnPhase === 'POST_ROLL') {
-    const rolledDoubles = d1 === d2 && !activePlayer.inJail && room.doublesCount > 0;
+  } else if (!isMyTurn) {
     phaseActionsHtml = `
-      <div class="flex flex-wrap items-center justify-center gap-2.5">
-        ${rolledDoubles ? `
-          <button id="btnRollDice" class="px-6 py-2 rounded-lg bg-emerald-700 hover:bg-emerald-600 text-white font-bold text-xs shadow">
-            Rolled Doubles! Roll Again
-          </button>
-        ` : `
-          <button id="btnEndTurn" class="px-6 py-2 rounded-lg bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs shadow">
-            End Turn <i class="fa-solid fa-forward-step ml-1"></i>
-          </button>
-        `}
+      <div class="px-5 py-2.5 mt-2 rounded-lg bg-slate-800 border-2 border-slate-700 shadow-inner text-center">
+        <span class="text-amber-400 font-bold text-sm animate-pulse">Waiting for @${activePlayer.username} to move...</span>
       </div>
     `;
+  } else {
+    if (room.turnPhase === 'PRE_ROLL') {
+      if (activePlayer.inJail) {
+        phaseActionsHtml = `
+          <div class="flex flex-wrap items-center justify-center gap-2 mt-2">
+            <button id="btnRollDice" class="px-4 py-2 rounded-lg bg-emerald-700 hover:bg-emerald-600 text-white font-bold text-xs shadow">
+              Roll for Doubles (${(activePlayer.jailTurns || 0) + 1}/3)
+            </button>
+            <button id="btnPayBail" ${activePlayer.money < 50 ? 'disabled' : ''} class="px-3.5 py-2 rounded-lg bg-amber-600 hover:bg-amber-500 disabled:opacity-40 text-white font-bold text-xs">
+              Pay $50 Bail
+            </button>
+            ${(activePlayer.jailFreeCards || 0) > 0 ? `
+              <button id="btnUseJailCard" class="px-3.5 py-2 rounded-lg bg-blue-700 hover:bg-blue-600 text-white font-bold text-xs">
+                Use Jail Free Card
+              </button>
+            ` : ''}
+          </div>
+        `;
+      } else {
+        phaseActionsHtml = `
+          <button id="btnRollDice" class="px-7 py-2.5 mt-2 rounded-lg bg-red-600 hover:bg-red-500 text-white font-bold text-sm shadow-md transition flex items-center gap-2">
+            <i class="fa-solid fa-dice"></i> Roll Dice
+          </button>
+        `;
+      }
+    } else if (room.turnPhase === 'BUY_DECISION') {
+      const canAfford = activePlayer.money >= (currentTile.price || 0);
+      phaseActionsHtml = `
+        <div class="flex flex-col items-center gap-2 mt-2">
+          <div class="text-xs font-bold text-slate-800">Unowned Property: <span>${currentTile.name} ($${currentTile.price})</span></div>
+          <div class="flex flex-wrap items-center justify-center gap-2">
+            <button id="btnBuyProperty" ${!canAfford ? 'disabled' : ''} class="px-5 py-2 rounded-lg bg-emerald-700 hover:bg-emerald-600 disabled:opacity-40 text-white font-bold text-xs shadow">
+              Buy for $${currentTile.price}
+            </button>
+            <button id="btnStartAuction" class="px-4 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-white font-bold text-xs">
+              Auction
+            </button>
+          </div>
+        </div>
+      `;
+    } else if (room.turnPhase === 'POST_ROLL') {
+      const rolledDoubles = d1 === d2 && !activePlayer.inJail && room.doublesCount > 0;
+      phaseActionsHtml = `
+        <div class="flex flex-wrap items-center justify-center gap-2.5 mt-2">
+          ${rolledDoubles ? `
+            <button id="btnRollDice" class="px-6 py-2 rounded-lg bg-emerald-700 hover:bg-emerald-600 text-white font-bold text-xs shadow">
+              Rolled Doubles! Roll Again
+            </button>
+          ` : `
+            <button id="btnEndTurn" class="px-6 py-2 rounded-lg bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs shadow">
+              End Turn <i class="fa-solid fa-forward-step ml-1"></i>
+            </button>
+          `}
+        </div>
+      `;
+    }
   }
+
+  const voteActive = !!room.activeEndVote;
+  const endBtnText = voteActive ? 'Vote in Progress...' : 'Vote to End Game';
+  const endBtnClass = voteActive
+    ? 'bg-red-200 border-red-300 text-red-700 opacity-75 cursor-not-allowed'
+    : 'bg-red-100 hover:bg-red-200 border-red-300 text-red-900 shadow-sm';
+
+  const amIPlaying = myAccount && (room.players || []).some(p => p.username === myAccount.username && !p.bankrupt);
+  const resignBtnHtml = amIPlaying
+    ? `<button id="btnOpenResign" class="px-2 py-1.5 rounded font-bold text-[9px] uppercase border bg-red-50 hover:bg-red-100 border-red-300 text-red-800 transition shadow-sm" title="Resign and leave the game">Resign</button>`
+    : '';
 
   return `
     <div class="board-center">
-      <!-- Top Row: Classic Card Decks & Classic Red COPYPOLY Logo -->
+      <!-- Top Row: Classic Card Decks & COPYPOLY Logo -->
       <div class="flex items-center justify-between gap-3">
         <div class="flex-1 bg-amber-50 border-2 border-slate-800 rounded-lg p-2 flex items-center gap-2 shadow-sm">
           <div class="w-8 h-10 rounded bg-amber-400 border border-slate-900 flex items-center justify-center font-bold text-base">❓</div>
           <div class="leading-tight">
-            <div class="text-xs font-extrabold text-slate-900 uppercase">Plot Twist</div>
-            <div class="text-[10px] text-slate-600">Chance Deck</div>
+            <div class="text-xs font-extrabold text-slate-900 uppercase">Chance</div>
+            <div class="text-[10px] text-slate-600">Plot Twist Deck</div>
           </div>
         </div>
 
@@ -1343,23 +1623,23 @@ function buildCenterCommandHubHtml(room) {
 
         <div class="flex-1 bg-sky-50 border-2 border-slate-800 rounded-lg p-2 flex items-center justify-end gap-2 text-right shadow-sm">
           <div class="leading-tight">
-            <div class="text-xs font-extrabold text-slate-900 uppercase">Karma Vault</div>
-            <div class="text-[10px] text-slate-600">Community Deck</div>
+            <div class="text-xs font-extrabold text-slate-900 uppercase">Community</div>
+            <div class="text-[10px] text-slate-600">Chest Deck</div>
           </div>
           <div class="w-8 h-10 rounded bg-sky-400 border border-slate-900 flex items-center justify-center font-bold text-base">📦</div>
         </div>
       </div>
 
       <!-- Center Stage: Active Turn Card & Classic White Dice -->
-      <div class="flex-1 flex flex-col items-center justify-center my-3 px-4 py-3 rounded-xl bg-white/85 border-2 border-slate-800 shadow-sm">
+      <div class="flex-1 flex flex-col items-center justify-center my-2.5 px-4 py-3 rounded-xl bg-white/85 border-2 border-slate-800 shadow-sm overflow-y-auto">
         <div class="flex items-center gap-2 px-3 py-1 rounded-full bg-slate-100 border border-slate-400 mb-2">
-          <span class="w-5 h-5 rounded-full flex items-center justify-center text-xs border border-black" style="background:${activePlayer.color}">${activePlayer.emoji}</span>
-          <span class="text-xs font-bold text-slate-900">${activePlayer.displayName}</span>
+          <span class="w-5 h-5 rounded-full flex items-center justify-center text-xs border border-black" style="background:${activePlayer.color || '#fff'}">${activePlayer.emoji || '👤'}</span>
+          <span class="text-xs font-bold text-slate-900">${activePlayer.displayName || activePlayer.username}</span>
           <span class="text-xs text-slate-600">(@${activePlayer.username})</span>
-          <span class="text-xs font-extrabold text-emerald-700 ml-1">$${activePlayer.money}</span>
+          <span class="text-xs font-extrabold text-emerald-700 ml-1">$${activePlayer.money || 0}</span>
         </div>
 
-        <div class="flex items-center gap-4 my-2">
+        <div class="flex items-center gap-4 my-1.5">
           <div id="dieBox1" class="w-12 h-12 sm:w-14 sm:h-14 rounded-xl bg-white text-slate-900 font-extrabold text-2xl flex items-center justify-center shadow-md border-2 border-slate-900 ${isRollingAnim ? 'dice-rolling' : ''}">
             ${d1}
           </div>
@@ -1368,15 +1648,15 @@ function buildCenterCommandHubHtml(room) {
           </div>
         </div>
 
-        <div class="text-xs text-slate-700 mb-3 text-center">
-          Current Space: <strong class="text-slate-950">${currentTile.name}</strong>
+        <div class="text-xs text-slate-700 mb-1 text-center">
+          Current Space: <strong class="text-slate-950">${currentTile ? currentTile.name : 'Unknown'}</strong>
           ${activePlayer.inJail ? '<span class="ml-1 text-red-600 font-bold">(In Jail)</span>' : ''}
         </div>
 
         ${phaseActionsHtml}
 
         ${room.lastCard ? `
-          <div class="mt-3 px-3 py-1.5 rounded-lg bg-amber-100 border border-amber-500 text-center max-w-md">
+          <div class="mt-2.5 px-3 py-1.5 rounded-lg bg-amber-100 border border-amber-500 text-center max-w-md">
             <div class="text-[11px] uppercase text-amber-900 font-bold">${room.lastCard.deck}: ${room.lastCard.title}</div>
             <div class="text-xs text-slate-800">${room.lastCard.desc}</div>
           </div>
@@ -1384,18 +1664,24 @@ function buildCenterCommandHubHtml(room) {
       </div>
 
       <!-- Bottom Quick Bar -->
-      <div class="flex items-center justify-between gap-2 bg-white/90 border-2 border-slate-800 rounded-lg px-3 py-2">
-        <div class="text-xs text-slate-700 truncate">
-          Click any property on the board to view its Title Deed or build houses.
+      <div class="flex items-center justify-between gap-1.5 bg-white/90 border-2 border-slate-800 rounded-lg px-2 py-1.5">
+        <div class="flex gap-1.5 shrink-0">
+          <button id="btnVoteEndGame" ${voteActive ? 'disabled' : ''} class="px-2 py-1.5 rounded font-bold text-[9px] uppercase border transition ${endBtnClass}" title="End the game and calculate final Net Worth">
+            ${endBtnText}
+          </button>
+          ${resignBtnHtml}
+        </div>
+        <div class="text-[9px] font-semibold text-slate-600 text-center flex-1 leading-tight px-1 hidden sm:block">
+          Click board properties to view Deeds or Build.
         </div>
         <div class="flex items-center gap-1.5 shrink-0">
           ${room.activeTrade ? `
-            <button id="btnCenterShowActiveTrade" class="px-2.5 py-1.5 rounded bg-sky-600 hover:bg-sky-500 text-white font-bold text-xs transition whitespace-nowrap shadow-sm">
+            <button id="btnCenterShowActiveTrade" class="px-2 py-1.5 rounded bg-sky-600 hover:bg-sky-500 text-white font-bold text-[10px] uppercase transition whitespace-nowrap shadow-sm">
               Pending Trade
             </button>
           ` : ''}
-          <button id="btnCenterProposeTrade" class="px-3 py-1.5 rounded bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs transition whitespace-nowrap shadow-sm">
-            Trade
+          <button id="btnCenterProposeTrade" class="px-3 py-1.5 rounded bg-amber-50 hover:bg-amber-100 border border-amber-500 text-amber-900 font-bold text-[10px] uppercase transition shadow-sm">
+            Trade Hub
           </button>
         </div>
       </div>
@@ -1438,44 +1724,47 @@ function bindCenterHubEvents(room) {
 
   document.querySelectorAll('.btn-debt-inspect').forEach(btn => {
     btn.addEventListener('click', () => {
+      const latestRoom = allRoomsMap[currentRoomId] || room;
       selectedInspectTileId = parseInt(btn.dataset.inspectTile, 10);
-      renderMonopolyGrid(room);
-      renderDeedInspector(room, selectedInspectTileId);
+      renderMonopolyGrid(latestRoom);
+      renderDeedInspector(latestRoom, selectedInspectTileId);
     });
   });
 
   document.querySelectorAll('.btn-debt-sell-house').forEach(btn => {
-    btn.addEventListener('click', () => handleSellHouse(room, parseInt(btn.dataset.tile, 10)));
+    btn.addEventListener('click', () => handleSellHouse(allRoomsMap[currentRoomId] || room, parseInt(btn.dataset.tile, 10)));
   });
 
   document.querySelectorAll('.btn-debt-mortgage').forEach(btn => {
-    btn.addEventListener('click', () => handleToggleMortgage(room, parseInt(btn.dataset.tile, 10)));
+    btn.addEventListener('click', () => handleToggleMortgage(allRoomsMap[currentRoomId] || room, parseInt(btn.dataset.tile, 10)));
   });
 
   document.querySelectorAll('.btn-debt-trade-prop').forEach(btn => {
     btn.addEventListener('click', () => {
+      const latestRoom = allRoomsMap[currentRoomId] || room;
       const tileId = parseInt(btn.dataset.tile, 10);
-      const debtor = room.players[room.turnIndex];
-      openTradeHubModal(room, null, { fromUser: debtor?.username, preselectOfferPropId: tileId });
+      const debtor = latestRoom.players[latestRoom.turnIndex];
+      openTradeHubModal(latestRoom, null, { fromUser: debtor?.username, preselectOfferPropId: tileId });
     });
   });
 
   const btnBankrupt = document.getElementById('btnDeclareBankruptcy');
   if (btnBankrupt) {
     btnBankrupt.addEventListener('click', () => {
-      const activePlayer = room.players[room.turnIndex];
+      const latestRoom = allRoomsMap[currentRoomId] || room;
+      const activePlayer = latestRoom.players[latestRoom.turnIndex];
       const hasAssets = activePlayer && (
-        getPlayerLiquidatableValue(room, activePlayer.username) > 0 ||
-        BOARD_TILES.some(t => room.properties[t.id]?.owner === activePlayer.username) ||
+        getPlayerLiquidatableValue(latestRoom, activePlayer.username) > 0 ||
+        BOARD_TILES.some(t => (latestRoom.properties || {})[t.id]?.owner === activePlayer.username) ||
         (activePlayer.jailFreeCards || 0) > 0
       );
       if (hasAssets && !confirmBankruptcyArmed) {
         confirmBankruptcyArmed = true;
-        showToast('You still have properties or houses you can mortgage or trade! Click "Confirm Bankruptcy?" again if you really want to forfeit.', 'amber');
-        renderMonopolyGrid(room);
+        showToast('You still have properties or houses you can mortgage or trade! Click "Confirm Bankruptcy?" again to forfeit.', 'amber');
+        renderMonopolyGrid(latestRoom);
         return;
       }
-      executeDeclareBankruptcy(room);
+      executeDeclareBankruptcy(latestRoom);
     });
   }
 
@@ -1483,7 +1772,16 @@ function bindCenterHubEvents(room) {
   if (btnShowTrade) btnShowTrade.addEventListener('click', () => setIncomingTradeMinimized(false));
 
   const btnTrade = document.getElementById('btnCenterProposeTrade');
-  if (btnTrade) btnTrade.addEventListener('click', () => openTradeHubModal(room));
+  if (btnTrade) btnTrade.addEventListener('click', () => openTradeHubModal(allRoomsMap[currentRoomId] || room));
+
+  const btnVoteEnd = document.getElementById('btnVoteEndGame');
+  if (btnVoteEnd) btnVoteEnd.addEventListener('click', () => executeVoteEndGame(allRoomsMap[currentRoomId] || room));
+
+  const btnResign = document.getElementById('btnOpenResign');
+  if (btnResign) btnResign.addEventListener('click', () => {
+    const modal = document.getElementById('modalResignConfirm');
+    if (modal) modal.classList.remove('hidden');
+  });
 }
 
 // ============================================================================
@@ -1493,13 +1791,13 @@ function playerOwnsFullColorGroup(room, ownerUsername, groupKey) {
   if (!groupKey || !ownerUsername) return false;
   const groupTiles = BOARD_TILES.filter(t => t.group === groupKey);
   return groupTiles.every(t => {
-    const st = room.properties[t.id];
+    const st = (room.properties || {})[t.id];
     return st && st.owner === ownerUsername && !st.mortgaged;
   });
 }
 
 function calculateRentForTile(room, tile, diceTotal) {
-  const st = room.properties[tile.id];
+  const st = (room.properties || {})[tile.id];
   if (!st || !st.owner || st.mortgaged) return 0;
 
   if (tile.type === 'prop') {
@@ -1631,7 +1929,7 @@ async function movePlayerAndResolveTile(room, player, steps) {
     playSfx('cash');
     room.logs.unshift({
       time: Date.now(),
-      text: `@${player.username} passed START LINE and collected $200.`
+      text: `@${player.username} passed GO and collected $200.`
     });
   }
 
@@ -1663,7 +1961,7 @@ async function resolveLandingOnTile(room, player) {
     const isChance = tile.type === 'chance';
     const deck = isChance ? PLOT_TWIST_CARDS : KARMA_VAULT_CARDS;
     const card = deck[Math.floor(Math.random() * deck.length)];
-    room.lastCard = { deck: isChance ? 'Plot Twist' : 'Karma Vault', title: card.title, desc: card.desc };
+    room.lastCard = { deck: isChance ? 'Chance' : 'Community Chest', title: card.title, desc: card.desc };
     room.logs.unshift({
       time: Date.now(),
       text: `@${player.username} drew ${room.lastCard.deck}: "${card.title}" — ${card.desc}`
@@ -1700,7 +1998,7 @@ async function applyDeckCardEffect(room, player, card) {
       player.money += 200;
       room.logs.unshift({
         time: Date.now(),
-        text: `@${player.username} passed START LINE and collected $200.`
+        text: `@${player.username} passed GO and collected $200.`
       });
     }
     player.position = card.target;
@@ -1846,7 +2144,7 @@ async function executeBuyProperty(room) {
   const player = room.players[room.turnIndex];
   const tile = BOARD_TILES[player.position];
   if (!tile || player.money < tile.price) return;
-  if (room.properties[tile.id]?.owner) return;
+  if ((room.properties || {})[tile.id]?.owner) return;
 
   player.money -= tile.price;
   room.properties[tile.id] = {
@@ -1867,7 +2165,7 @@ async function executeStartAuction(room) {
   if (room.turnPhase !== 'BUY_DECISION') return;
   const player = room.players[room.turnIndex];
   const tile = BOARD_TILES[player.position];
-  if (!tile || room.properties[tile.id]?.owner) return;
+  if (!tile || (room.properties || {})[tile.id]?.owner) return;
 
   room.turnPhase = 'AUCTION';
   room.activeAuction = {
@@ -1875,14 +2173,53 @@ async function executeStartAuction(room) {
     tileId: tile.id,
     highBid: 0,
     highBidder: null,
-    passedPlayers: []
+    passedPlayers: [],
+    endTime: Date.now() + 60000
   };
   auctionMinimized = false;
+
   playSfx('trade');
   room.logs.unshift({
     time: Date.now(),
-    text: `${tile.name} is up for auction! Bidding starts at $1.`
+    text: `${tile.name} is up for auction! Bidding starts at $1 (60s timer).`
   });
+  await saveRoomState(room);
+}
+
+async function finalizeActiveAuction(room) {
+  const auc = room.activeAuction;
+  if (!auc) return;
+  const tile = BOARD_TILES[auc.tileId];
+
+  if (auc.highBidder) {
+    const winner = room.players.find(p => p.username === auc.highBidder && !p.bankrupt);
+    if (winner && winner.money >= auc.highBid) {
+      winner.money -= auc.highBid;
+      room.properties[auc.tileId] = {
+        owner: winner.username,
+        houses: 0,
+        mortgaged: false
+      };
+      room.logs.unshift({
+        time: Date.now(),
+        text: `🔨 SOLD! @${winner.username} won ${tile.name} at auction for $${auc.highBid}!`
+      });
+    } else {
+      room.logs.unshift({
+        time: Date.now(),
+        text: `🔨 Auction ended, but @${auc.highBidder} couldn't pay $${auc.highBid}. ${tile.name} remains unowned.`
+      });
+    }
+  } else {
+    room.logs.unshift({
+      time: Date.now(),
+      text: `🔨 No bids were placed — ${tile.name} remains unowned.`
+    });
+  }
+
+  room.activeAuction = null;
+  room.turnPhase = 'POST_ROLL';
+  playSfx('buy');
   await saveRoomState(room);
 }
 
@@ -1919,7 +2256,6 @@ async function executeDeclareBankruptcy(room) {
   confirmBankruptcyArmed = false;
   player.bankrupt = true;
 
-  // Cancel any pending trade involving this bankrupt player
   if (room.activeTrade && (room.activeTrade.from === player.username || room.activeTrade.to === player.username)) {
     room.activeTrade = null;
   }
@@ -1929,7 +2265,6 @@ async function executeDeclareBankruptcy(room) {
     : null;
 
   if (creditor) {
-    // Liquidate any remaining houses at 50% value and transfer cash + deeds to creditor
     let houseLiquidation = 0;
     Object.entries(room.properties).forEach(([tid, st]) => {
       if (st.owner === player.username) {
@@ -1980,7 +2315,9 @@ async function executeDeclareBankruptcy(room) {
 
 async function executeEndTurn(room) {
   if (room.activeAuction || room.turnPhase === 'DEBT_RESOLUTION' || room.turnPhase === 'BUY_DECISION') return;
-  const totalPlayers = room.players.length;
+  const totalPlayers = (room.players || []).length;
+  if (totalPlayers < 2) return;
+
   let nextIdx = room.turnIndex;
   for (let i = 0; i < totalPlayers; i++) {
     nextIdx = (nextIdx + 1) % totalPlayers;
@@ -2006,12 +2343,12 @@ async function executeEndTurn(room) {
 function canBuildHouseOnTile(room, tile, ownerUsername) {
   if (tile.type !== 'prop') return false;
   if (room.pendingDebt && room.pendingDebt.debtor === ownerUsername) return false;
-  const st = room.properties[tile.id];
+  const st = (room.properties || {})[tile.id];
   if (!st || st.owner !== ownerUsername || st.mortgaged) return false;
   if ((st.houses || 0) >= 5) return false;
   if (!playerOwnsFullColorGroup(room, ownerUsername, tile.group)) return false;
 
-  const player = room.players.find(p => p.username === ownerUsername);
+  const player = (room.players || []).find(p => p.username === ownerUsername);
   if (!player || player.money < tile.houseCost) return false;
 
   const groupTiles = BOARD_TILES.filter(t => t.group === tile.group);
@@ -2021,7 +2358,7 @@ function canBuildHouseOnTile(room, tile, ownerUsername) {
 
 function canSellHouseOnTile(room, tile, ownerUsername) {
   if (tile.type !== 'prop') return false;
-  const st = room.properties[tile.id];
+  const st = (room.properties || {})[tile.id];
   if (!st || st.owner !== ownerUsername || (st.houses || 0) <= 0) return false;
 
   const groupTiles = BOARD_TILES.filter(t => t.group === tile.group);
@@ -2035,7 +2372,7 @@ async function handleBuildHouse(room, tileId) {
   if (!st || !canBuildHouseOnTile(room, tile, st.owner)) return;
 
   const player = room.players.find(p => p.username === st.owner);
-  if (!canLocalUserControlPlayer(player)) {
+  if (!canLocalUserControlPlayer(player, room)) {
     showToast(`Only @${player.username} can build on their properties.`, 'amber');
     return;
   }
@@ -2057,7 +2394,7 @@ async function handleSellHouse(room, tileId) {
   if (!st || !canSellHouseOnTile(room, tile, st.owner)) return;
 
   const player = room.players.find(p => p.username === st.owner);
-  if (!canLocalUserControlPlayer(player)) {
+  if (!canLocalUserControlPlayer(player, room)) {
     showToast(`Only @${player.username} can sell buildings on their properties.`, 'amber');
     return;
   }
@@ -2080,7 +2417,7 @@ async function handleToggleMortgage(room, tileId) {
 
   const player = room.players.find(p => p.username === st.owner);
   if (!player) return;
-  if (!canLocalUserControlPlayer(player)) {
+  if (!canLocalUserControlPlayer(player, room)) {
     showToast(`Only @${player.username} can mortgage or unmortgage their properties.`, 'amber');
     return;
   }
@@ -2120,13 +2457,14 @@ async function handleToggleMortgage(room, tileId) {
 // ============================================================================
 function renderPlayerRoster(room) {
   const container = document.getElementById('gamePlayerRoster');
-  const activePlayer = room.players[room.turnIndex];
+  if (!container) return;
+  const activePlayer = (room.players || [])[room.turnIndex || 0] || {};
 
-  container.innerHTML = room.players.map((p) => {
+  container.innerHTML = (room.players || []).map((p) => {
     const isTurn = activePlayer && activePlayer.username === p.username && !p.bankrupt;
     const isDebtor = room.pendingDebt && room.pendingDebt.debtor === p.username;
-    const ownedTiles = BOARD_TILES.filter(t => room.properties[t.id]?.owner === p.username);
-    const tileName = BOARD_TILES[p.position]?.name || 'Start Line';
+    const ownedTiles = BOARD_TILES.filter(t => (room.properties || {})[t.id]?.owner === p.username);
+    const tileName = (BOARD_TILES[p.position || 0] || {}).name || 'GO';
     const isFiltered = selectedPortfolioPlayerId === p.username;
 
     const swatchesHtml = ownedTiles.length > 0 ? `
@@ -2166,14 +2504,14 @@ function renderPlayerRoster(room) {
         <div class="flex items-center justify-between gap-2">
           <div class="flex items-center gap-2.5 min-w-0 cursor-pointer btn-filter-player" data-player="${p.username}" title="Click to filter Owned Properties below">
             <div class="w-8 h-8 rounded-full flex items-center justify-center text-sm shrink-0"
-              style="background:${p.color}30; border:2px solid ${p.color}">
-              ${p.emoji}
+              style="background:${p.color || '#fff'}30; border:2px solid ${p.color || '#fff'}">
+              ${p.emoji || '👤'}
             </div>
             <div class="min-w-0">
               <div class="flex items-center gap-1.5 flex-wrap">
-                <span class="text-xs font-bold text-white truncate">${p.displayName}</span>
+                <span class="text-xs font-bold text-white truncate">${p.displayName || p.username}</span>
                 <span class="text-[11px] text-emerald-400">@${p.username}</span>
-                ${(p.jailFreeCards || 0) > 0 ? `<span class="text-[10px] px-1 rounded bg-sky-600/30 text-sky-300 font-bold" title="Get Out of Jail Free Cards">🃏${p.jailFreeCards}</span>` : ''}
+                ${(p.jailFreeCards || 0) > 0 ? `<span class="text-[10px] px-1 rounded bg-sky-600/30 text-sky-300 font-bold" title="Get Out of Jail Free Cards">🎫${p.jailFreeCards}</span>` : ''}
               </div>
               <div class="text-[11px] text-slate-400 truncate">
                 ${p.bankrupt ? 'Bankrupt' : `${tileName} • <span class="text-slate-200 font-semibold">${ownedTiles.length} deed${ownedTiles.length === 1 ? '' : 's'}</span>`}
@@ -2184,8 +2522,8 @@ function renderPlayerRoster(room) {
           </div>
 
           <div class="text-right shrink-0">
-            <div class="text-xs font-extrabold ${p.money < 100 ? 'text-red-400' : 'text-emerald-400'}">
-              $${p.money}
+            <div class="text-xs font-extrabold ${(p.money || 0) < 100 ? 'text-red-400' : 'text-emerald-400'}">
+              $${p.money || 0}
             </div>
             ${!p.bankrupt ? `
               <button data-partner="${p.username}" class="btn-quick-trade text-[11px] text-amber-300 hover:underline font-semibold">
@@ -2202,46 +2540,51 @@ function renderPlayerRoster(room) {
   container.querySelectorAll('.btn-quick-trade').forEach(btn => {
     btn.addEventListener('click', (e) => {
       e.stopPropagation();
-      openTradeHubModal(room, btn.dataset.partner);
+      openTradeHubModal(allRoomsMap[currentRoomId] || room, btn.dataset.partner);
     });
   });
 
   container.querySelectorAll('.prop-swatch').forEach(btn => {
     btn.addEventListener('click', (e) => {
       e.stopPropagation();
+      const latestRoom = allRoomsMap[currentRoomId] || room;
       selectedInspectTileId = parseInt(btn.dataset.tile, 10);
-      renderMonopolyGrid(room);
-      renderDeedInspector(room, selectedInspectTileId);
+      renderMonopolyGrid(latestRoom);
+      renderDeedInspector(latestRoom, selectedInspectTileId);
     });
   });
 
   container.querySelectorAll('.btn-filter-player').forEach(el => {
     el.addEventListener('click', () => {
+      const latestRoom = allRoomsMap[currentRoomId] || room;
       const targetUser = el.dataset.player;
       selectedPortfolioPlayerId = selectedPortfolioPlayerId === targetUser ? '__ALL__' : targetUser;
-      renderPlayerRoster(room);
-      renderPortfolioSidebar(room);
+      renderPlayerRoster(latestRoom);
+      renderPortfolioSidebar(latestRoom);
     });
   });
 }
 
 function renderPortfolioSidebar(room) {
   const sel = document.getElementById('selectPortfolioPlayer');
+  const listEl = document.getElementById('portfolioDeedList');
+  if (!sel || !listEl) return;
+
   if (
     selectedPortfolioPlayerId !== '__ALL__' &&
-    (!selectedPortfolioPlayerId || !room.players.some(p => p.username === selectedPortfolioPlayerId))
+    (!selectedPortfolioPlayerId || !(room.players || []).some(p => p.username === selectedPortfolioPlayerId))
   ) {
     selectedPortfolioPlayerId = '__ALL__';
   }
 
-  const totalOwnedCount = BOARD_TILES.filter(t => room.properties[t.id]?.owner).length;
+  const totalOwnedCount = BOARD_TILES.filter(t => (room.properties || {})[t.id]?.owner).length;
 
   sel.innerHTML = `
     <option value="__ALL__" ${selectedPortfolioPlayerId === '__ALL__' ? 'selected' : ''}>
       All Players (${totalOwnedCount} owned)
     </option>
-    ${room.players.map(p => {
-      const cnt = BOARD_TILES.filter(t => room.properties[t.id]?.owner === p.username).length;
+    ${(room.players || []).map(p => {
+      const cnt = BOARD_TILES.filter(t => (room.properties || {})[t.id]?.owner === p.username).length;
       return `
         <option value="${p.username}" ${p.username === selectedPortfolioPlayerId ? 'selected' : ''}>
           @${p.username} (${cnt})
@@ -2251,19 +2594,34 @@ function renderPortfolioSidebar(room) {
   `;
 
   sel.onchange = () => {
+    const latestRoom = allRoomsMap[currentRoomId] || room;
     selectedPortfolioPlayerId = sel.value;
-    renderPlayerRoster(room);
-    renderPortfolioSidebar(room);
+    renderPlayerRoster(latestRoom);
+    renderPortfolioSidebar(latestRoom);
   };
 
-  const listEl = document.getElementById('portfolioDeedList');
+  const renderJailCardBanner = (count) => {
+    if (!count || count <= 0) return '';
+    return `
+      <div class="p-2 rounded-lg bg-blue-900/40 border border-blue-500 flex items-center justify-between shadow-sm">
+        <div class="flex items-center gap-2">
+          <span class="text-base">🎫</span>
+          <div>
+            <div class="text-[11px] font-extrabold text-blue-100 uppercase tracking-wide">Get Out of Jail Free</div>
+            <div class="text-[10px] text-blue-300 font-semibold">Special Deck Card</div>
+          </div>
+        </div>
+        <span class="text-xs font-extrabold text-white bg-blue-600 px-2 py-0.5 rounded-md">x${count}</span>
+      </div>
+    `;
+  };
 
   const renderTileRow = (t, ownerObj) => {
     const st = room.properties[t.id];
     const grp = GROUP_COLORS[t.group] || { hex: '#64748b' };
     const isMono = t.type === 'prop' && playerOwnsFullColorGroup(room, ownerObj.username, t.group);
     const isSelected = selectedInspectTileId === t.id;
-    const canManage = canLocalUserControlPlayer(ownerObj);
+    const canManage = canLocalUserControlPlayer(ownerObj, room);
     const hasGroupHouses = colorGroupHasHouses(room, t.group);
     const unmortCost = Math.ceil((t.price / 2) * 1.1);
     const canQuickMort = canManage && !st.mortgaged && !hasGroupHouses;
@@ -2276,7 +2634,7 @@ function renderPortfolioSidebar(room) {
           <div class="min-w-0">
             <div class="flex items-center gap-1.5">
               <span class="text-xs font-bold text-white truncate">${t.name}</span>
-              ${isMono ? '<span class="text-[9px] px-1 py-0.2 rounded bg-amber-400/20 text-amber-300 border border-amber-400/40 font-bold shrink-0">SET</span>' : ''}
+              ${isMono ? '<span class="text-[9px] px-1 rounded bg-amber-400/20 text-amber-300 border border-amber-400/40 font-bold shrink-0">SET</span>' : ''}
             </div>
             <div class="text-[10px] text-slate-400 flex items-center gap-1.5">
               ${st.mortgaged
@@ -2307,66 +2665,71 @@ function renderPortfolioSidebar(room) {
   };
 
   if (selectedPortfolioPlayerId === '__ALL__') {
-    const ownersWithProps = room.players
+    const ownersWithAssets = (room.players || [])
       .map(p => ({
         player: p,
-        tiles: BOARD_TILES.filter(t => room.properties[t.id]?.owner === p.username)
+        tiles: BOARD_TILES.filter(t => (room.properties || {})[t.id]?.owner === p.username),
+        jailCards: p.jailFreeCards || 0
       }))
-      .filter(entry => entry.tiles.length > 0);
+      .filter(entry => entry.tiles.length > 0 || entry.jailCards > 0);
 
-    if (ownersWithProps.length === 0) {
-      listEl.innerHTML = `<div class="text-xs text-slate-400 text-center py-4">No properties owned by any player yet.</div>`;
+    if (ownersWithAssets.length === 0) {
+      listEl.innerHTML = `<div class="text-xs text-slate-400 text-center py-4">No properties or cards owned by any player yet.</div>`;
       return;
     }
 
-    listEl.innerHTML = ownersWithProps.map(({ player, tiles }) => `
+    listEl.innerHTML = ownersWithAssets.map(({ player, tiles, jailCards }) => `
       <div class="space-y-1.5">
         <div class="flex items-center justify-between px-2 py-1 rounded bg-slate-900/90 border border-slate-700/80">
           <div class="flex items-center gap-1.5 min-w-0">
-            <span class="w-3 h-3 rounded-full shrink-0 border border-white/40" style="background:${player.color}"></span>
-            <span class="text-xs font-bold text-white truncate">${player.emoji} @${player.username}</span>
+            <span class="w-3 h-3 rounded-full shrink-0 border border-white/40" style="background:${player.color || '#fff'}"></span>
+            <span class="text-xs font-bold text-white truncate">${player.emoji || '👤'} @${player.username}</span>
             <span class="text-[10px] text-slate-400">(${tiles.length})</span>
           </div>
-          <span class="text-[11px] font-bold ${player.money < 100 ? 'text-red-400' : 'text-emerald-400'}">$${player.money}</span>
+          <span class="text-[11px] font-bold ${(player.money || 0) < 100 ? 'text-red-400' : 'text-emerald-400'}">$${player.money || 0}</span>
         </div>
         <div class="space-y-1 pl-1">
+          ${renderJailCardBanner(jailCards)}
           ${tiles.map(t => renderTileRow(t, player)).join('')}
         </div>
       </div>
     `).join('');
   } else {
-    const ownerObj = room.players.find(p => p.username === selectedPortfolioPlayerId);
-    const ownedTiles = BOARD_TILES.filter(t => room.properties[t.id]?.owner === selectedPortfolioPlayerId);
+    const ownerObj = (room.players || []).find(p => p.username === selectedPortfolioPlayerId);
+    const ownedTiles = BOARD_TILES.filter(t => (room.properties || {})[t.id]?.owner === selectedPortfolioPlayerId);
+    const jailCards = ownerObj ? (ownerObj.jailFreeCards || 0) : 0;
 
-    if (!ownerObj || ownedTiles.length === 0) {
-      listEl.innerHTML = `<div class="text-xs text-slate-400 text-center py-4">No properties owned yet by @${selectedPortfolioPlayerId}.</div>`;
+    if (!ownerObj || (ownedTiles.length === 0 && jailCards === 0)) {
+      listEl.innerHTML = `<div class="text-xs text-slate-400 text-center py-4">No properties or cards owned yet by @${selectedPortfolioPlayerId}.</div>`;
       return;
     }
 
-    listEl.innerHTML = ownedTiles.map(t => renderTileRow(t, ownerObj)).join('');
+    listEl.innerHTML = renderJailCardBanner(jailCards) + ownedTiles.map(t => renderTileRow(t, ownerObj)).join('');
   }
 
   listEl.querySelectorAll('.portfolio-item').forEach(el => {
     el.addEventListener('click', () => {
+      const latestRoom = allRoomsMap[currentRoomId] || room;
       selectedInspectTileId = parseInt(el.dataset.tile, 10);
-      renderMonopolyGrid(room);
-      renderDeedInspector(room, selectedInspectTileId);
+      renderMonopolyGrid(latestRoom);
+      renderDeedInspector(latestRoom, selectedInspectTileId);
     });
   });
 
   listEl.querySelectorAll('.btn-sidebar-mort').forEach(btn => {
     btn.addEventListener('click', (e) => {
       e.stopPropagation();
-      handleToggleMortgage(room, parseInt(btn.dataset.mortTile, 10));
+      handleToggleMortgage(allRoomsMap[currentRoomId] || room, parseInt(btn.dataset.mortTile, 10));
     });
   });
 }
 
 function renderDeedInspector(room, tileId) {
   const card = document.getElementById('deedInspectorCard');
+  if (!card) return;
   const tile = BOARD_TILES[tileId] || BOARD_TILES[0];
-  const st = room.properties[tile.id] || null;
-  const owner = st && st.owner ? room.players.find(p => p.username === st.owner) : null;
+  const st = (room.properties || {})[tile.id] || null;
+  const owner = st && st.owner ? (room.players || []).find(p => p.username === st.owner) : null;
   const grp = tile.group ? GROUP_COLORS[tile.group] : null;
 
   if (tile.type !== 'prop' && tile.type !== 'transit' && tile.type !== 'utility') {
@@ -2425,7 +2788,7 @@ function renderDeedInspector(room, tileId) {
 
   let manageControlsHtml = '';
   if (owner) {
-    const canManage = canLocalUserControlPlayer(owner);
+    const canManage = canLocalUserControlPlayer(owner, room);
     const hasGroupHouses = colorGroupHasHouses(room, tile.group);
     const canBuild = canManage && canBuildHouseOnTile(room, tile, owner.username);
     const canSell = canManage && canSellHouseOnTile(room, tile, owner.username);
@@ -2437,9 +2800,9 @@ function renderDeedInspector(room, tileId) {
       <div class="space-y-2 pt-2 border-t border-slate-300 text-slate-900">
         <div class="flex items-center justify-between text-xs">
           <span class="text-slate-600">Owner:</span>
-          <span class="font-bold flex items-center gap-1">
-            <span class="w-2.5 h-2.5 rounded-full inline-block border border-black/40" style="background:${owner.color}"></span>
-            ${owner.emoji} @${owner.username}
+          <span class="font-bold flex items-center gap-1 ${canManage ? 'text-emerald-800' : ''}">
+            <span class="w-2.5 h-2.5 rounded-full inline-block border border-black/40" style="background:${owner.color || '#fff'}"></span>
+            ${owner.emoji || '👤'} @${owner.username}${myAccount && owner.username === myAccount.username ? ' (You)' : ''}
           </span>
         </div>
         ${canManage ? `
@@ -2476,7 +2839,6 @@ function renderDeedInspector(room, tileId) {
     `;
   }
 
-  // Classic White Paper Title Deed Card
   card.innerHTML = `
     <div class="bg-white text-slate-900 border-2 border-slate-900 rounded-lg p-3 shadow">
       <div class="rounded border-2 border-slate-900 p-2.5 text-center" style="background-color: ${grp ? grp.hex : '#334155'}; color: ${grp ? grp.text : '#ffffff'}">
@@ -2490,28 +2852,31 @@ function renderDeedInspector(room, tileId) {
   `;
 
   const bBuild = document.getElementById('btnInspectorBuild');
-  if (bBuild) bBuild.addEventListener('click', () => handleBuildHouse(room, tile.id));
+  if (bBuild) bBuild.addEventListener('click', () => handleBuildHouse(allRoomsMap[currentRoomId] || room, tile.id));
 
   const bSell = document.getElementById('btnInspectorSell');
-  if (bSell) bSell.addEventListener('click', () => handleSellHouse(room, tile.id));
+  if (bSell) bSell.addEventListener('click', () => handleSellHouse(allRoomsMap[currentRoomId] || room, tile.id));
 
   const bMort = document.getElementById('btnInspectorMortgage');
-  if (bMort) bMort.addEventListener('click', () => handleToggleMortgage(room, tile.id));
+  if (bMort) bMort.addEventListener('click', () => handleToggleMortgage(allRoomsMap[currentRoomId] || room, tile.id));
 
   const bSellTrade = document.getElementById('btnInspectorSellTrade');
   if (bSellTrade && owner) {
-    bSellTrade.addEventListener('click', () => openTradeHubModal(room, null, { fromUser: owner.username, preselectOfferPropId: tile.id }));
+    bSellTrade.addEventListener('click', () => openTradeHubModal(allRoomsMap[currentRoomId] || room, null, { fromUser: owner.username, preselectOfferPropId: tile.id }));
   }
 
   const bOfferTrade = document.getElementById('btnInspectorOfferTrade');
   if (bOfferTrade && owner) {
-    bOfferTrade.addEventListener('click', () => openTradeHubModal(room, owner.username, { preselectRequestPropId: tile.id }));
+    bOfferTrade.addEventListener('click', () => openTradeHubModal(allRoomsMap[currentRoomId] || room, owner.username, { preselectRequestPropId: tile.id }));
   }
 }
 
 function renderActivityLog(room) {
-  document.getElementById('logTurnCounter').textContent = `Turn #${room.turnNumber || 1}`;
+  const counter = document.getElementById('logTurnCounter');
+  if (counter) counter.textContent = `Turn #${room.turnNumber || 1}`;
+
   const logEl = document.getElementById('gameActivityLog');
+  if (!logEl) return;
   const logs = room.logs || [];
 
   logEl.innerHTML = logs.map((item, i) => `
@@ -2522,7 +2887,7 @@ function renderActivityLog(room) {
 }
 
 // ============================================================================
-// 10. PLAYER-TO-PLAYER TRADING & AUCTION FLOATING PANELS
+// 10. PLAYER-TO-PLAYER TRADING & LIVE AUCTION FLOATING PANELS
 // ============================================================================
 function renderTradeHubPropertyLists(room, preselectOfferId = null, preselectRequestId = null, preserveChecked = false) {
   const selFrom = document.getElementById('selectTradeFromPlayer');
@@ -2539,20 +2904,25 @@ function renderTradeHubPropertyLists(room, preselectOfferId = null, preselectReq
     ? new Set(Array.from(document.querySelectorAll('.chk-req-prop:checked')).map(el => parseInt(el.value, 10)))
     : new Set(preselectRequestId !== null ? [preselectRequestId] : []);
 
-  document.getElementById('tradeFromMaxCash').textContent = `$${fromObj ? fromObj.money : 0}`;
-  document.getElementById('tradeToMaxCash').textContent = `$${toObj ? toObj.money : 0}`;
-  document.getElementById('tradeFromMaxCards').textContent = String(fromObj?.jailFreeCards || 0);
-  document.getElementById('tradeToMaxCards').textContent = String(toObj?.jailFreeCards || 0);
+  const fromCash = fromObj ? fromObj.money : 0;
+  const toCash = toObj ? toObj.money : 0;
+  const fromCards = fromObj ? (fromObj.jailFreeCards || 0) : 0;
+  const toCards = toObj ? (toObj.jailFreeCards || 0) : 0;
+
+  document.getElementById('tradeFromMaxCash').textContent = `$${fromCash}`;
+  document.getElementById('tradeToMaxCash').textContent = `$${toCash}`;
+  document.getElementById('tradeFromMaxCards').textContent = String(fromCards);
+  document.getElementById('tradeToMaxCards').textContent = String(toCards);
 
   const inOfferCash = document.getElementById('inputTradeOfferCash');
   const inReqCash = document.getElementById('inputTradeRequestCash');
   const inOfferCards = document.getElementById('inputTradeOfferCards');
   const inReqCards = document.getElementById('inputTradeRequestCards');
 
-  inOfferCash.max = String(fromObj ? fromObj.money : 0);
-  inReqCash.max = String(toObj ? toObj.money : 0);
-  inOfferCards.max = String(fromObj?.jailFreeCards || 0);
-  inReqCards.max = String(toObj?.jailFreeCards || 0);
+  inOfferCash.min = 0; inOfferCash.max = fromCash;
+  inReqCash.min = 0; inReqCash.max = toCash;
+  inOfferCards.min = 0; inOfferCards.max = Math.min(2, fromCards);
+  inReqCards.min = 0; inReqCards.max = Math.min(2, toCards);
 
   if (!preserveChecked) {
     inOfferCash.value = '0';
@@ -2561,8 +2931,29 @@ function renderTradeHubPropertyLists(room, preselectOfferId = null, preselectReq
     inReqCards.value = '0';
   }
 
-  const fromProps = BOARD_TILES.filter(t => room.properties[t.id]?.owner === fromUser);
-  const toProps = BOARD_TILES.filter(t => room.properties[t.id]?.owner === toUser);
+  inOfferCash.oninput = () => {
+    const val = parseInt(inOfferCash.value, 10) || 0;
+    if (val < 0) inOfferCash.value = 0;
+    if (val > fromCash) inOfferCash.value = fromCash;
+  };
+  inReqCash.oninput = () => {
+    const val = parseInt(inReqCash.value, 10) || 0;
+    if (val < 0) inReqCash.value = 0;
+    if (val > toCash) inReqCash.value = toCash;
+  };
+  inOfferCards.oninput = () => {
+    const val = parseInt(inOfferCards.value, 10) || 0;
+    if (val < 0) inOfferCards.value = 0;
+    if (val > Math.min(2, fromCards)) inOfferCards.value = Math.min(2, fromCards);
+  };
+  inReqCards.oninput = () => {
+    const val = parseInt(inReqCards.value, 10) || 0;
+    if (val < 0) inReqCards.value = 0;
+    if (val > Math.min(2, toCards)) inReqCards.value = Math.min(2, toCards);
+  };
+
+  const fromProps = BOARD_TILES.filter(t => (room.properties || {})[t.id]?.owner === fromUser);
+  const toProps = BOARD_TILES.filter(t => (room.properties || {})[t.id]?.owner === toUser);
 
   const renderPropList = (tiles, cls, checkedSet) => {
     if (tiles.length === 0) return `<div class="text-xs text-slate-400 py-2">No properties owned.</div>`;
@@ -2600,7 +2991,7 @@ function renderTradeHubPropertyLists(room, preselectOfferId = null, preselectReq
 function refreshOpenTradeHubIfVisible(room) {
   const modal = document.getElementById('modalTradeHub');
   if (!modal || modal.classList.contains('hidden')) return;
-  const activePlayers = room.players.filter(p => !p.bankrupt);
+  const activePlayers = (room.players || []).filter(p => !p.bankrupt);
   if (activePlayers.length < 2) {
     modal.classList.add('hidden');
     return;
@@ -2611,52 +3002,58 @@ function refreshOpenTradeHubIfVisible(room) {
   const curFrom = selFrom.value;
   const curTo = selTo.value;
 
-  selFrom.innerHTML = activePlayers.map(p => `<option value="${p.username}" ${p.username === curFrom ? 'selected' : ''}>@${p.username} ($${p.money})</option>`).join('');
-  selTo.innerHTML = activePlayers.map(p => `<option value="${p.username}" ${p.username === curTo ? 'selected' : ''}>@${p.username} ($${p.money})</option>`).join('');
+  const controllablePlayers = activePlayers.filter(p => canLocalUserControlPlayer(p, room));
+  const fromPool = controllablePlayers.length > 0 ? controllablePlayers : activePlayers;
+
+  selFrom.innerHTML = fromPool.map(p => `<option value="${p.username}" ${p.username === curFrom ? 'selected' : ''}>@${p.username} ($${p.money})</option>`).join('');
+  selFrom.disabled = fromPool.length <= 1;
+
+  const toPool = activePlayers.filter(p => p.username !== selFrom.value);
+  selTo.innerHTML = toPool.map(p => `<option value="${p.username}" ${p.username === curTo ? 'selected' : ''}>@${p.username} ($${p.money})</option>`).join('');
 
   renderTradeHubPropertyLists(room, null, null, true);
 }
 
 function openTradeHubModal(room, defaultPartnerUsername = null, options = {}) {
   const modal = document.getElementById('modalTradeHub');
-  const activePlayers = room.players.filter(p => !p.bankrupt);
+  const activePlayers = (room.players || []).filter(p => !p.bankrupt);
   if (activePlayers.length < 2) return;
+
+  const controllablePlayers = activePlayers.filter(p => canLocalUserControlPlayer(p, room));
+  if (myAccount && controllablePlayers.length === 0) {
+    showToast('Spectators cannot propose trades.', 'rose');
+    return;
+  }
 
   const selFrom = document.getElementById('selectTradeFromPlayer');
   const selTo = document.getElementById('selectTradeToPlayer');
+  const fromPool = controllablePlayers.length > 0 ? controllablePlayers : activePlayers;
 
-  const preferredFrom = options.fromUser && activePlayers.some(p => p.username === options.fromUser)
+  const defaultFrom = options.fromUser && fromPool.some(p => p.username === options.fromUser)
     ? options.fromUser
-    : ((myAccount && activePlayers.some(p => p.username === myAccount.username))
-      ? myAccount.username
-      : room.players[room.turnIndex].username);
+    : (myAccount && fromPool.some(p => p.username === myAccount.username) ? myAccount.username : fromPool[0].username);
 
-  let defaultFrom = preferredFrom;
-  let defaultTo = defaultPartnerUsername && defaultPartnerUsername !== defaultFrom
-    ? defaultPartnerUsername
-    : (activePlayers.find(p => p.username !== defaultFrom)?.username || activePlayers[0].username);
+  selFrom.innerHTML = fromPool.map(p => `<option value="${p.username}" ${p.username === defaultFrom ? 'selected' : ''}>@${p.username} ($${p.money})</option>`).join('');
+  selFrom.disabled = fromPool.length <= 1;
 
-  if (defaultFrom === defaultTo) {
-    defaultTo = activePlayers.find(p => p.username !== defaultFrom)?.username || defaultTo;
-  }
+  const rebuildToOptions = (preferredTo) => {
+    const latestRoom = allRoomsMap[currentRoomId] || room;
+    const latestActive = (latestRoom.players || []).filter(p => !p.bankrupt && p.username !== selFrom.value);
+    const chosenTo = preferredTo && latestActive.some(p => p.username === preferredTo)
+      ? preferredTo
+      : (latestActive[0]?.username || '');
+    selTo.innerHTML = latestActive.map(p => `<option value="${p.username}" ${p.username === chosenTo ? 'selected' : ''}>@${p.username} ($${p.money})</option>`).join('');
+  };
 
-  selFrom.innerHTML = activePlayers.map(p => `<option value="${p.username}" ${p.username === defaultFrom ? 'selected' : ''}>@${p.username} ($${p.money})</option>`).join('');
-  selTo.innerHTML = activePlayers.map(p => `<option value="${p.username}" ${p.username === defaultTo ? 'selected' : ''}>@${p.username} ($${p.money})</option>`).join('');
+  rebuildToOptions(defaultPartnerUsername);
 
   selFrom.onchange = () => {
     const latestRoom = allRoomsMap[currentRoomId] || room;
-    if (selFrom.value === selTo.value) {
-      const other = latestRoom.players.find(p => !p.bankrupt && p.username !== selFrom.value);
-      if (other) selTo.value = other.username;
-    }
+    rebuildToOptions(selTo.value);
     renderTradeHubPropertyLists(latestRoom, null, null, false);
   };
   selTo.onchange = () => {
     const latestRoom = allRoomsMap[currentRoomId] || room;
-    if (selTo.value === selFrom.value) {
-      const other = latestRoom.players.find(p => !p.bankrupt && p.username !== selTo.value);
-      if (other) selFrom.value = other.username;
-    }
     renderTradeHubPropertyLists(latestRoom, null, null, false);
   };
 
@@ -2694,19 +3091,27 @@ async function submitTradeProposal() {
     return;
   }
 
-  const offerCash = Math.max(0, parseInt(document.getElementById('inputTradeOfferCash').value, 10) || 0);
-  const requestCash = Math.max(0, parseInt(document.getElementById('inputTradeRequestCash').value, 10) || 0);
-  const offerCards = Math.max(0, parseInt(document.getElementById('inputTradeOfferCards').value, 10) || 0);
-  const requestCards = Math.max(0, parseInt(document.getElementById('inputTradeRequestCards').value, 10) || 0);
+  const rawOfferCash = parseInt(document.getElementById('inputTradeOfferCash').value, 10);
+  const rawReqCash = parseInt(document.getElementById('inputTradeRequestCash').value, 10);
+  const rawOfferCards = parseInt(document.getElementById('inputTradeOfferCards').value, 10);
+  const rawReqCards = parseInt(document.getElementById('inputTradeRequestCards').value, 10);
 
-  if (offerCash > fromPlayer.money || requestCash > toPlayer.money) {
-    errBox.textContent = 'Cash amount exceeds player balance.';
+  const offerCash = isNaN(rawOfferCash) ? 0 : rawOfferCash;
+  const requestCash = isNaN(rawReqCash) ? 0 : rawReqCash;
+  const offerCards = isNaN(rawOfferCards) ? 0 : rawOfferCards;
+  const requestCards = isNaN(rawReqCards) ? 0 : rawReqCards;
+
+  if (offerCash < 0 || requestCash < 0 || offerCash > fromPlayer.money || requestCash > toPlayer.money) {
+    errBox.textContent = 'Invalid number error: Cash amount exceeds player balance or is invalid.';
     errBox.classList.remove('hidden');
     return;
   }
 
-  if (offerCards > (fromPlayer.jailFreeCards || 0) || requestCards > (toPlayer.jailFreeCards || 0)) {
-    errBox.textContent = 'Get Out of Jail Free card count exceeds what the player holds.';
+  const fromCards = fromPlayer.jailFreeCards || 0;
+  const toCards = toPlayer.jailFreeCards || 0;
+
+  if (offerCards < 0 || offerCards > 2 || offerCards > fromCards || requestCards < 0 || requestCards > 2 || requestCards > toCards) {
+    errBox.textContent = 'Invalid number error: Get Out of Jail Free card count is invalid.';
     errBox.classList.remove('hidden');
     return;
   }
@@ -2764,7 +3169,6 @@ async function executeAcceptActiveTrade(room) {
     return;
   }
 
-  // Re-validate balances, cards, ownership, and unimproved color groups at acceptance time
   if (fromP.money < (tr.offerCash || 0) || toP.money < (tr.requestCash || 0)) {
     showToast('Trade cannot be completed: one player no longer has enough cash.', 'rose');
     return;
@@ -2826,14 +3230,17 @@ function syncTradeAndAuctionModals(room) {
   const tradeModal = document.getElementById('modalIncomingTrade');
   if (room.activeTrade) {
     const tr = room.activeTrade;
+    const fromObj = (room.players || []).find(p => p.username === tr.from);
+    const toObj = (room.players || []).find(p => p.username === tr.to);
+    const canRespond = canLocalUserControlPlayer(toObj, room);
+    const canCancel = canLocalUserControlPlayer(fromObj, room);
+
     const isNewTrade = tr.id !== lastTradeIdSeen;
     if (isNewTrade) {
       lastTradeIdSeen = tr.id;
-      const toPlayerObj = room.players.find(p => p.username === tr.to);
-      const isInvolved = !myAccount || myAccount.username === tr.from || myAccount.username === tr.to || (toPlayerObj && toPlayerObj.isSimulated);
       resetPanelPosition(document.getElementById('panelIncomingTrade'));
-      // Auto-expand for involved players; keep compact pill for spectators so their board stays clear
-      setIncomingTradeMinimized(!isInvolved);
+      // Expand automatically for recipient/sender; keep compact pill for spectators
+      setIncomingTradeMinimized(!(canRespond || canCancel));
     }
 
     tradeModal.classList.remove('hidden');
@@ -2843,7 +3250,7 @@ function syncTradeAndAuctionModals(room) {
       if (!ids || ids.length === 0) return '<div class="text-slate-400 text-xs">No properties</div>';
       return ids.map(id => {
         const t = BOARD_TILES[id];
-        const st = room.properties[id];
+        const st = (room.properties || {})[id];
         const grp = GROUP_COLORS[t.group] || { hex: '#64748b' };
         return `
           <button type="button" data-trade-inspect="${id}" class="btn-trade-inspect w-full text-left flex items-center justify-between gap-1.5 text-xs text-white font-semibold hover:bg-slate-800 px-1.5 py-1 rounded transition">
@@ -2861,29 +3268,25 @@ function syncTradeAndAuctionModals(room) {
       <div class="p-3 rounded-lg bg-slate-900 border border-slate-700 space-y-1.5">
         <div class="text-xs font-bold text-emerald-400">@${tr.from} Offers:</div>
         <div class="text-sm font-bold text-white">$${tr.offerCash || 0} Cash</div>
-        ${(tr.offerCards || 0) > 0 ? `<div class="text-xs font-semibold text-sky-300">🃏 ${tr.offerCards} Get Out of Jail Free Card(s)</div>` : ''}
+        ${(tr.offerCards || 0) > 0 ? `<div class="text-xs font-extrabold text-blue-300 bg-blue-900/30 p-1.5 rounded border border-blue-500/50">🎫 ${tr.offerCards}x Get Out of Jail Free Card</div>` : ''}
         <div class="space-y-0.5 pt-1 border-t border-slate-800">${formatProps(tr.offerProps)}</div>
       </div>
       <div class="p-3 rounded-lg bg-slate-900 border border-slate-700 space-y-1.5">
         <div class="text-xs font-bold text-sky-400">@${tr.to} Gives:</div>
         <div class="text-sm font-bold text-white">$${tr.requestCash || 0} Cash</div>
-        ${(tr.requestCards || 0) > 0 ? `<div class="text-xs font-semibold text-sky-300">🃏 ${tr.requestCards} Get Out of Jail Free Card(s)</div>` : ''}
+        ${(tr.requestCards || 0) > 0 ? `<div class="text-xs font-extrabold text-blue-300 bg-blue-900/30 p-1.5 rounded border border-blue-500/50">🎫 ${tr.requestCards}x Get Out of Jail Free Card</div>` : ''}
         <div class="space-y-0.5 pt-1 border-t border-slate-800">${formatProps(tr.requestProps)}</div>
       </div>
     `;
 
     document.getElementById('incomingTradeBody').querySelectorAll('.btn-trade-inspect').forEach(btn => {
       btn.addEventListener('click', () => {
+        const latestRoom = allRoomsMap[currentRoomId] || room;
         selectedInspectTileId = parseInt(btn.dataset.tradeInspect, 10);
-        renderMonopolyGrid(room);
-        renderDeedInspector(room, selectedInspectTileId);
+        renderMonopolyGrid(latestRoom);
+        renderDeedInspector(latestRoom, selectedInspectTileId);
       });
     });
-
-    const fromObj = room.players.find(p => p.username === tr.from);
-    const toObj = room.players.find(p => p.username === tr.to);
-    const canRespond = canLocalUserControlPlayer(toObj);
-    const canCancel = canLocalUserControlPlayer(fromObj);
 
     const actionsEl = document.getElementById('incomingTradeActions');
     if (canRespond) {
@@ -2895,8 +3298,8 @@ function syncTradeAndAuctionModals(room) {
           Accept Trade
         </button>
       `;
-      document.getElementById('btnAcceptTradeOffer').onclick = () => executeAcceptActiveTrade(room);
-      document.getElementById('btnDeclineTradeOffer').onclick = () => executeDeclineActiveTrade(room, false);
+      document.getElementById('btnAcceptTradeOffer').onclick = () => executeAcceptActiveTrade(allRoomsMap[currentRoomId] || room);
+      document.getElementById('btnDeclineTradeOffer').onclick = () => executeDeclineActiveTrade(allRoomsMap[currentRoomId] || room, false);
     } else if (canCancel) {
       actionsEl.innerHTML = `
         <span class="text-xs text-slate-300 mr-auto">Waiting for <strong class="text-amber-300">@${tr.to}</strong> to respond...</span>
@@ -2904,7 +3307,7 @@ function syncTradeAndAuctionModals(room) {
           Cancel Offer
         </button>
       `;
-      document.getElementById('btnCancelTradeOffer').onclick = () => executeDeclineActiveTrade(room, true);
+      document.getElementById('btnCancelTradeOffer').onclick = () => executeDeclineActiveTrade(allRoomsMap[currentRoomId] || room, true);
     } else {
       actionsEl.innerHTML = `
         <span class="text-xs text-slate-400">Waiting for @${tr.to} to accept or decline this trade.</span>
@@ -2916,6 +3319,11 @@ function syncTradeAndAuctionModals(room) {
   }
 
   const auctionModal = document.getElementById('modalAuction');
+  if (globalAuctionInterval) {
+    clearInterval(globalAuctionInterval);
+    globalAuctionInterval = null;
+  }
+
   if (room.activeAuction) {
     const auc = room.activeAuction;
     const tile = BOARD_TILES[auc.tileId];
@@ -2927,31 +3335,31 @@ function syncTradeAndAuctionModals(room) {
     }
 
     const passedList = Array.isArray(auc.passedPlayers) ? auc.passedPlayers : [];
-    const activePlayers = room.players.filter(p => !p.bankrupt);
+    const activePlayers = (room.players || []).filter(p => !p.bankrupt);
     const passedCount = activePlayers.filter(p => passedList.includes(p.username)).length;
     const remainingBidders = activePlayers.filter(p => !passedList.includes(p.username));
+    const allOthersPassed = (auc.highBidder && remainingBidders.length <= 1) || remainingBidders.length === 0;
 
     auctionModal.classList.remove('hidden');
 
-    document.getElementById('auctionTileName').textContent = `${tile.name} (List Price: $${tile.price})`;
+    document.getElementById('auctionTileName').textContent = `${tile.name} (Value: $${tile.price})`;
     document.getElementById('auctionHighBid').textContent = `$${auc.highBid || 0}`;
     document.getElementById('auctionHighBidder').textContent = auc.highBidder
       ? `Leader: @${auc.highBidder}`
       : 'No bids yet';
     document.getElementById('auctionPassedSummary').textContent = `${passedCount}/${activePlayers.length} passed`;
 
-    const allOthersPassed = (auc.highBidder && remainingBidders.length <= 1) || remainingBidders.length === 0;
     const hintEl = document.getElementById('auctionStatusHint');
     if (hintEl) {
       hintEl.textContent = allOthersPassed
-        ? (auc.highBidder ? `All others passed — award to @${auc.highBidder}!` : 'All players passed — close auction.')
-        : 'Highest bidder wins the deed.';
+        ? (auc.highBidder ? `All others passed — ready to award to @${auc.highBidder}!` : 'All players passed.')
+        : 'Late bids extend timer to 10s.';
     }
 
     const biddersHtml = activePlayers.map(p => {
       const isLeader = auc.highBidder === p.username;
       const hasPassed = passedList.includes(p.username);
-      const canControl = canLocalUserControlPlayer(p);
+      const canIBid = canLocalUserControlPlayer(p, room);
       const minNext = (auc.highBid || 0) + 1;
       const next10 = (auc.highBid || 0) + 10;
       const next50 = (auc.highBid || 0) + 50;
@@ -2961,7 +3369,7 @@ function syncTradeAndAuctionModals(room) {
         controlsHtml = `<span class="text-[11px] px-2.5 py-1 rounded bg-emerald-600/30 border border-emerald-500/50 text-emerald-300 font-bold">Leading</span>`;
       } else if (hasPassed) {
         controlsHtml = `<span class="text-[11px] px-2.5 py-1 rounded bg-slate-800 border border-slate-700 text-slate-400 font-semibold">Passed</span>`;
-      } else if (!canControl) {
+      } else if (!canIBid) {
         controlsHtml = `<span class="text-[11px] text-slate-400 italic">Bidding...</span>`;
       } else {
         controlsHtml = `
@@ -2995,7 +3403,7 @@ function syncTradeAndAuctionModals(room) {
             : 'bg-slate-900 border-slate-700'
         }">
           <div class="min-w-0">
-            <div class="text-xs font-bold text-white truncate">${p.emoji} @${p.username}</div>
+            <div class="text-xs font-bold text-white truncate">${p.emoji || '👤'} @${p.username}</div>
             <div class="text-[11px] ${p.money < minNext ? 'text-red-400' : 'text-emerald-400'} font-semibold">$${p.money}</div>
           </div>
           ${controlsHtml}
@@ -3004,69 +3412,85 @@ function syncTradeAndAuctionModals(room) {
     }).join('');
 
     const listEl = document.getElementById('auctionBiddersList');
-    listEl.innerHTML = biddersHtml;
+    if (listEl) {
+      listEl.innerHTML = biddersHtml;
+      listEl.querySelectorAll('.btn-auction-bid').forEach(btn => {
+        btn.addEventListener('click', async () => {
+          const latestRoom = allRoomsMap[currentRoomId] || room;
+          if (!latestRoom.activeAuction) return;
+          const bidderUser = btn.dataset.user;
+          const bidAmt = parseInt(btn.dataset.bid, 10);
+          const bidderObj = latestRoom.players.find(p => p.username === bidderUser && !p.bankrupt);
+          if (!bidderObj || bidderObj.money < bidAmt || bidAmt <= (latestRoom.activeAuction.highBid || 0)) return;
 
-    listEl.querySelectorAll('.btn-auction-bid').forEach(btn => {
-      btn.addEventListener('click', async () => {
-        const bidderUser = btn.dataset.user;
-        const bidAmt = parseInt(btn.dataset.bid, 10);
-        const bidderObj = room.players.find(p => p.username === bidderUser && !p.bankrupt);
-        if (!bidderObj || bidderObj.money < bidAmt || bidAmt <= (room.activeAuction.highBid || 0)) return;
-        room.activeAuction.highBidder = bidderUser;
-        room.activeAuction.highBid = bidAmt;
-        room.activeAuction.passedPlayers = (room.activeAuction.passedPlayers || []).filter(u => u !== bidderUser);
-        playSfx('cash');
-        await saveRoomState(room);
-      });
-    });
+          latestRoom.activeAuction.highBidder = bidderUser;
+          latestRoom.activeAuction.highBid = bidAmt;
+          latestRoom.activeAuction.passedPlayers = (latestRoom.activeAuction.passedPlayers || []).filter(u => u !== bidderUser);
 
-    listEl.querySelectorAll('.btn-auction-pass').forEach(btn => {
-      btn.addEventListener('click', async () => {
-        const passUser = btn.dataset.passUser;
-        if (!Array.isArray(room.activeAuction.passedPlayers)) room.activeAuction.passedPlayers = [];
-        if (!room.activeAuction.passedPlayers.includes(passUser)) {
-          room.activeAuction.passedPlayers.push(passUser);
-        }
-        await saveRoomState(room);
+          const now = Date.now();
+          if (latestRoom.activeAuction.endTime && latestRoom.activeAuction.endTime - now < 10000) {
+            latestRoom.activeAuction.endTime = now + 10000;
+          }
+
+          playSfx('cash');
+          await saveRoomState(latestRoom);
+        });
       });
-    });
+
+      listEl.querySelectorAll('.btn-auction-pass').forEach(btn => {
+        btn.addEventListener('click', async () => {
+          const latestRoom = allRoomsMap[currentRoomId] || room;
+          if (!latestRoom.activeAuction) return;
+          const passUser = btn.dataset.passUser;
+          if (!Array.isArray(latestRoom.activeAuction.passedPlayers)) latestRoom.activeAuction.passedPlayers = [];
+          if (!latestRoom.activeAuction.passedPlayers.includes(passUser)) {
+            latestRoom.activeAuction.passedPlayers.push(passUser);
+          }
+          await saveRoomState(latestRoom);
+        });
+      });
+    }
 
     const btnFinalize = document.getElementById('btnFinalizeAuction');
-    btnFinalize.textContent = auc.highBidder
-      ? `Sold! Award ($${auc.highBid})`
-      : 'Close (No Bids)';
-    btnFinalize.className = `px-4 py-2 rounded-lg text-white font-bold text-xs shadow transition whitespace-nowrap ${
-      allOthersPassed ? 'bg-emerald-500 hover:bg-emerald-400 ring-2 ring-emerald-300' : 'bg-emerald-600 hover:bg-emerald-500'
-    }`;
+    if (btnFinalize) {
+      const isHost = !myAccount || room.hostUsername === myAccount.username;
+      const endTime = auc.endTime || (Date.now() + 60000);
 
-    btnFinalize.onclick = async () => {
-      if (auc.highBidder) {
-        const winner = room.players.find(p => p.username === auc.highBidder && !p.bankrupt);
-        if (!winner || winner.money < auc.highBid) {
-          showToast(`@${auc.highBidder} does not have $${auc.highBid} to complete the purchase!`, 'rose');
+      if (allOthersPassed && isHost) {
+        btnFinalize.disabled = false;
+        btnFinalize.className = 'px-4 py-2 rounded-lg bg-emerald-500 hover:bg-emerald-400 ring-2 ring-emerald-300 text-white font-bold text-xs shadow transition whitespace-nowrap';
+        btnFinalize.textContent = auc.highBidder ? `Sold! Award ($${auc.highBid})` : 'Close (No Bids)';
+        btnFinalize.onclick = () => finalizeActiveAuction(allRoomsMap[currentRoomId] || room);
+      } else {
+        btnFinalize.disabled = true;
+        btnFinalize.onclick = null;
+        btnFinalize.className = 'px-4 py-2 rounded-lg bg-emerald-700 opacity-75 cursor-not-allowed text-white font-bold text-xs shadow whitespace-nowrap';
+        const initialLeft = Math.max(0, Math.ceil((endTime - Date.now()) / 1000));
+        btnFinalize.textContent = initialLeft > 0 ? `Closing in ${initialLeft}s...` : 'Awarding...';
+      }
+
+      globalAuctionInterval = setInterval(() => {
+        const latestRoom = allRoomsMap[currentRoomId] || room;
+        if (!latestRoom || !latestRoom.activeAuction) {
+          clearInterval(globalAuctionInterval);
+          globalAuctionInterval = null;
           return;
         }
-        winner.money -= auc.highBid;
-        room.properties[auc.tileId] = {
-          owner: winner.username,
-          houses: 0,
-          mortgaged: false
-        };
-        room.logs.unshift({
-          time: Date.now(),
-          text: `@${winner.username} won ${tile.name} at auction for $${auc.highBid}!`
-        });
-      } else {
-        room.logs.unshift({
-          time: Date.now(),
-          text: `No bids were placed — ${tile.name} remains unowned.`
-        });
-      }
-      room.activeAuction = null;
-      room.turnPhase = 'POST_ROLL';
-      playSfx('buy');
-      await saveRoomState(room);
-    };
+        const timeLeft = Math.max(0, Math.ceil((endTime - Date.now()) / 1000));
+        if (timeLeft > 0) {
+          if (!allOthersPassed || !isHost) {
+            btnFinalize.textContent = `Closing in ${timeLeft}s...`;
+          }
+        } else {
+          btnFinalize.textContent = 'Awarding...';
+          clearInterval(globalAuctionInterval);
+          globalAuctionInterval = null;
+          if (isHost && latestRoom.activeAuction) {
+            finalizeActiveAuction(latestRoom);
+          }
+        }
+      }, 500);
+    }
   } else {
     lastAuctionKeySeen = null;
     auctionModal.classList.add('hidden');
@@ -3074,15 +3498,369 @@ function syncTradeAndAuctionModals(room) {
 }
 
 // ============================================================================
-// 11. EVENT LISTENERS ON LOAD
+// 11. VOTE TO END GAME, RESIGN, & PRE-GAME ORDER ROLL MODALS
+// ============================================================================
+async function executeVoteEndGame(room) {
+  if (!myAccount) return;
+  const activePlayers = (room.players || []).filter(p => !p.bankrupt);
+  if (activePlayers.length < 2) return;
+
+  room.activeEndVote = {
+    initiator: myAccount.username,
+    yesVotes: [myAccount.username],
+    noVotes: [],
+    expiresAt: Date.now() + 60000
+  };
+
+  activePlayers.forEach(p => {
+    if (p.isSimulated && !room.activeEndVote.yesVotes.includes(p.username)) {
+      room.activeEndVote.yesVotes.push(p.username);
+    }
+  });
+
+  // Check if already passed (e.g. host + simulated players form majority)
+  const totalActive = activePlayers.length;
+  const votesNeededForYes = Math.floor(totalActive / 2) + 1;
+  if (room.activeEndVote.yesVotes.length >= votesNeededForYes) {
+    room.status = 'finished';
+    room.activeEndVote = null;
+    const rankedPlayers = activePlayers.map(p => ({ ...p, nw: calculateNetWorth(room, p) })).sort((a, b) => b.nw - a.nw);
+    room.winnerName = `${rankedPlayers[0].displayName} (@${rankedPlayers[0].username})`;
+    room.logs.unshift({ time: Date.now(), text: `Majority voted YES! @${rankedPlayers[0].username} wins by Net Worth!` });
+    playSfx('trade');
+    await saveRoomState(room);
+    return;
+  }
+
+  if (!room.logs) room.logs = [];
+  room.logs.unshift({ time: Date.now(), text: `@${myAccount.username} called a vote to end the game (60s to decide).` });
+
+  playSfx('jail');
+  await saveRoomState(room);
+}
+
+async function submitVoteDecision(room, isYes) {
+  if (!myAccount || !room.activeEndVote) return;
+
+  if (Date.now() > room.activeEndVote.expiresAt) {
+    room.activeEndVote = null;
+    if (!room.logs) room.logs = [];
+    room.logs.unshift({ time: Date.now(), text: `The vote to end the game expired and was reset.` });
+    await saveRoomState(room);
+    return;
+  }
+
+  const username = myAccount.username;
+  if (isYes && !room.activeEndVote.yesVotes.includes(username)) {
+    room.activeEndVote.yesVotes.push(username);
+  } else if (!isYes && !room.activeEndVote.noVotes.includes(username)) {
+    room.activeEndVote.noVotes.push(username);
+  }
+
+  const activePlayers = (room.players || []).filter(p => !p.bankrupt);
+  const totalActive = activePlayers.length;
+  const votesNeededForYes = Math.floor(totalActive / 2) + 1;
+  const votesNeededForNo = totalActive - votesNeededForYes + 1;
+
+  if (room.activeEndVote.yesVotes.length >= votesNeededForYes) {
+    room.status = 'finished';
+    room.activeEndVote = null;
+    const rankedPlayers = activePlayers.map(p => ({
+      ...p,
+      nw: calculateNetWorth(room, p)
+    })).sort((a, b) => b.nw - a.nw);
+
+    room.winnerName = `${rankedPlayers[0].displayName} (@${rankedPlayers[0].username})`;
+    if (!room.logs) room.logs = [];
+    room.logs.unshift({ time: Date.now(), text: `Majority voted YES! @${rankedPlayers[0].username} wins by Net Worth!` });
+    playSfx('trade');
+  } else if (room.activeEndVote.noVotes.length >= votesNeededForNo) {
+    if (!room.logs) room.logs = [];
+    room.logs.unshift({ time: Date.now(), text: `The vote to end the game failed (Majority rejected).` });
+    room.activeEndVote = null;
+  }
+
+  await saveRoomState(room);
+}
+
+function syncEndGameVoteModal(room) {
+  let voteModal = document.getElementById('modalVoteEndGame');
+  if (!voteModal) {
+    voteModal = document.createElement('div');
+    voteModal.id = 'modalVoteEndGame';
+    voteModal.className = 'fixed inset-0 z-[60] hidden bg-black/80 flex items-center justify-center p-4';
+    voteModal.innerHTML = `
+      <div class="bg-slate-800 border-2 border-amber-500 rounded-xl max-w-sm w-full p-5 shadow-2xl text-center space-y-4">
+        <div class="text-4xl mb-2">⚠️</div>
+        <h3 class="text-lg font-bold text-white">End Game Request</h3>
+        <p id="voteEndGameText" class="text-sm font-semibold text-slate-300"></p>
+        <div class="flex items-center justify-center gap-3 pt-3 border-t border-slate-700">
+          <button id="btnVoteContinue" class="px-4 py-2 rounded-lg bg-slate-700 hover:bg-slate-600 text-white font-bold text-xs">Continue Playing</button>
+          <button id="btnVoteEnd" class="px-4 py-2 rounded-lg bg-red-600 hover:bg-red-500 text-white font-bold text-xs shadow">End Game</button>
+        </div>
+      </div>
+    `;
+    document.body.appendChild(voteModal);
+
+    document.getElementById('btnVoteContinue').onclick = async () => {
+      if (currentRoomId && allRoomsMap[currentRoomId]) await submitVoteDecision(allRoomsMap[currentRoomId], false);
+    };
+    document.getElementById('btnVoteEnd').onclick = async () => {
+      if (currentRoomId && allRoomsMap[currentRoomId]) await submitVoteDecision(allRoomsMap[currentRoomId], true);
+    };
+  }
+
+  if (room.activeEndVote && Date.now() > room.activeEndVote.expiresAt) {
+    room.activeEndVote = null;
+  }
+
+  if (room.activeEndVote && myAccount) {
+    const hasVoted = room.activeEndVote.yesVotes.includes(myAccount.username) || room.activeEndVote.noVotes.includes(myAccount.username);
+    const amIPlaying = (room.players || []).some(p => p.username === myAccount.username && !p.bankrupt);
+
+    if (amIPlaying && !hasVoted) {
+      document.getElementById('voteEndGameText').textContent = `@${room.activeEndVote.initiator} wants to end the game early and calculate final Net Worth. What is your decision?`;
+      voteModal.classList.remove('hidden');
+    } else {
+      voteModal.classList.add('hidden');
+    }
+  } else {
+    voteModal.classList.add('hidden');
+  }
+}
+
+function syncResignModal(room) {
+  let modal = document.getElementById('modalResignConfirm');
+  if (!modal) {
+    modal = document.createElement('div');
+    modal.id = 'modalResignConfirm';
+    modal.className = 'fixed inset-0 z-[70] hidden bg-black/80 flex items-center justify-center p-4';
+    modal.innerHTML = `
+      <div class="bg-slate-800 border-2 border-red-500 rounded-xl max-w-sm w-full p-5 shadow-2xl text-center space-y-4">
+        <div class="text-4xl mb-2">🏳️</div>
+        <h3 class="text-lg font-bold text-white">Resign from Game?</h3>
+        <p class="text-sm font-semibold text-slate-300">Are you sure? All your properties will return to the bank, your debt will be cleared, and you will be eliminated.</p>
+        <div class="flex items-center justify-center gap-3 pt-3 border-t border-slate-700">
+          <button id="btnCancelResign" class="px-4 py-2 rounded-lg bg-slate-700 hover:bg-slate-600 text-white font-bold text-xs">Cancel</button>
+          <button id="btnConfirmResign" class="px-4 py-2 rounded-lg bg-red-600 hover:bg-red-500 text-white font-bold text-xs shadow">Yes, Resign</button>
+        </div>
+      </div>
+    `;
+    document.body.appendChild(modal);
+
+    document.getElementById('btnCancelResign').onclick = () => {
+      document.getElementById('modalResignConfirm').classList.add('hidden');
+    };
+    document.getElementById('btnConfirmResign').onclick = async () => {
+      if (currentRoomId && allRoomsMap[currentRoomId]) {
+        await executeResign(allRoomsMap[currentRoomId]);
+      }
+    };
+  }
+}
+
+async function executeResign(room) {
+  if (!myAccount) return;
+  const player = room.players.find(p => p.username === myAccount.username);
+  if (!player || player.bankrupt) return;
+
+  player.bankrupt = true;
+  player.money = 0;
+  player.jailFreeCards = 0;
+
+  // Cancel any pending trade involving the resigning player
+  if (room.activeTrade && (room.activeTrade.from === player.username || room.activeTrade.to === player.username)) {
+    room.activeTrade = null;
+  }
+
+  // Return all their properties to the bank
+  Object.entries(room.properties).forEach(([tid, st]) => {
+    if (st.owner === player.username) {
+      delete room.properties[tid];
+    }
+  });
+
+  // Wipe debt if they owed money
+  if (room.pendingDebt && room.pendingDebt.debtor === player.username) {
+    room.pendingDebt = null;
+    if (room.turnPhase === 'DEBT_RESOLUTION') {
+      room.turnPhase = 'POST_ROLL';
+    }
+  }
+
+  if (!room.logs) room.logs = [];
+  room.logs.unshift({
+    time: Date.now(),
+    text: `🏳️ @${player.username} has resigned! Their properties return to the Bank.`
+  });
+
+  playSfx('jail');
+  const resignModal = document.getElementById('modalResignConfirm');
+  if (resignModal) resignModal.classList.add('hidden');
+
+  const survivors = room.players.filter(p => !p.bankrupt);
+  if (survivors.length === 1) {
+    room.status = 'finished';
+    room.winnerName = `${survivors[0].displayName} (@${survivors[0].username})`;
+    room.logs.unshift({
+      time: Date.now(),
+      text: `GAME OVER! @${survivors[0].username} wins COPYPOLY!`
+    });
+    await saveRoomState(room);
+    return;
+  }
+
+  if (room.players[room.turnIndex] && room.players[room.turnIndex].username === player.username) {
+    room.turnPhase = 'POST_ROLL';
+    room.activeAuction = null;
+    await executeEndTurn(room);
+  } else {
+    await saveRoomState(room);
+  }
+}
+
+function syncOrderRollModal(room) {
+  let modal = document.getElementById('modalOrderRoll');
+  if (!modal) {
+    modal = document.createElement('div');
+    modal.id = 'modalOrderRoll';
+    modal.className = 'fixed inset-0 z-[65] hidden bg-slate-950 flex items-center justify-center p-4';
+    document.body.appendChild(modal);
+  }
+
+  if (room.status !== 'rolling_order') {
+    modal.classList.add('hidden');
+    return;
+  }
+
+  const isHost = myAccount && room.hostUsername === myAccount.username;
+
+  if (isHost) {
+    let botsRolled = false;
+    (room.activeRollers || []).forEach(username => {
+      const p = room.players.find(x => x.username === username);
+      if (p && p.isSimulated && !(room.orderRolls || {})[username]) {
+        if (!room.orderRolls) room.orderRolls = {};
+        const d1 = Math.floor(Math.random() * 6) + 1;
+        const d2 = Math.floor(Math.random() * 6) + 1;
+        room.orderRolls[username] = { d1, d2, total: d1 + d2 };
+        botsRolled = true;
+      }
+    });
+    if (botsRolled) saveRoomState(room);
+  }
+
+  modal.classList.remove('hidden');
+
+  const allRolled = (room.activeRollers || []).every(u => room.orderRolls && room.orderRolls[u]);
+
+  const playersHtml = (room.activeRollers || []).map(u => {
+    const p = room.players.find(x => x.username === u) || { color: '#fff', emoji: '👤' };
+    const roll = room.orderRolls ? room.orderRolls[u] : null;
+    return `
+      <div class="p-3 rounded-xl bg-slate-800 border-2 border-slate-700 flex items-center justify-between mb-2 shadow-sm">
+        <div class="flex items-center gap-2">
+          <div class="w-8 h-8 rounded-full flex items-center justify-center text-sm" style="background:${p.color}30; border:2px solid ${p.color}">${p.emoji}</div>
+          <span class="font-bold text-white">@${u}</span>
+        </div>
+        <div>
+          ${roll
+            ? `<span class="font-extrabold text-emerald-400 text-lg tracking-widest">[ ${roll.d1} ] [ ${roll.d2} ] = <span class="text-white ml-1">${roll.total}</span></span>`
+            : `<span class="text-xs text-slate-400 font-semibold animate-pulse">Waiting to roll...</span>`}
+        </div>
+      </div>
+    `;
+  }).join('');
+
+  let actionHtml = '';
+  if (!allRolled) {
+    if (myAccount && (room.activeRollers || []).includes(myAccount.username) && !(room.orderRolls || {})[myAccount.username]) {
+      actionHtml = `<button id="btnOrderRollDice" class="px-6 py-3.5 rounded-xl bg-red-600 hover:bg-red-500 text-white font-extrabold text-lg shadow-lg transition w-full">🎲 ROLL DICE</button>`;
+    } else {
+      actionHtml = `<div class="p-3 rounded-lg bg-slate-900 border border-slate-700 text-center text-amber-400 font-bold text-sm shadow-inner">Waiting for others to roll...</div>`;
+    }
+  } else {
+    if (isHost) {
+      actionHtml = `<button id="btnConfirmOrderRoll" class="px-6 py-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-lg shadow-lg transition w-full">Confirm Results</button>`;
+    } else {
+      actionHtml = `<div class="p-3 rounded-lg bg-slate-900 border border-slate-700 text-center text-emerald-400 font-bold text-sm animate-pulse shadow-inner">Waiting for Host to resolve rolls...</div>`;
+    }
+  }
+
+  modal.innerHTML = `
+    <div class="bg-slate-900 border-4 border-slate-700 rounded-3xl max-w-sm w-full p-5 shadow-2xl flex flex-col max-h-[90vh]">
+      <div class="text-center mb-5 mt-2">
+        <h2 class="text-2xl font-black text-white tracking-wide uppercase">Who Goes First?</h2>
+        <p class="text-slate-400 text-xs mt-1">Highest roll starts. Ties will reroll.</p>
+      </div>
+      <div class="overflow-y-auto flex-1 pb-4">
+        ${playersHtml}
+      </div>
+      <div class="mt-auto pt-4 border-t border-slate-700">
+        ${actionHtml}
+      </div>
+    </div>
+  `;
+
+  const btnRoll = document.getElementById('btnOrderRollDice');
+  if (btnRoll) {
+    btnRoll.onclick = async () => {
+      if (!myAccount) return;
+      if (!room.orderRolls) room.orderRolls = {};
+      const d1 = Math.floor(Math.random() * 6) + 1;
+      const d2 = Math.floor(Math.random() * 6) + 1;
+      room.orderRolls[myAccount.username] = { d1, d2, total: d1 + d2 };
+      playSfx('dice');
+      await saveRoomState(room);
+    };
+  }
+
+  const btnConfirm = document.getElementById('btnConfirmOrderRoll');
+  if (btnConfirm) {
+    btnConfirm.onclick = async () => {
+      let maxTotal = -1;
+      room.activeRollers.forEach(u => {
+        if (room.orderRolls[u].total > maxTotal) maxTotal = room.orderRolls[u].total;
+      });
+      const tiedPlayers = room.activeRollers.filter(u => room.orderRolls[u].total === maxTotal);
+
+      if (tiedPlayers.length > 1) {
+        room.activeRollers = tiedPlayers;
+        room.orderRolls = {};
+        if (!room.logs) room.logs = [];
+        room.logs.unshift({ time: Date.now(), text: `Tie for ${maxTotal}! Rerolling...` });
+        playSfx('jail');
+      } else {
+        const winner = tiedPlayers[0];
+        const winIdx = room.players.findIndex(p => p.username === winner);
+        room.players = [...room.players.slice(winIdx), ...room.players.slice(0, winIdx)];
+
+        room.status = 'playing';
+        room.turnIndex = 0;
+        room.turnNumber = 1;
+        room.turnPhase = 'PRE_ROLL';
+        room.activeRollers = [];
+        room.orderRolls = {};
+
+        if (!room.logs) room.logs = [];
+        room.logs.unshift({ time: Date.now(), text: `@${winner} rolled highest (${maxTotal}) and goes first!` });
+        playSfx('trade');
+      }
+      await saveRoomState(room);
+    };
+  }
+}
+
+// ============================================================================
+// 12. EVENT LISTENERS ON LOAD
 // ============================================================================
 window.addEventListener('DOMContentLoaded', async () => {
-  renderAuthTokenPicker();
-
-  // Top-Right DB Status Button diagnostic click
-  document.getElementById('btnDbStatus').addEventListener('click', () => {
-    showToast(dbDiagnosticMessage, isCloudConnected ? 'emerald' : 'rose');
-  });
+  const btnDb = document.getElementById('btnDbStatus');
+  if (btnDb) {
+    btnDb.addEventListener('click', () => {
+      showToast(dbDiagnosticMessage, isCloudConnected ? 'emerald' : 'rose');
+    });
+  }
 
   document.getElementById('tabAuthRegister').addEventListener('click', () => setAuthTab('register'));
   document.getElementById('tabAuthLogin').addEventListener('click', () => setAuthTab('login'));
@@ -3095,18 +3873,24 @@ window.addEventListener('DOMContentLoaded', async () => {
   });
 
   document.getElementById('btnSwitchAccount').addEventListener('click', () => {
-    document.getElementById('viewLobby').classList.add('hidden');
-    document.getElementById('viewGame').classList.add('hidden');
-    document.getElementById('viewAuth').classList.remove('hidden');
+    showViewSection('auth');
   });
 
   document.getElementById('btnLeaveRoom').addEventListener('click', () => {
     currentRoomId = null;
-    document.getElementById('navRoomBadge').classList.add('hidden');
-    document.getElementById('viewGame').classList.add('hidden');
-    document.getElementById('viewLobby').classList.remove('hidden');
+    const badge = document.getElementById('navRoomBadge');
+    if (badge) badge.classList.add('hidden');
+    showViewSection('lobby');
     renderLobbyViews();
   });
+
+  const btnCancelToken = document.getElementById('btnCancelTokenPicker');
+  if (btnCancelToken) {
+    btnCancelToken.addEventListener('click', () => {
+      document.getElementById('modalTokenPicker').classList.add('hidden');
+      activeTokenPickerCallback = null;
+    });
+  }
 
   document.getElementById('formCreateRoom').addEventListener('submit', handleCreateRoom);
   document.getElementById('formSendInvite').addEventListener('submit', (e) => {
@@ -3116,33 +3900,43 @@ window.addEventListener('DOMContentLoaded', async () => {
     input.value = '';
   });
   document.getElementById('btnAddHotseatPlayer').addEventListener('click', addHotseatSimulatedPlayer);
-  document.getElementById('btnStartBoardGame').addEventListener('click', startRoomBoardGame);
 
-  document.getElementById('btnOpenTradeHubSidebar').addEventListener('click', () => {
-    if (currentRoomId && allRoomsMap[currentRoomId]) openTradeHubModal(allRoomsMap[currentRoomId]);
-  });
-  document.getElementById('btnCloseTradeModal').addEventListener('click', () => {
+  const startBtn = document.getElementById('btnStartBoardGame');
+  if (startBtn) startBtn.addEventListener('click', startRoomBoardGame);
+
+  const btnSidebarTrade = document.getElementById('btnOpenTradeHubSidebar');
+  if (btnSidebarTrade) {
+    btnSidebarTrade.addEventListener('click', () => {
+      if (currentRoomId && allRoomsMap[currentRoomId]) openTradeHubModal(allRoomsMap[currentRoomId]);
+    });
+  }
+
+  const btnClose = document.getElementById('btnCloseTradeModal');
+  if (btnClose) btnClose.addEventListener('click', () => {
     document.getElementById('modalTradeHub').classList.add('hidden');
   });
-  document.getElementById('btnCancelTradeModal').addEventListener('click', () => {
+
+  const btnCancel = document.getElementById('btnCancelTradeModal');
+  if (btnCancel) btnCancel.addEventListener('click', () => {
     document.getElementById('modalTradeHub').classList.add('hidden');
   });
-  document.getElementById('btnSubmitTradeProposal').addEventListener('click', submitTradeProposal);
+
+  const btnSubmitTrade = document.getElementById('btnSubmitTradeProposal');
+  if (btnSubmitTrade) btnSubmitTrade.addEventListener('click', submitTradeProposal);
 
   // Floating non-blocking panel drag & minimize controls
   makePanelDraggable(document.getElementById('panelTradeHub'));
   makePanelDraggable(document.getElementById('panelIncomingTrade'));
   makePanelDraggable(document.getElementById('panelAuction'));
 
-  document.getElementById('btnMinimizeTradeHub').addEventListener('click', () => {
-    setTradeHubMinimized(!tradeHubMinimized);
-  });
-  document.getElementById('btnMinimizeIncomingTrade').addEventListener('click', () => {
-    setIncomingTradeMinimized(!incomingTradeMinimized);
-  });
-  document.getElementById('btnMinimizeAuction').addEventListener('click', () => {
-    setAuctionMinimized(!auctionMinimized);
-  });
+  const btnMinTradeHub = document.getElementById('btnMinimizeTradeHub');
+  if (btnMinTradeHub) btnMinTradeHub.addEventListener('click', () => setTradeHubMinimized(!tradeHubMinimized));
+
+  const btnMinIncoming = document.getElementById('btnMinimizeIncomingTrade');
+  if (btnMinIncoming) btnMinIncoming.addEventListener('click', () => setIncomingTradeMinimized(!incomingTradeMinimized));
+
+  const btnMinAuction = document.getElementById('btnMinimizeAuction');
+  if (btnMinAuction) btnMinAuction.addEventListener('click', () => setAuctionMinimized(!auctionMinimized));
 
   window.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') {
