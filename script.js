@@ -117,6 +117,164 @@ const KARMA_VAULT_CARDS = [
 ];
 
 // ============================================================================
+// REAL MONOPOLY SHUFFLED DECK ENGINE & UNIQUE GET OUT OF JAIL FREE CARDS
+// ============================================================================
+const CHANCE_JAIL_CARD_INDEX = PLOT_TWIST_CARDS.findIndex(c => c.action === 'jailcard');
+const CHEST_JAIL_CARD_INDEX = KARMA_VAULT_CARDS.findIndex(c => c.action === 'jailcard');
+
+function shuffleArray(arr) {
+  const copy = [...arr];
+  for (let i = copy.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [copy[i], copy[j]] = [copy[j], copy[i]];
+  }
+  return copy;
+}
+
+function createShuffledDeck(length, excludeIndices = []) {
+  const excluded = new Set(excludeIndices);
+  const indices = [];
+  for (let i = 0; i < length; i++) {
+    if (!excluded.has(i)) indices.push(i);
+  }
+  return shuffleArray(indices);
+}
+
+function ensureDecksInitialized(room) {
+  if (!room) return;
+  const players = Array.isArray(room.players) ? room.players : [];
+
+  // Reconcile each player's jailFreeDecks array with jailFreeCards count
+  let chanceHeld = false;
+  let chestHeld = false;
+
+  players.forEach(p => {
+    if (p.bankrupt) {
+      p.jailFreeDecks = [];
+      p.jailFreeCards = 0;
+      return;
+    }
+    if (Array.isArray(p.jailFreeDecks)) {
+      const cleaned = [];
+      p.jailFreeDecks.forEach(src => {
+        if (src === 'chance' && !chanceHeld) {
+          chanceHeld = true;
+          cleaned.push('chance');
+        } else if (src === 'chest' && !chestHeld) {
+          chestHeld = true;
+          cleaned.push('chest');
+        }
+      });
+      p.jailFreeDecks = cleaned;
+    } else {
+      p.jailFreeDecks = [];
+    }
+  });
+
+  // Legacy upgrade: if an older room had jailFreeCards integer count without jailFreeDecks
+  players.forEach(p => {
+    if (p.bankrupt) return;
+    const targetCount = Math.min(2, Math.max(0, p.jailFreeCards || 0));
+    while (p.jailFreeDecks.length < targetCount) {
+      if (!chanceHeld) {
+        chanceHeld = true;
+        p.jailFreeDecks.push('chance');
+      } else if (!chestHeld) {
+        chestHeld = true;
+        p.jailFreeDecks.push('chest');
+      } else {
+        break;
+      }
+    }
+    p.jailFreeCards = p.jailFreeDecks.length;
+  });
+
+  // Validate or initialize Chance deck (unique indices, no held jail card)
+  const validChance = Array.isArray(room.chanceDeck) && room.chanceDeck.length > 0;
+  if (!validChance) {
+    room.chanceDeck = createShuffledDeck(
+      PLOT_TWIST_CARDS.length,
+      chanceHeld && CHANCE_JAIL_CARD_INDEX >= 0 ? [CHANCE_JAIL_CARD_INDEX] : []
+    );
+  } else {
+    const seen = new Set();
+    room.chanceDeck = room.chanceDeck.filter(idx => {
+      if (typeof idx !== 'number' || idx < 0 || idx >= PLOT_TWIST_CARDS.length || seen.has(idx)) return false;
+      if (chanceHeld && idx === CHANCE_JAIL_CARD_INDEX) return false;
+      seen.add(idx);
+      return true;
+    });
+    if (!chanceHeld && CHANCE_JAIL_CARD_INDEX >= 0 && !seen.has(CHANCE_JAIL_CARD_INDEX)) {
+      room.chanceDeck.push(CHANCE_JAIL_CARD_INDEX);
+    }
+    if (room.chanceDeck.length === 0) {
+      room.chanceDeck = createShuffledDeck(
+        PLOT_TWIST_CARDS.length,
+        chanceHeld && CHANCE_JAIL_CARD_INDEX >= 0 ? [CHANCE_JAIL_CARD_INDEX] : []
+      );
+    }
+  }
+
+  // Validate or initialize Community Chest deck (unique indices, no held jail card)
+  const validChest = Array.isArray(room.chestDeck) && room.chestDeck.length > 0;
+  if (!validChest) {
+    room.chestDeck = createShuffledDeck(
+      KARMA_VAULT_CARDS.length,
+      chestHeld && CHEST_JAIL_CARD_INDEX >= 0 ? [CHEST_JAIL_CARD_INDEX] : []
+    );
+  } else {
+    const seen = new Set();
+    room.chestDeck = room.chestDeck.filter(idx => {
+      if (typeof idx !== 'number' || idx < 0 || idx >= KARMA_VAULT_CARDS.length || seen.has(idx)) return false;
+      if (chestHeld && idx === CHEST_JAIL_CARD_INDEX) return false;
+      seen.add(idx);
+      return true;
+    });
+    if (!chestHeld && CHEST_JAIL_CARD_INDEX >= 0 && !seen.has(CHEST_JAIL_CARD_INDEX)) {
+      room.chestDeck.push(CHEST_JAIL_CARD_INDEX);
+    }
+    if (room.chestDeck.length === 0) {
+      room.chestDeck = createShuffledDeck(
+        KARMA_VAULT_CARDS.length,
+        chestHeld && CHEST_JAIL_CARD_INDEX >= 0 ? [CHEST_JAIL_CARD_INDEX] : []
+      );
+    }
+  }
+}
+
+function drawCardFromDeck(room, deckType) {
+  ensureDecksInitialized(room);
+  const isChance = deckType === 'chance';
+  const deck = isChance ? room.chanceDeck : room.chestDeck;
+  const cardsArr = isChance ? PLOT_TWIST_CARDS : KARMA_VAULT_CARDS;
+
+  const cardIdx = deck.shift();
+  const card = cardsArr[cardIdx];
+
+  // Real Monopoly rule:
+  // - Regular cards go back to the BOTTOM of the deck immediately.
+  // - Get Out of Jail Free cards stay OUT of the deck until used or returned to the bank.
+  if (card && card.action !== 'jailcard') {
+    deck.push(cardIdx);
+  }
+
+  return { card, cardIdx, deckType };
+}
+
+function returnJailCardToDeckBottom(room, deckType) {
+  ensureDecksInitialized(room);
+  if (deckType === 'chance' && CHANCE_JAIL_CARD_INDEX >= 0) {
+    if (!room.chanceDeck.includes(CHANCE_JAIL_CARD_INDEX)) {
+      room.chanceDeck.push(CHANCE_JAIL_CARD_INDEX);
+    }
+  } else if (deckType === 'chest' && CHEST_JAIL_CARD_INDEX >= 0) {
+    if (!room.chestDeck.includes(CHEST_JAIL_CARD_INDEX)) {
+      room.chestDeck.push(CHEST_JAIL_CARD_INDEX);
+    }
+  }
+}
+
+// ============================================================================
 // 2. SOUND SYNTHESIZER & TOASTS
 // ============================================================================
 let soundEnabled = true;
@@ -208,6 +366,11 @@ let auctionMinimized = false;
 let lastTradeIdSeen = null;
 let lastAuctionKeySeen = null;
 let confirmBankruptcyArmed = false;
+
+// Mobile layout states
+let mobileActiveTab = 'board';
+let mobileBoardZoomed = false;
+let lastViewportIsDesktop = typeof window !== 'undefined' ? window.innerWidth >= 1280 : true;
 
 function makePanelDraggable(panelEl) {
   if (!panelEl || panelEl.dataset.draggableBound === '1') return;
@@ -538,6 +701,14 @@ function normalizeRoomData(raw) {
     try { room.activeRollers = JSON.parse(room.activeRollersJson); } catch (e) { room.activeRollers = []; }
     delete room.activeRollersJson;
   }
+  if (typeof room.chanceDeckJson === 'string') {
+    try { room.chanceDeck = JSON.parse(room.chanceDeckJson); } catch (e) { room.chanceDeck = null; }
+    delete room.chanceDeckJson;
+  }
+  if (typeof room.chestDeckJson === 'string') {
+    try { room.chestDeck = JSON.parse(room.chestDeckJson); } catch (e) { room.chestDeck = null; }
+    delete room.chestDeckJson;
+  }
 
   room.players = Array.isArray(room.players) ? room.players : [];
   room.properties = (room.properties && typeof room.properties === 'object') ? room.properties : {};
@@ -545,6 +716,7 @@ function normalizeRoomData(raw) {
   room.endGameVotes = Array.isArray(room.endGameVotes) ? room.endGameVotes : [];
   room.orderRolls = room.orderRolls || {};
   room.activeRollers = Array.isArray(room.activeRollers) ? room.activeRollers : [];
+  ensureDecksInitialized(room);
   return room;
 }
 
@@ -581,7 +753,9 @@ async function saveRoomState(room) {
       pendingDebtJson: JSON.stringify(normalized.pendingDebt || null),
       activeEndVoteJson: JSON.stringify(normalized.activeEndVote || null),
       orderRollsJson: JSON.stringify(normalized.orderRolls || {}),
-      activeRollersJson: JSON.stringify(normalized.activeRollers || [])
+      activeRollersJson: JSON.stringify(normalized.activeRollers || []),
+      chanceDeckJson: JSON.stringify(normalized.chanceDeck || []),
+      chestDeckJson: JSON.stringify(normalized.chestDeck || [])
     };
     await safeCloudWrite(
       setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'copypoly_rooms', normalized.id), payload),
@@ -790,6 +964,7 @@ function createPlayerSeatObject(acc, startingCash, isSimulated = false, selected
     inJail: false,
     jailTurns: 0,
     jailFreeCards: 0,
+    jailFreeDecks: [],
     bankrupt: false,
     isSimulated: isSimulated
   };
@@ -833,7 +1008,9 @@ async function handleCreateRoom(e) {
       activeEndVote: null,
       endGameVotes: [],
       orderRolls: {},
-      activeRollers: []
+      activeRollers: [],
+      chanceDeck: createShuffledDeck(PLOT_TWIST_CARDS.length),
+      chestDeck: createShuffledDeck(KARMA_VAULT_CARDS.length)
     };
 
     currentRoomId = roomId;
@@ -1037,6 +1214,8 @@ async function startRoomBoardGame() {
   room.orderRolls = {};
   room.endGameVotes = [];
   room.activeEndVote = null;
+  room.chanceDeck = createShuffledDeck(PLOT_TWIST_CARDS.length);
+  room.chestDeck = createShuffledDeck(KARMA_VAULT_CARDS.length);
 
   if (!room.logs) room.logs = [];
   room.logs.unshift({
@@ -1281,8 +1460,11 @@ function getGridPositionForTile(tileId) {
 }
 
 function renderFullBoardGame(room) {
+  renderMobilePlayerStrip(room);
   renderPlayerRoster(room);
   renderMonopolyGrid(room);
+  renderMobileSelectedTileBar(room);
+  renderMobileActionHub(room);
   renderDeedInspector(room, selectedInspectTileId);
   renderPortfolioSidebar(room);
   renderActivityLog(room);
@@ -1291,6 +1473,167 @@ function renderFullBoardGame(room) {
   syncEndGameVoteModal(room);
   syncResignModal(room);
   syncOrderRollModal(room);
+  applyMobileTabLayout();
+}
+
+function isDesktopViewport() {
+  return window.innerWidth >= 1280;
+}
+
+function setMobileActiveTab(tabName) {
+  mobileActiveTab = tabName;
+  applyMobileTabLayout();
+  if (!isDesktopViewport()) {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+}
+
+function applyMobileTabLayout() {
+  const colLeft = document.getElementById('gameColLeft');
+  const colBoard = document.getElementById('gameColBoard');
+  const colRight = document.getElementById('gameColRight');
+  const deedWrap = document.getElementById('deedInspectorWrapper');
+  const logWrap = document.getElementById('gameLogWrapper');
+  if (!colLeft || !colBoard || !colRight) return;
+
+  if (isDesktopViewport()) {
+    colLeft.classList.remove('hidden');
+    colBoard.classList.remove('hidden');
+    colRight.classList.remove('hidden');
+    if (deedWrap) deedWrap.classList.remove('hidden');
+    if (logWrap) logWrap.classList.remove('hidden');
+    return;
+  }
+
+  colLeft.classList.toggle('hidden', mobileActiveTab !== 'players');
+  colBoard.classList.toggle('hidden', mobileActiveTab !== 'board');
+  colRight.classList.toggle('hidden', mobileActiveTab !== 'deed' && mobileActiveTab !== 'log');
+  if (deedWrap) deedWrap.classList.toggle('hidden', mobileActiveTab !== 'deed');
+  if (logWrap) logWrap.classList.toggle('hidden', mobileActiveTab !== 'log');
+
+  document.querySelectorAll('.mobile-tab-btn').forEach(btn => {
+    const active = btn.dataset.mobileTab === mobileActiveTab;
+    btn.className = `mobile-tab-btn flex flex-col items-center justify-center py-1 rounded-lg transition relative ${
+      active
+        ? 'text-emerald-400 bg-slate-800 font-bold'
+        : 'text-slate-400 hover:text-white font-semibold'
+    }`;
+  });
+}
+
+function scrollZoomedBoardToTile(tileId) {
+  const vp = document.getElementById('boardViewport');
+  const tileEl = document.querySelector(`.board-tile[data-tile-id="${tileId}"]`);
+  if (!vp || !tileEl || !mobileBoardZoomed) return;
+  const targetLeft = Math.max(0, tileEl.offsetLeft - vp.clientWidth / 2 + tileEl.offsetWidth / 2);
+  const targetTop = Math.max(0, tileEl.offsetTop - vp.clientHeight / 2 + tileEl.offsetHeight / 2);
+  vp.scrollTo({ left: targetLeft, top: targetTop, behavior: 'smooth' });
+}
+
+function toggleMobileBoardZoom(room) {
+  mobileBoardZoomed = !mobileBoardZoomed;
+  const vp = document.getElementById('boardViewport');
+  const txt = document.getElementById('txtMobileBoardZoom');
+  const btn = document.getElementById('btnMobileBoardZoom');
+  if (vp) vp.classList.toggle('zoomed', mobileBoardZoomed);
+  if (txt) txt.textContent = mobileBoardZoomed ? 'Fit Board' : 'Zoom 1.6x';
+  if (btn) {
+    const ic = btn.querySelector('i');
+    if (ic) ic.className = mobileBoardZoomed ? 'fa-solid fa-compress text-amber-400' : 'fa-solid fa-magnifying-glass-plus text-emerald-400';
+  }
+  if (mobileBoardZoomed && room) {
+    const activePlayer = (room.players || [])[room.turnIndex || 0];
+    setTimeout(() => scrollZoomedBoardToTile(activePlayer ? activePlayer.position : selectedInspectTileId), 50);
+  }
+}
+
+function renderMobilePlayerStrip(room) {
+  const strip = document.getElementById('mobilePlayerStrip');
+  if (!strip) return;
+  const activePlayer = (room.players || [])[room.turnIndex || 0] || {};
+
+  strip.innerHTML = (room.players || []).map(p => {
+    const isTurn = activePlayer.username === p.username && !p.bankrupt;
+    const isDebtor = room.pendingDebt && room.pendingDebt.debtor === p.username;
+    const propCount = Object.values(room.properties || {}).filter(st => st.owner === p.username).length;
+
+    return `
+      <button type="button" data-strip-player="${p.username}"
+        class="btn-strip-player shrink-0 px-2.5 py-1.5 rounded-xl border flex items-center gap-2 transition ${
+          p.bankrupt
+            ? 'bg-slate-900/40 border-slate-800 opacity-45'
+            : isDebtor
+            ? 'bg-red-950/70 border-red-500 shadow'
+            : isTurn
+            ? 'bg-slate-700 border-emerald-400 shadow'
+            : 'bg-slate-800 border-slate-700'
+        }">
+        <span class="w-6 h-6 rounded-full flex items-center justify-center text-xs shrink-0"
+          style="background:${p.color || '#fff'}30; border:2px solid ${p.color || '#fff'}">
+          ${p.emoji || '👤'}
+        </span>
+        <div class="text-left leading-tight">
+          <div class="text-[11px] font-bold text-white flex items-center gap-1">
+            <span>@${p.username}</span>
+            ${p.inJail ? '<span class="text-[9px] text-red-400">⛓️</span>' : ''}
+            ${(p.jailFreeCards || 0) > 0 ? `<span class="text-[9px] text-sky-300">🎫${p.jailFreeCards}</span>` : ''}
+          </div>
+          <div class="text-[10px] font-bold ${(p.money || 0) < 100 ? 'text-red-400' : 'text-emerald-400'}">
+            $${p.money || 0} <span class="text-slate-400 font-normal">• ${propCount}</span>
+          </div>
+        </div>
+      </button>
+    `;
+  }).join('');
+
+  strip.querySelectorAll('.btn-strip-player').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const latestRoom = allRoomsMap[currentRoomId] || room;
+      selectedPortfolioPlayerId = btn.dataset.stripPlayer;
+      renderPlayerRoster(latestRoom);
+      renderPortfolioSidebar(latestRoom);
+      setMobileActiveTab('players');
+    });
+  });
+}
+
+function renderMobileSelectedTileBar(room) {
+  const bar = document.getElementById('mobileSelectedTileBar');
+  if (!bar) return;
+  const tile = BOARD_TILES[selectedInspectTileId] || BOARD_TILES[0];
+  const st = (room.properties || {})[tile.id] || null;
+  const owner = st && st.owner ? (room.players || []).find(p => p.username === st.owner) : null;
+  const grp = tile.group ? GROUP_COLORS[tile.group] : null;
+
+  let statusText = tile.sub || 'Board Space';
+  if (tile.price > 0) {
+    if (!owner) {
+      statusText = `Unowned • $${tile.price}`;
+    } else {
+      const bldg = st.mortgaged
+        ? 'MORTGAGED'
+        : (st.houses === 5 ? '🏨 Hotel' : st.houses > 0 ? `🏠×${st.houses}` : 'Unimproved');
+      statusText = `${owner.emoji || ''} @${owner.username} • ${bldg}`;
+    }
+  }
+
+  bar.innerHTML = `
+    <div class="bg-slate-800 border border-slate-700 rounded-xl px-3 py-2 flex items-center justify-between gap-2 shadow">
+      <div class="flex items-center gap-2 min-w-0">
+        <span class="w-3.5 h-7 rounded-sm border border-black/40 shrink-0" style="background:${grp ? grp.hex : '#475569'}"></span>
+        <div class="min-w-0">
+          <div class="text-xs font-bold text-white truncate">${tile.icon ? tile.icon + ' ' : ''}${tile.name}</div>
+          <div class="text-[11px] text-slate-300 truncate">${statusText}</div>
+        </div>
+      </div>
+      <button id="btnMobileOpenDeed" type="button" class="px-3 py-1.5 rounded-lg bg-slate-700 hover:bg-slate-600 text-xs font-bold text-emerald-300 shrink-0 transition">
+        View Deed <i class="fa-solid fa-chevron-right ml-1 text-[10px]"></i>
+      </button>
+    </div>
+  `;
+
+  const btn = document.getElementById('btnMobileOpenDeed');
+  if (btn) btn.addEventListener('click', () => setMobileActiveTab('deed'));
 }
 
 function renderMonopolyGrid(room) {
@@ -1362,13 +1705,20 @@ function renderMonopolyGrid(room) {
   boardEl.querySelectorAll('.board-tile').forEach(el => {
     el.addEventListener('click', () => {
       const latestRoom = allRoomsMap[currentRoomId] || room;
-      selectedInspectTileId = parseInt(el.dataset.tileId, 10);
+      const clickedId = parseInt(el.dataset.tileId, 10);
+      const alreadySelected = selectedInspectTileId === clickedId;
+      selectedInspectTileId = clickedId;
       renderMonopolyGrid(latestRoom);
+      renderMobileSelectedTileBar(latestRoom);
       renderDeedInspector(latestRoom, selectedInspectTileId);
+      // On phones, tapping the same tile a second time opens its full Title Deed tab
+      if (!isDesktopViewport() && alreadySelected) {
+        setMobileActiveTab('deed');
+      }
     });
   });
 
-  bindCenterHubEvents(room);
+  bindHubActionEvents(boardEl, room);
 }
 
 function calculateNetWorth(room, player) {
@@ -1391,74 +1741,64 @@ function calculateNetWorth(room, player) {
   return nw;
 }
 
-function buildCenterCommandHubHtml(room) {
-  const activePlayer = (room.players || [])[room.turnIndex || 0] || { username: 'unknown', position: 0, money: 0 };
-  const currentTile = BOARD_TILES[activePlayer.position || 0];
-  const d1 = room.lastDice ? room.lastDice[0] : 6;
-  const d2 = room.lastDice ? room.lastDice[1] : 6;
+function buildFinishedLeaderboardHtml(room) {
+  const activeSurvivors = (room.players || []).filter(p => !p.bankrupt);
+  const ranked = activeSurvivors.map(p => ({
+    ...p,
+    nw: calculateNetWorth(room, p)
+  })).sort((a, b) => b.nw - a.nw);
 
-  if (room.activeEndVote && Date.now() > room.activeEndVote.expiresAt) {
-    room.activeEndVote = null;
-  }
-
-  if (room.status === 'finished') {
-    const activeSurvivors = (room.players || []).filter(p => !p.bankrupt);
-    const ranked = activeSurvivors.map(p => ({
-      ...p,
-      nw: calculateNetWorth(room, p)
-    })).sort((a, b) => b.nw - a.nw);
-
-    const lbRows = ranked.map((p, i) => `
-      <div class="flex items-center justify-between p-2.5 rounded-lg ${i === 0 ? 'bg-amber-100 border-2 border-amber-400' : 'bg-white border border-slate-300'} mb-2 shadow-sm">
-        <div class="flex items-center gap-3">
-          <span class="font-extrabold text-sm ${i === 0 ? 'text-amber-600' : 'text-slate-400'}">#${i + 1}</span>
-          <div class="w-7 h-7 rounded-full flex items-center justify-center text-xs" style="background:${p.color}30; border:1px solid ${p.color}">
-            ${p.emoji}
-          </div>
-          <span class="text-sm font-bold text-slate-900">${p.displayName}</span>
+  const lbRows = ranked.map((p, i) => `
+    <div class="flex items-center justify-between p-2.5 rounded-lg ${i === 0 ? 'bg-amber-100 border-2 border-amber-400' : 'bg-white border border-slate-300'} mb-2 shadow-sm">
+      <div class="flex items-center gap-3">
+        <span class="font-extrabold text-sm ${i === 0 ? 'text-amber-600' : 'text-slate-400'}">#${i + 1}</span>
+        <div class="w-7 h-7 rounded-full flex items-center justify-center text-xs" style="background:${p.color}30; border:1px solid ${p.color}">
+          ${p.emoji}
         </div>
-        <div class="text-base font-extrabold ${i === 0 ? 'text-emerald-700' : 'text-slate-700'}">$${p.nw}</div>
+        <span class="text-sm font-bold text-slate-900">${p.displayName}</span>
       </div>
-    `).join('');
+      <div class="text-base font-extrabold ${i === 0 ? 'text-emerald-700' : 'text-slate-700'}">$${p.nw}</div>
+    </div>
+  `).join('');
 
-    return `
-      <div class="board-center items-center justify-center p-3">
-        <div class="bg-slate-50 border-2 border-slate-800 rounded-xl shadow-2xl w-full max-w-sm flex flex-col h-full overflow-hidden">
-          <div class="text-center py-3 bg-slate-900 text-white shadow-md z-10">
-            <div class="text-3xl mb-1">🏆</div>
-            <h2 class="text-lg font-extrabold tracking-wide">FINAL LEADERBOARD</h2>
-            <p class="text-[10px] text-slate-400 uppercase">Ranked by Total Net Worth</p>
-          </div>
-          <div class="flex-1 overflow-y-auto p-3 bg-slate-100">
-            ${lbRows}
-          </div>
-        </div>
+  return `
+    <div class="bg-slate-50 border-2 border-slate-800 rounded-xl shadow-2xl w-full max-w-sm mx-auto flex flex-col overflow-hidden">
+      <div class="text-center py-3 bg-slate-900 text-white shadow-md z-10">
+        <div class="text-3xl mb-1">🏆</div>
+        <h2 class="text-lg font-extrabold tracking-wide">FINAL LEADERBOARD</h2>
+        <p class="text-[10px] text-slate-400 uppercase">Ranked by Total Net Worth</p>
       </div>
-    `;
-  }
+      <div class="flex-1 overflow-y-auto p-3 bg-slate-100 max-h-72">
+        ${lbRows}
+      </div>
+    </div>
+  `;
+}
 
+function buildPhaseActionsHtml(room, activePlayer, currentTile, d1, d2, isMobileCard = false) {
   const isMyTurn = canLocalUserControlPlayer(activePlayer, room);
-
-  let phaseActionsHtml = '';
+  const textTone = isMobileCard ? 'text-slate-100' : 'text-slate-800';
 
   if (room.turnPhase === 'AUCTION' || room.activeAuction) {
     const aucTile = room.activeAuction ? BOARD_TILES[room.activeAuction.tileId] : currentTile;
     const highBid = room.activeAuction ? (room.activeAuction.highBid || 0) : 0;
     const highBidder = room.activeAuction && room.activeAuction.highBidder ? `@${room.activeAuction.highBidder}` : 'No bids yet';
-    phaseActionsHtml = `
-      <div class="flex flex-col items-center gap-2 bg-emerald-50 border-2 border-emerald-600 rounded-lg px-4 py-2.5 text-center mt-1">
+    return `
+      <div class="flex flex-col items-center gap-2 bg-emerald-50 border-2 border-emerald-600 rounded-lg px-4 py-2.5 text-center mt-1 w-full">
         <div class="text-xs font-extrabold text-emerald-900">
           Auction in Progress: ${aucTile ? aucTile.name : 'Property'}
         </div>
         <div class="text-[11px] text-emerald-800">
           Current High Bid: <strong>$${highBid}</strong> (${highBidder})
         </div>
-        <button id="btnShowAuctionPanel" class="px-4 py-1.5 rounded-lg bg-emerald-700 hover:bg-emerald-600 text-white font-bold text-xs shadow">
+        <button type="button" data-hub-action="show-auction" class="px-4 py-2 rounded-lg bg-emerald-700 hover:bg-emerald-600 text-white font-bold text-xs shadow">
           Open Auction Panel
         </button>
       </div>
     `;
-  } else if (room.turnPhase === 'DEBT_RESOLUTION' && room.pendingDebt) {
+  }
+
+  if (room.turnPhase === 'DEBT_RESOLUTION' && room.pendingDebt) {
     const debt = room.pendingDebt;
     const canPayNow = activePlayer.money >= debt.amount;
     const shortfall = Math.max(0, debt.amount - activePlayer.money);
@@ -1469,7 +1809,7 @@ function buildCenterCommandHubHtml(room) {
       : (debt.creditor ? `@${debt.creditor}` : 'the Bank');
 
     const quickPropsHtml = debtorProps.length > 0 ? `
-      <div class="text-left max-h-28 overflow-y-auto space-y-1 pr-1 bg-white/90 rounded border border-red-300 p-1.5">
+      <div class="text-left max-h-32 overflow-y-auto space-y-1 pr-1 bg-white/95 rounded border border-red-300 p-1.5">
         ${debtorProps.map(t => {
           const st = room.properties[t.id];
           const grp = GROUP_COLORS[t.group] || { hex: '#64748b' };
@@ -1480,7 +1820,7 @@ function buildCenterCommandHubHtml(room) {
           const mortVal = Math.floor(t.price / 2);
           const sellVal = t.houseCost ? Math.floor(t.houseCost / 2) : 0;
           return `
-            <div class="flex items-center justify-between gap-1.5 text-[11px] py-0.5 px-1 rounded hover:bg-slate-100">
+            <div class="flex items-center justify-between gap-1.5 text-[11px] py-1 px-1 rounded hover:bg-slate-100">
               <button type="button" data-inspect-tile="${t.id}" class="btn-debt-inspect flex items-center gap-1.5 min-w-0 text-left">
                 <span class="w-2.5 h-3.5 rounded-sm border border-black/40 shrink-0" style="background:${grp.hex}"></span>
                 <span class="font-bold text-slate-900 truncate">${t.name}</span>
@@ -1489,9 +1829,9 @@ function buildCenterCommandHubHtml(room) {
               </button>
               ${isMyTurn ? `
                 <div class="flex items-center gap-1 shrink-0">
-                  ${canSellH ? `<button type="button" data-tile="${t.id}" class="btn-debt-sell-house px-1.5 py-0.5 rounded bg-amber-600 hover:bg-amber-500 text-white font-bold text-[10px]">-🏠 +$${sellVal}</button>` : ''}
-                  ${canMort ? `<button type="button" data-tile="${t.id}" class="btn-debt-mortgage px-1.5 py-0.5 rounded bg-slate-700 hover:bg-slate-600 text-white font-bold text-[10px]">Mort +$${mortVal}</button>` : ''}
-                  ${canTradeThis ? `<button type="button" data-tile="${t.id}" class="btn-debt-trade-prop px-1.5 py-0.5 rounded bg-sky-600 hover:bg-sky-500 text-white font-bold text-[10px]">Sell/Trade</button>` : ''}
+                  ${canSellH ? `<button type="button" data-tile="${t.id}" class="btn-debt-sell-house px-1.5 py-1 rounded bg-amber-600 hover:bg-amber-500 text-white font-bold text-[10px]">-🏠 +$${sellVal}</button>` : ''}
+                  ${canMort ? `<button type="button" data-tile="${t.id}" class="btn-debt-mortgage px-1.5 py-1 rounded bg-slate-700 hover:bg-slate-600 text-white font-bold text-[10px]">Mort +$${mortVal}</button>` : ''}
+                  ${canTradeThis ? `<button type="button" data-tile="${t.id}" class="btn-debt-trade-prop px-1.5 py-1 rounded bg-sky-600 hover:bg-sky-500 text-white font-bold text-[10px]">Sell/Trade</button>` : ''}
                 </div>
               ` : ''}
             </div>
@@ -1502,8 +1842,8 @@ function buildCenterCommandHubHtml(room) {
 
     const hasAssetsLeft = liquidVal > 0 || debtorProps.length > 0 || (activePlayer.jailFreeCards || 0) > 0;
 
-    phaseActionsHtml = `
-      <div class="bg-red-100 border-2 border-red-600 rounded-lg p-2.5 mt-1 text-center space-y-2 w-full max-w-md">
+    return `
+      <div class="bg-red-100 border-2 border-red-600 rounded-lg p-2.5 mt-1 text-center space-y-2 w-full max-w-md mx-auto">
         <div class="text-xs font-extrabold text-red-900">
           @${activePlayer.username} owes $${debt.amount} to ${creditorLabel} (${debt.reason})
         </div>
@@ -1517,82 +1857,164 @@ function buildCenterCommandHubHtml(room) {
         ${quickPropsHtml}
         ${isMyTurn ? `
           <div class="flex flex-wrap items-center justify-center gap-1.5 pt-1">
-            <button id="btnPayPendingDebt" ${!canPayNow ? 'disabled' : ''} class="px-3.5 py-1.5 rounded bg-emerald-700 hover:bg-emerald-600 disabled:opacity-40 text-white font-bold text-xs shadow">
+            <button type="button" data-hub-action="pay-debt" ${!canPayNow ? 'disabled' : ''} class="px-3.5 py-2 rounded bg-emerald-700 hover:bg-emerald-600 disabled:opacity-40 text-white font-bold text-xs shadow">
               Pay $${debt.amount}
             </button>
-            <button id="btnDebtOpenTrade" class="px-3 py-1.5 rounded bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs shadow">
+            <button type="button" data-hub-action="debt-trade" class="px-3 py-2 rounded bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs shadow">
               Trade with Players
             </button>
-            <button id="btnDeclareBankruptcy" class="px-3 py-1.5 rounded ${confirmBankruptcyArmed ? 'bg-red-900 ring-2 ring-red-400' : 'bg-red-700 hover:bg-red-600'} text-white font-bold text-xs">
+            <button type="button" data-hub-action="bankrupt" class="px-3 py-2 rounded ${confirmBankruptcyArmed ? 'bg-red-900 ring-2 ring-red-400' : 'bg-red-700 hover:bg-red-600'} text-white font-bold text-xs">
               ${confirmBankruptcyArmed && hasAssetsLeft ? 'Confirm Bankruptcy?' : 'Declare Bankruptcy'}
             </button>
           </div>
         ` : `<div class="text-[11px] font-bold text-red-800">Waiting for @${activePlayer.username} to raise funds or declare bankruptcy...</div>`}
       </div>
     `;
-  } else if (!isMyTurn) {
-    phaseActionsHtml = `
-      <div class="px-5 py-2.5 mt-2 rounded-lg bg-slate-800 border-2 border-slate-700 shadow-inner text-center">
+  }
+
+  if (!isMyTurn) {
+    return `
+      <div class="px-5 py-2.5 mt-1 rounded-lg bg-slate-900 border-2 border-slate-700 shadow-inner text-center w-full">
         <span class="text-amber-400 font-bold text-sm animate-pulse">Waiting for @${activePlayer.username} to move...</span>
       </div>
     `;
-  } else {
-    if (room.turnPhase === 'PRE_ROLL') {
-      if (activePlayer.inJail) {
-        phaseActionsHtml = `
-          <div class="flex flex-wrap items-center justify-center gap-2 mt-2">
-            <button id="btnRollDice" class="px-4 py-2 rounded-lg bg-emerald-700 hover:bg-emerald-600 text-white font-bold text-xs shadow">
-              Roll for Doubles (${(activePlayer.jailTurns || 0) + 1}/3)
-            </button>
-            <button id="btnPayBail" ${activePlayer.money < 50 ? 'disabled' : ''} class="px-3.5 py-2 rounded-lg bg-amber-600 hover:bg-amber-500 disabled:opacity-40 text-white font-bold text-xs">
-              Pay $50 Bail
-            </button>
-            ${(activePlayer.jailFreeCards || 0) > 0 ? `
-              <button id="btnUseJailCard" class="px-3.5 py-2 rounded-lg bg-blue-700 hover:bg-blue-600 text-white font-bold text-xs">
-                Use Jail Free Card
-              </button>
-            ` : ''}
-          </div>
-        `;
-      } else {
-        phaseActionsHtml = `
-          <button id="btnRollDice" class="px-7 py-2.5 mt-2 rounded-lg bg-red-600 hover:bg-red-500 text-white font-bold text-sm shadow-md transition flex items-center gap-2">
-            <i class="fa-solid fa-dice"></i> Roll Dice
+  }
+
+  if (room.turnPhase === 'PRE_ROLL') {
+    if (activePlayer.inJail) {
+      return `
+        <div class="flex flex-wrap items-center justify-center gap-2 mt-1 w-full">
+          <button type="button" data-hub-action="roll" class="flex-1 min-w-[140px] px-4 py-2.5 rounded-lg bg-emerald-700 hover:bg-emerald-600 text-white font-bold text-xs shadow">
+            Roll for Doubles (${(activePlayer.jailTurns || 0) + 1}/3)
           </button>
-        `;
-      }
-    } else if (room.turnPhase === 'BUY_DECISION') {
-      const canAfford = activePlayer.money >= (currentTile.price || 0);
-      phaseActionsHtml = `
-        <div class="flex flex-col items-center gap-2 mt-2">
-          <div class="text-xs font-bold text-slate-800">Unowned Property: <span>${currentTile.name} ($${currentTile.price})</span></div>
-          <div class="flex flex-wrap items-center justify-center gap-2">
-            <button id="btnBuyProperty" ${!canAfford ? 'disabled' : ''} class="px-5 py-2 rounded-lg bg-emerald-700 hover:bg-emerald-600 disabled:opacity-40 text-white font-bold text-xs shadow">
-              Buy for $${currentTile.price}
+          <button type="button" data-hub-action="pay-bail" ${activePlayer.money < 50 ? 'disabled' : ''} class="px-3.5 py-2.5 rounded-lg bg-amber-600 hover:bg-amber-500 disabled:opacity-40 text-white font-bold text-xs">
+            Pay $50 Bail
+          </button>
+          ${(activePlayer.jailFreeCards || 0) > 0 ? `
+            <button type="button" data-hub-action="use-jail-card" class="px-3.5 py-2.5 rounded-lg bg-blue-700 hover:bg-blue-600 text-white font-bold text-xs">
+              Use Jail Free Card
             </button>
-            <button id="btnStartAuction" class="px-4 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-white font-bold text-xs">
-              Auction
-            </button>
-          </div>
-        </div>
-      `;
-    } else if (room.turnPhase === 'POST_ROLL') {
-      const rolledDoubles = d1 === d2 && !activePlayer.inJail && room.doublesCount > 0;
-      phaseActionsHtml = `
-        <div class="flex flex-wrap items-center justify-center gap-2.5 mt-2">
-          ${rolledDoubles ? `
-            <button id="btnRollDice" class="px-6 py-2 rounded-lg bg-emerald-700 hover:bg-emerald-600 text-white font-bold text-xs shadow">
-              Rolled Doubles! Roll Again
-            </button>
-          ` : `
-            <button id="btnEndTurn" class="px-6 py-2 rounded-lg bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs shadow">
-              End Turn <i class="fa-solid fa-forward-step ml-1"></i>
-            </button>
-          `}
+          ` : ''}
         </div>
       `;
     }
+    return `
+      <button type="button" data-hub-action="roll" class="${isMobileCard ? 'w-full py-3 text-base' : 'px-7 py-2.5 text-sm'} mt-1 rounded-xl bg-red-600 hover:bg-red-500 text-white font-extrabold shadow-md transition flex items-center justify-center gap-2">
+        <i class="fa-solid fa-dice"></i> Roll Dice
+      </button>
+    `;
   }
+
+  if (room.turnPhase === 'BUY_DECISION') {
+    const canAfford = activePlayer.money >= (currentTile.price || 0);
+    return `
+      <div class="flex flex-col items-center gap-2 mt-1 w-full">
+        <div class="text-xs font-bold ${textTone}">Unowned Property: <span>${currentTile.name} ($${currentTile.price})</span></div>
+        <div class="flex flex-wrap items-center justify-center gap-2 w-full">
+          <button type="button" data-hub-action="buy" ${!canAfford ? 'disabled' : ''} class="${isMobileCard ? 'flex-1 py-2.5' : 'px-5 py-2'} rounded-lg bg-emerald-700 hover:bg-emerald-600 disabled:opacity-40 text-white font-bold text-xs shadow">
+            Buy for $${currentTile.price}
+          </button>
+          <button type="button" data-hub-action="auction" class="${isMobileCard ? 'flex-1 py-2.5' : 'px-4 py-2'} rounded-lg bg-slate-700 hover:bg-slate-600 text-white font-bold text-xs border border-slate-500">
+            Auction
+          </button>
+        </div>
+      </div>
+    `;
+  }
+
+  if (room.turnPhase === 'POST_ROLL') {
+    const rolledDoubles = d1 === d2 && !activePlayer.inJail && room.doublesCount > 0;
+    return `
+      <div class="flex flex-wrap items-center justify-center gap-2.5 mt-1 w-full">
+        ${rolledDoubles ? `
+          <button type="button" data-hub-action="roll" class="${isMobileCard ? 'w-full py-3 text-sm' : 'px-6 py-2 text-xs'} rounded-xl bg-emerald-700 hover:bg-emerald-600 text-white font-extrabold shadow">
+            🎲 Rolled Doubles! Roll Again
+          </button>
+        ` : `
+          <button type="button" data-hub-action="end-turn" class="${isMobileCard ? 'w-full py-3 text-sm' : 'px-6 py-2 text-xs'} rounded-xl bg-slate-900 hover:bg-slate-700 border border-slate-600 text-white font-extrabold shadow">
+            End Turn <i class="fa-solid fa-forward-step ml-1"></i>
+          </button>
+        `}
+      </div>
+    `;
+  }
+
+  return '';
+}
+
+function buildCenterCommandHubHtml(room) {
+  const activePlayer = (room.players || [])[room.turnIndex || 0] || { username: 'unknown', position: 0, money: 0 };
+  const currentTile = BOARD_TILES[activePlayer.position || 0];
+  const d1 = room.lastDice ? room.lastDice[0] : 6;
+  const d2 = room.lastDice ? room.lastDice[1] : 6;
+  const chanceCount = Array.isArray(room.chanceDeck) ? room.chanceDeck.length : PLOT_TWIST_CARDS.length;
+  const chestCount = Array.isArray(room.chestDeck) ? room.chestDeck.length : KARMA_VAULT_CARDS.length;
+
+  if (room.activeEndVote && Date.now() > room.activeEndVote.expiresAt) {
+    room.activeEndVote = null;
+  }
+
+  // On phones/tablets (< 1280px), keep the board center clean & iconic like real Monopoly mobile apps,
+  // while placing full thumb-friendly controls in #mobileActionHub directly underneath!
+  if (!isDesktopViewport()) {
+    if (room.status === 'finished') {
+      return `
+        <div class="board-center items-center justify-center text-center">
+          <div class="text-3xl mb-1">🏆</div>
+          <div class="px-3 py-1 rounded bg-red-600 border-2 border-white text-white font-extrabold text-sm tracking-widest shadow">GAME OVER</div>
+          <div class="text-xs font-extrabold text-emerald-900 mt-1.5 px-2">${room.winnerName || 'Final Leaderboard Below'}</div>
+        </div>
+      `;
+    }
+
+    return `
+      <div class="board-center items-center justify-between text-center">
+        <div class="w-full flex items-center justify-between gap-1.5">
+          <div class="bg-amber-50 border border-slate-800 rounded px-1.5 py-1 flex items-center gap-1 shadow-sm">
+            <span class="text-xs">❓</span>
+            <span class="text-[9px] font-extrabold text-slate-900">${chanceCount}</span>
+          </div>
+          <div class="px-2.5 py-0.5 rounded bg-red-600 border border-white shadow text-white font-extrabold text-xs tracking-wider">
+            COPYPOLY
+          </div>
+          <div class="bg-sky-50 border border-slate-800 rounded px-1.5 py-1 flex items-center gap-1 shadow-sm">
+            <span class="text-[9px] font-extrabold text-slate-900">${chestCount}</span>
+            <span class="text-xs">📦</span>
+          </div>
+        </div>
+
+        <div class="flex flex-col items-center justify-center gap-1.5">
+          <div class="flex items-center gap-2.5">
+            <div class="w-9 h-9 sm:w-12 sm:h-12 rounded-lg bg-white text-slate-900 font-extrabold text-lg sm:text-2xl flex items-center justify-center shadow border-2 border-slate-900 ${isRollingAnim ? 'dice-rolling' : ''}">
+              ${d1}
+            </div>
+            <div class="w-9 h-9 sm:w-12 sm:h-12 rounded-lg bg-white text-slate-900 font-extrabold text-lg sm:text-2xl flex items-center justify-center shadow border-2 border-slate-900 ${isRollingAnim ? 'dice-rolling' : ''}">
+              ${d2}
+            </div>
+          </div>
+          <div class="flex items-center gap-1 px-2 py-0.5 rounded-full bg-white/90 border border-slate-700 shadow-sm max-w-full">
+            <span class="w-4 h-4 rounded-full flex items-center justify-center text-[10px] border border-black shrink-0" style="background:${activePlayer.color || '#fff'}">${activePlayer.emoji || '👤'}</span>
+            <span class="text-[10px] font-extrabold text-slate-900 truncate">@${activePlayer.username}</span>
+          </div>
+        </div>
+
+        <div class="text-[9px] sm:text-[11px] font-bold text-slate-800 bg-white/80 px-2 py-0.5 rounded border border-slate-500 truncate max-w-full">
+          ${currentTile ? currentTile.name : 'GO'}
+        </div>
+      </div>
+    `;
+  }
+
+  // Desktop (>= 1280px) classic full board center command hub
+  if (room.status === 'finished') {
+    return `
+      <div class="board-center items-center justify-center p-3">
+        ${buildFinishedLeaderboardHtml(room)}
+      </div>
+    `;
+  }
+
+  const phaseActionsHtml = buildPhaseActionsHtml(room, activePlayer, currentTile, d1, d2, false);
 
   const voteActive = !!room.activeEndVote;
   const endBtnText = voteActive ? 'Vote in Progress...' : 'Vote to End Game';
@@ -1602,7 +2024,7 @@ function buildCenterCommandHubHtml(room) {
 
   const amIPlaying = myAccount && (room.players || []).some(p => p.username === myAccount.username && !p.bankrupt);
   const resignBtnHtml = amIPlaying
-    ? `<button id="btnOpenResign" class="px-2 py-1.5 rounded font-bold text-[9px] uppercase border bg-red-50 hover:bg-red-100 border-red-300 text-red-800 transition shadow-sm" title="Resign and leave the game">Resign</button>`
+    ? `<button type="button" data-hub-action="open-resign" class="px-2 py-1.5 rounded font-bold text-[9px] uppercase border bg-red-50 hover:bg-red-100 border-red-300 text-red-800 transition shadow-sm" title="Resign and leave the game">Resign</button>`
     : '';
 
   return `
@@ -1613,7 +2035,7 @@ function buildCenterCommandHubHtml(room) {
           <div class="w-8 h-10 rounded bg-amber-400 border border-slate-900 flex items-center justify-center font-bold text-base">❓</div>
           <div class="leading-tight">
             <div class="text-xs font-extrabold text-slate-900 uppercase">Chance</div>
-            <div class="text-[10px] text-slate-600">Plot Twist Deck</div>
+            <div class="text-[10px] text-slate-600">${chanceCount} cards in deck</div>
           </div>
         </div>
 
@@ -1624,7 +2046,7 @@ function buildCenterCommandHubHtml(room) {
         <div class="flex-1 bg-sky-50 border-2 border-slate-800 rounded-lg p-2 flex items-center justify-end gap-2 text-right shadow-sm">
           <div class="leading-tight">
             <div class="text-xs font-extrabold text-slate-900 uppercase">Community</div>
-            <div class="text-[10px] text-slate-600">Chest Deck</div>
+            <div class="text-[10px] text-slate-600">${chestCount} cards in deck</div>
           </div>
           <div class="w-8 h-10 rounded bg-sky-400 border border-slate-900 flex items-center justify-center font-bold text-base">📦</div>
         </div>
@@ -1640,10 +2062,10 @@ function buildCenterCommandHubHtml(room) {
         </div>
 
         <div class="flex items-center gap-4 my-1.5">
-          <div id="dieBox1" class="w-12 h-12 sm:w-14 sm:h-14 rounded-xl bg-white text-slate-900 font-extrabold text-2xl flex items-center justify-center shadow-md border-2 border-slate-900 ${isRollingAnim ? 'dice-rolling' : ''}">
+          <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-xl bg-white text-slate-900 font-extrabold text-2xl flex items-center justify-center shadow-md border-2 border-slate-900 ${isRollingAnim ? 'dice-rolling' : ''}">
             ${d1}
           </div>
-          <div id="dieBox2" class="w-12 h-12 sm:w-14 sm:h-14 rounded-xl bg-white text-slate-900 font-extrabold text-2xl flex items-center justify-center shadow-md border-2 border-slate-900 ${isRollingAnim ? 'dice-rolling' : ''}">
+          <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-xl bg-white text-slate-900 font-extrabold text-2xl flex items-center justify-center shadow-md border-2 border-slate-900 ${isRollingAnim ? 'dice-rolling' : ''}">
             ${d2}
           </div>
         </div>
@@ -1666,7 +2088,7 @@ function buildCenterCommandHubHtml(room) {
       <!-- Bottom Quick Bar -->
       <div class="flex items-center justify-between gap-1.5 bg-white/90 border-2 border-slate-800 rounded-lg px-2 py-1.5">
         <div class="flex gap-1.5 shrink-0">
-          <button id="btnVoteEndGame" ${voteActive ? 'disabled' : ''} class="px-2 py-1.5 rounded font-bold text-[9px] uppercase border transition ${endBtnClass}" title="End the game and calculate final Net Worth">
+          <button type="button" data-hub-action="vote-end" ${voteActive ? 'disabled' : ''} class="px-2 py-1.5 rounded font-bold text-[9px] uppercase border transition ${endBtnClass}" title="End the game and calculate final Net Worth">
             ${endBtnText}
           </button>
           ${resignBtnHtml}
@@ -1676,11 +2098,11 @@ function buildCenterCommandHubHtml(room) {
         </div>
         <div class="flex items-center gap-1.5 shrink-0">
           ${room.activeTrade ? `
-            <button id="btnCenterShowActiveTrade" class="px-2 py-1.5 rounded bg-sky-600 hover:bg-sky-500 text-white font-bold text-[10px] uppercase transition whitespace-nowrap shadow-sm">
+            <button type="button" data-hub-action="show-trade" class="px-2 py-1.5 rounded bg-sky-600 hover:bg-sky-500 text-white font-bold text-[10px] uppercase transition whitespace-nowrap shadow-sm">
               Pending Trade
             </button>
           ` : ''}
-          <button id="btnCenterProposeTrade" class="px-3 py-1.5 rounded bg-amber-50 hover:bg-amber-100 border border-amber-500 text-amber-900 font-bold text-[10px] uppercase transition shadow-sm">
+          <button type="button" data-hub-action="open-trade" class="px-3 py-1.5 rounded bg-amber-50 hover:bg-amber-100 border border-amber-500 text-amber-900 font-bold text-[10px] uppercase transition shadow-sm">
             Trade Hub
           </button>
         </div>
@@ -1689,98 +2111,160 @@ function buildCenterCommandHubHtml(room) {
   `;
 }
 
-function bindCenterHubEvents(room) {
-  const btnRoll = document.getElementById('btnRollDice');
-  if (btnRoll) btnRoll.addEventListener('click', () => executeDiceRoll(room));
+function renderMobileActionHub(room) {
+  const hubEl = document.getElementById('mobileActionHub');
+  if (!hubEl) return;
 
-  const btnBail = document.getElementById('btnPayBail');
-  if (btnBail) btnBail.addEventListener('click', () => executePayJailBail(room));
-
-  const btnJailCard = document.getElementById('btnUseJailCard');
-  if (btnJailCard) btnJailCard.addEventListener('click', () => executeUseJailCard(room));
-
-  const btnBuy = document.getElementById('btnBuyProperty');
-  if (btnBuy) btnBuy.addEventListener('click', () => executeBuyProperty(room));
-
-  const btnAuction = document.getElementById('btnStartAuction');
-  if (btnAuction) btnAuction.addEventListener('click', () => executeStartAuction(room));
-
-  const btnShowAuc = document.getElementById('btnShowAuctionPanel');
-  if (btnShowAuc) btnShowAuc.addEventListener('click', () => setAuctionMinimized(false));
-
-  const btnEnd = document.getElementById('btnEndTurn');
-  if (btnEnd) btnEnd.addEventListener('click', () => executeEndTurn(room));
-
-  const btnPayDebt = document.getElementById('btnPayPendingDebt');
-  if (btnPayDebt) btnPayDebt.addEventListener('click', () => executePayPendingDebt(room));
-
-  const btnDebtTrade = document.getElementById('btnDebtOpenTrade');
-  if (btnDebtTrade) {
-    btnDebtTrade.addEventListener('click', () => {
-      const debtor = room.players[room.turnIndex];
-      openTradeHubModal(room, null, { fromUser: debtor?.username });
-    });
+  if (isDesktopViewport()) {
+    hubEl.innerHTML = '';
+    return;
   }
 
-  document.querySelectorAll('.btn-debt-inspect').forEach(btn => {
+  if (room.status === 'finished') {
+    hubEl.innerHTML = buildFinishedLeaderboardHtml(room);
+    return;
+  }
+
+  const activePlayer = (room.players || [])[room.turnIndex || 0] || { username: 'unknown', position: 0, money: 0 };
+  const currentTile = BOARD_TILES[activePlayer.position || 0];
+  const d1 = room.lastDice ? room.lastDice[0] : 6;
+  const d2 = room.lastDice ? room.lastDice[1] : 6;
+
+  const phaseActionsHtml = buildPhaseActionsHtml(room, activePlayer, currentTile, d1, d2, true);
+  const voteActive = !!room.activeEndVote;
+  const amIPlaying = myAccount && (room.players || []).some(p => p.username === myAccount.username && !p.bankrupt);
+
+  hubEl.innerHTML = `
+    <div class="bg-slate-800 border-2 border-slate-700 rounded-xl p-3 shadow-lg space-y-2.5">
+      <div class="flex items-center justify-between gap-2 pb-2 border-b border-slate-700">
+        <div class="flex items-center gap-2 min-w-0">
+          <span class="w-7 h-7 rounded-full flex items-center justify-center text-sm border-2 shrink-0" style="background:${activePlayer.color || '#fff'}30; border-color:${activePlayer.color || '#fff'}">
+            ${activePlayer.emoji || '👤'}
+          </span>
+          <div class="min-w-0 leading-tight">
+            <div class="text-xs font-extrabold text-white truncate">
+              ${activePlayer.displayName || activePlayer.username}
+              <span class="text-emerald-400 font-semibold">@${activePlayer.username}</span>
+            </div>
+            <div class="text-[11px] text-slate-300 truncate">
+              On <strong class="text-white">${currentTile ? currentTile.name : 'GO'}</strong>
+              ${activePlayer.inJail ? '<span class="text-red-400 font-bold ml-1">(In Jail)</span>' : ''}
+            </div>
+          </div>
+        </div>
+        <div class="text-right shrink-0">
+          <div class="text-sm font-extrabold ${(activePlayer.money || 0) < 100 ? 'text-red-400' : 'text-emerald-400'}">$${activePlayer.money || 0}</div>
+          <div class="text-[10px] text-slate-400">Turn #${room.turnNumber || 1}</div>
+        </div>
+      </div>
+
+      ${phaseActionsHtml}
+
+      ${room.lastCard ? `
+        <div class="px-3 py-2 rounded-lg bg-amber-950/60 border border-amber-500/70 text-center">
+          <div class="text-[11px] uppercase text-amber-300 font-bold">${room.lastCard.deck}: ${room.lastCard.title}</div>
+          <div class="text-xs text-amber-100 mt-0.5">${room.lastCard.desc}</div>
+        </div>
+      ` : ''}
+
+      <div class="grid grid-cols-3 gap-1.5 pt-2 border-t border-slate-700">
+        <button type="button" data-hub-action="open-trade" class="py-2 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs shadow transition">
+          <i class="fa-solid fa-handshake mr-1"></i>Trade
+        </button>
+        <button type="button" data-hub-action="vote-end" ${voteActive ? 'disabled' : ''} class="py-2 rounded-lg bg-slate-700 hover:bg-slate-600 disabled:opacity-50 text-slate-100 font-bold text-xs transition">
+          ${voteActive ? 'Voting...' : 'End Vote'}
+        </button>
+        ${amIPlaying ? `
+          <button type="button" data-hub-action="open-resign" class="py-2 rounded-lg bg-red-600/20 hover:bg-red-600/35 border border-red-500/40 text-red-300 font-bold text-xs transition">
+            Resign
+          </button>
+        ` : `
+          <button type="button" data-hub-action="show-trade" ${!room.activeTrade ? 'disabled' : ''} class="py-2 rounded-lg bg-sky-600/30 disabled:opacity-30 text-sky-200 font-bold text-xs transition">
+            Offer
+          </button>
+        `}
+      </div>
+      ${room.activeTrade ? `
+        <button type="button" data-hub-action="show-trade" class="w-full py-2 rounded-lg bg-sky-600 hover:bg-sky-500 text-white font-bold text-xs shadow transition">
+          <i class="fa-solid fa-bell mr-1"></i>View Pending Trade Offer
+        </button>
+      ` : ''}
+    </div>
+  `;
+
+  bindHubActionEvents(hubEl, room);
+}
+
+function bindHubActionEvents(containerEl, room) {
+  if (!containerEl) return;
+  const getLatest = () => allRoomsMap[currentRoomId] || room;
+
+  containerEl.querySelectorAll('[data-hub-action]').forEach(btn => {
     btn.addEventListener('click', () => {
-      const latestRoom = allRoomsMap[currentRoomId] || room;
-      selectedInspectTileId = parseInt(btn.dataset.inspectTile, 10);
-      renderMonopolyGrid(latestRoom);
-      renderDeedInspector(latestRoom, selectedInspectTileId);
-    });
-  });
-
-  document.querySelectorAll('.btn-debt-sell-house').forEach(btn => {
-    btn.addEventListener('click', () => handleSellHouse(allRoomsMap[currentRoomId] || room, parseInt(btn.dataset.tile, 10)));
-  });
-
-  document.querySelectorAll('.btn-debt-mortgage').forEach(btn => {
-    btn.addEventListener('click', () => handleToggleMortgage(allRoomsMap[currentRoomId] || room, parseInt(btn.dataset.tile, 10)));
-  });
-
-  document.querySelectorAll('.btn-debt-trade-prop').forEach(btn => {
-    btn.addEventListener('click', () => {
-      const latestRoom = allRoomsMap[currentRoomId] || room;
-      const tileId = parseInt(btn.dataset.tile, 10);
-      const debtor = latestRoom.players[latestRoom.turnIndex];
-      openTradeHubModal(latestRoom, null, { fromUser: debtor?.username, preselectOfferPropId: tileId });
-    });
-  });
-
-  const btnBankrupt = document.getElementById('btnDeclareBankruptcy');
-  if (btnBankrupt) {
-    btnBankrupt.addEventListener('click', () => {
-      const latestRoom = allRoomsMap[currentRoomId] || room;
-      const activePlayer = latestRoom.players[latestRoom.turnIndex];
-      const hasAssets = activePlayer && (
-        getPlayerLiquidatableValue(latestRoom, activePlayer.username) > 0 ||
-        BOARD_TILES.some(t => (latestRoom.properties || {})[t.id]?.owner === activePlayer.username) ||
-        (activePlayer.jailFreeCards || 0) > 0
-      );
-      if (hasAssets && !confirmBankruptcyArmed) {
-        confirmBankruptcyArmed = true;
-        showToast('You still have properties or houses you can mortgage or trade! Click "Confirm Bankruptcy?" again to forfeit.', 'amber');
-        renderMonopolyGrid(latestRoom);
-        return;
+      const latest = getLatest();
+      const action = btn.dataset.hubAction;
+      if (action === 'roll') executeDiceRoll(latest);
+      else if (action === 'pay-bail') executePayJailBail(latest);
+      else if (action === 'use-jail-card') executeUseJailCard(latest);
+      else if (action === 'buy') executeBuyProperty(latest);
+      else if (action === 'auction') executeStartAuction(latest);
+      else if (action === 'show-auction') setAuctionMinimized(false);
+      else if (action === 'end-turn') executeEndTurn(latest);
+      else if (action === 'pay-debt') executePayPendingDebt(latest);
+      else if (action === 'debt-trade') {
+        const debtor = latest.players[latest.turnIndex];
+        openTradeHubModal(latest, null, { fromUser: debtor?.username });
+      } else if (action === 'bankrupt') {
+        const activePlayer = latest.players[latest.turnIndex];
+        const hasAssets = activePlayer && (
+          getPlayerLiquidatableValue(latest, activePlayer.username) > 0 ||
+          BOARD_TILES.some(t => (latest.properties || {})[t.id]?.owner === activePlayer.username) ||
+          (activePlayer.jailFreeCards || 0) > 0
+        );
+        if (hasAssets && !confirmBankruptcyArmed) {
+          confirmBankruptcyArmed = true;
+          showToast('You still have properties or houses you can mortgage or trade! Click "Confirm Bankruptcy?" again to forfeit.', 'amber');
+          renderMonopolyGrid(latest);
+          renderMobileActionHub(latest);
+          return;
+        }
+        executeDeclareBankruptcy(latest);
+      } else if (action === 'show-trade') setIncomingTradeMinimized(false);
+      else if (action === 'open-trade') openTradeHubModal(latest);
+      else if (action === 'vote-end') executeVoteEndGame(latest);
+      else if (action === 'open-resign') {
+        const modal = document.getElementById('modalResignConfirm');
+        if (modal) modal.classList.remove('hidden');
       }
-      executeDeclareBankruptcy(latestRoom);
     });
-  }
+  });
 
-  const btnShowTrade = document.getElementById('btnCenterShowActiveTrade');
-  if (btnShowTrade) btnShowTrade.addEventListener('click', () => setIncomingTradeMinimized(false));
+  containerEl.querySelectorAll('.btn-debt-inspect').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const latest = getLatest();
+      selectedInspectTileId = parseInt(btn.dataset.inspectTile, 10);
+      renderMonopolyGrid(latest);
+      renderMobileSelectedTileBar(latest);
+      renderDeedInspector(latest, selectedInspectTileId);
+      if (!isDesktopViewport()) setMobileActiveTab('deed');
+    });
+  });
 
-  const btnTrade = document.getElementById('btnCenterProposeTrade');
-  if (btnTrade) btnTrade.addEventListener('click', () => openTradeHubModal(allRoomsMap[currentRoomId] || room));
+  containerEl.querySelectorAll('.btn-debt-sell-house').forEach(btn => {
+    btn.addEventListener('click', () => handleSellHouse(getLatest(), parseInt(btn.dataset.tile, 10)));
+  });
 
-  const btnVoteEnd = document.getElementById('btnVoteEndGame');
-  if (btnVoteEnd) btnVoteEnd.addEventListener('click', () => executeVoteEndGame(allRoomsMap[currentRoomId] || room));
+  containerEl.querySelectorAll('.btn-debt-mortgage').forEach(btn => {
+    btn.addEventListener('click', () => handleToggleMortgage(getLatest(), parseInt(btn.dataset.tile, 10)));
+  });
 
-  const btnResign = document.getElementById('btnOpenResign');
-  if (btnResign) btnResign.addEventListener('click', () => {
-    const modal = document.getElementById('modalResignConfirm');
-    if (modal) modal.classList.remove('hidden');
+  containerEl.querySelectorAll('.btn-debt-trade-prop').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const latest = getLatest();
+      const tileId = parseInt(btn.dataset.tile, 10);
+      const debtor = latest.players[latest.turnIndex];
+      openTradeHubModal(latest, null, { fromUser: debtor?.username, preselectOfferPropId: tileId });
+    });
   });
 }
 
@@ -1958,15 +2442,19 @@ async function resolveLandingOnTile(room, player) {
   }
 
   if (tile.type === 'chance' || tile.type === 'chest') {
-    const isChance = tile.type === 'chance';
-    const deck = isChance ? PLOT_TWIST_CARDS : KARMA_VAULT_CARDS;
-    const card = deck[Math.floor(Math.random() * deck.length)];
-    room.lastCard = { deck: isChance ? 'Chance' : 'Community Chest', title: card.title, desc: card.desc };
+    const deckType = tile.type === 'chance' ? 'chance' : 'chest';
+    const deckLabel = deckType === 'chance' ? 'Chance' : 'Community Chest';
+    const { card } = drawCardFromDeck(room, deckType);
+    if (!card) {
+      room.turnPhase = 'POST_ROLL';
+      return;
+    }
+    room.lastCard = { deck: deckLabel, title: card.title, desc: card.desc };
     room.logs.unshift({
       time: Date.now(),
-      text: `@${player.username} drew ${room.lastCard.deck}: "${card.title}" — ${card.desc}`
+      text: `@${player.username} drew ${deckLabel}: "${card.title}" — ${card.desc}`
     });
-    await applyDeckCardEffect(room, player, card);
+    await applyDeckCardEffect(room, player, card, deckType);
     return;
   }
 
@@ -1991,7 +2479,7 @@ async function resolveLandingOnTile(room, player) {
   }
 }
 
-async function applyDeckCardEffect(room, player, card) {
+async function applyDeckCardEffect(room, player, card, deckType = 'chance') {
   if (card.action === 'move') {
     const oldPos = player.position;
     if (card.target < oldPos) {
@@ -2011,7 +2499,16 @@ async function applyDeckCardEffect(room, player, card) {
   } else if (card.action === 'gotojail') {
     sendPlayerToSlammer(room, player, card.title);
   } else if (card.action === 'jailcard') {
-    player.jailFreeCards = (player.jailFreeCards || 0) + 1;
+    if (!Array.isArray(player.jailFreeDecks)) player.jailFreeDecks = [];
+    if (!player.jailFreeDecks.includes(deckType)) {
+      player.jailFreeDecks.push(deckType);
+    }
+    player.jailFreeCards = player.jailFreeDecks.length;
+    const deckName = deckType === 'chance' ? 'Chance' : 'Community Chest';
+    room.logs.unshift({
+      time: Date.now(),
+      text: `🎫 @${player.username} kept the ${deckName} Get Out of Jail Free card (out of deck until used).`
+    });
     playSfx('buy');
     room.turnPhase = 'POST_ROLL';
   } else if (card.action === 'cash') {
@@ -2127,14 +2624,23 @@ async function executePayJailBail(room) {
 
 async function executeUseJailCard(room) {
   const player = room.players[room.turnIndex];
+  ensureDecksInitialized(room);
   if (!player || !player.inJail || (player.jailFreeCards || 0) <= 0) return;
-  player.jailFreeCards -= 1;
+
+  if (!Array.isArray(player.jailFreeDecks)) player.jailFreeDecks = [];
+  const returnedDeckType = player.jailFreeDecks.shift() || 'chance';
+  player.jailFreeCards = player.jailFreeDecks.length;
   player.inJail = false;
   player.jailTurns = 0;
+
+  // Return the card to the bottom of its original deck so it can be drawn again
+  returnJailCardToDeckBottom(room, returnedDeckType);
+
+  const deckLabel = returnedDeckType === 'chance' ? 'Chance' : 'Community Chest';
   playSfx('buy');
   room.logs.unshift({
     time: Date.now(),
-    text: `@${player.username} used a Get Out of Jail Free card.`
+    text: `🎫 @${player.username} used a Get Out of Jail Free card (returned to bottom of ${deckLabel} deck).`
   });
   await saveRoomState(room);
 }
@@ -2277,7 +2783,11 @@ async function executeDeclareBankruptcy(room) {
       }
     });
     creditor.money += Math.max(0, player.money) + houseLiquidation;
-    creditor.jailFreeCards = (creditor.jailFreeCards || 0) + (player.jailFreeCards || 0);
+    if (!Array.isArray(creditor.jailFreeDecks)) creditor.jailFreeDecks = [];
+    (player.jailFreeDecks || []).forEach(src => {
+      if (!creditor.jailFreeDecks.includes(src)) creditor.jailFreeDecks.push(src);
+    });
+    creditor.jailFreeCards = creditor.jailFreeDecks.length;
     room.logs.unshift({
       time: Date.now(),
       text: `@${player.username} declared bankruptcy to @${creditor.username}${houseLiquidation > 0 ? ` (+$${houseLiquidation} from liquidated buildings)` : ''}.`
@@ -2286,6 +2796,8 @@ async function executeDeclareBankruptcy(room) {
     Object.entries(room.properties).forEach(([tid, st]) => {
       if (st.owner === player.username) delete room.properties[tid];
     });
+    // Return any held Get Out of Jail Free cards to the bottom of their decks
+    (player.jailFreeDecks || []).forEach(src => returnJailCardToDeckBottom(room, src));
     room.logs.unshift({
       time: Date.now(),
       text: `@${player.username} declared bankruptcy to the Bank. Their properties returned to the Bank.`
@@ -2293,6 +2805,7 @@ async function executeDeclareBankruptcy(room) {
   }
 
   player.money = 0;
+  player.jailFreeDecks = [];
   player.jailFreeCards = 0;
   room.pendingDebt = null;
   room.turnPhase = 'POST_ROLL';
@@ -2550,7 +3063,9 @@ function renderPlayerRoster(room) {
       const latestRoom = allRoomsMap[currentRoomId] || room;
       selectedInspectTileId = parseInt(btn.dataset.tile, 10);
       renderMonopolyGrid(latestRoom);
+      renderMobileSelectedTileBar(latestRoom);
       renderDeedInspector(latestRoom, selectedInspectTileId);
+      if (!isDesktopViewport()) setMobileActiveTab('deed');
     });
   });
 
@@ -2712,7 +3227,9 @@ function renderPortfolioSidebar(room) {
       const latestRoom = allRoomsMap[currentRoomId] || room;
       selectedInspectTileId = parseInt(el.dataset.tile, 10);
       renderMonopolyGrid(latestRoom);
+      renderMobileSelectedTileBar(latestRoom);
       renderDeedInspector(latestRoom, selectedInspectTileId);
+      if (!isDesktopViewport()) setMobileActiveTab('deed');
     });
   });
 
@@ -3193,8 +3710,13 @@ async function executeAcceptActiveTrade(room) {
   fromP.money = fromP.money - (tr.offerCash || 0) + (tr.requestCash || 0);
   toP.money = toP.money - (tr.requestCash || 0) + (tr.offerCash || 0);
 
-  fromP.jailFreeCards = (fromP.jailFreeCards || 0) - (tr.offerCards || 0) + (tr.requestCards || 0);
-  toP.jailFreeCards = (toP.jailFreeCards || 0) - (tr.requestCards || 0) + (tr.offerCards || 0);
+  ensureDecksInitialized(room);
+  const movedFromTo = (fromP.jailFreeDecks || []).splice(0, tr.offerCards || 0);
+  const movedToFrom = (toP.jailFreeDecks || []).splice(0, tr.requestCards || 0);
+  fromP.jailFreeDecks.push(...movedToFrom);
+  toP.jailFreeDecks.push(...movedFromTo);
+  fromP.jailFreeCards = fromP.jailFreeDecks.length;
+  toP.jailFreeCards = toP.jailFreeDecks.length;
 
   (tr.offerProps || []).forEach(tid => {
     room.properties[tid].owner = toP.username;
@@ -3284,7 +3806,12 @@ function syncTradeAndAuctionModals(room) {
         const latestRoom = allRoomsMap[currentRoomId] || room;
         selectedInspectTileId = parseInt(btn.dataset.tradeInspect, 10);
         renderMonopolyGrid(latestRoom);
+        renderMobileSelectedTileBar(latestRoom);
         renderDeedInspector(latestRoom, selectedInspectTileId);
+        if (!isDesktopViewport()) {
+          setIncomingTradeMinimized(true);
+          setMobileActiveTab('deed');
+        }
       });
     });
 
@@ -3666,6 +4193,8 @@ async function executeResign(room) {
 
   player.bankrupt = true;
   player.money = 0;
+  (player.jailFreeDecks || []).forEach(src => returnJailCardToDeckBottom(room, src));
+  player.jailFreeDecks = [];
   player.jailFreeCards = 0;
 
   // Cancel any pending trade involving the resigning player
@@ -3942,6 +4471,37 @@ window.addEventListener('DOMContentLoaded', async () => {
     if (e.key === 'Escape') {
       const th = document.getElementById('modalTradeHub');
       if (th && !th.classList.contains('hidden')) th.classList.add('hidden');
+    }
+  });
+
+  // Mobile bottom navigation tabs & board zoom controls
+  document.querySelectorAll('.mobile-tab-btn').forEach(btn => {
+    btn.addEventListener('click', () => setMobileActiveTab(btn.dataset.mobileTab));
+  });
+
+  const btnMobileBack = document.getElementById('btnMobileDeedBack');
+  if (btnMobileBack) {
+    btnMobileBack.addEventListener('click', () => setMobileActiveTab('board'));
+  }
+
+  const btnMobileZoom = document.getElementById('btnMobileBoardZoom');
+  if (btnMobileZoom) {
+    btnMobileZoom.addEventListener('click', () => {
+      toggleMobileBoardZoom(currentRoomId ? allRoomsMap[currentRoomId] : null);
+    });
+  }
+
+  window.addEventListener('resize', () => {
+    const nowDesktop = isDesktopViewport();
+    if (nowDesktop !== lastViewportIsDesktop) {
+      lastViewportIsDesktop = nowDesktop;
+      if (nowDesktop && mobileBoardZoomed) {
+        toggleMobileBoardZoom(null);
+      }
+      applyMobileTabLayout();
+      if (currentRoomId && allRoomsMap[currentRoomId]) {
+        renderFullBoardGame(allRoomsMap[currentRoomId]);
+      }
     }
   });
 

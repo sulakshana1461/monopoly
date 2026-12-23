@@ -8,6 +8,11 @@
 * {
   box-sizing: border-box;
   user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+input, select, textarea {
+  user-select: text;
 }
 
 body {
@@ -175,7 +180,115 @@ h1, h2, h3, .font-display, .font-mono-num {
 .floating-panel.minimized {
   max-width: 440px !important;
   align-self: flex-end;
-  margin-bottom: 8px;
+  margin-bottom: 64px;
+}
+
+@media (min-width: 1280px) {
+  .floating-panel.minimized {
+    margin-bottom: 8px;
+  }
+}
+
+.mobile-safe-bottom {
+  padding-bottom: max(0.375rem, env(safe-area-inset-bottom));
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Mobile Board Zoom & Pan Container */
+.board-viewport {
+  position: relative;
+}
+
+.board-viewport.zoomed {
+  display: block;
+  overflow: auto;
+  -webkit-overflow-scrolling: touch;
+  max-height: 58vh;
+  border-radius: 8px;
+  border: 2px solid #475569;
+  background: #0f172a;
+}
+
+.board-viewport.zoomed .monopoly-board {
+  width: 640px;
+  min-width: 640px;
+  max-width: none;
+}
+
+/* Responsive mobile board polish (< 768px) */
+@media (max-width: 767px) {
+  .monopoly-board {
+    border-width: 2.5px;
+    gap: 1px;
+  }
+
+  .board-center {
+    padding: 8px;
+  }
+
+  .board-tile {
+    padding: 1px;
+  }
+
+  .color-bar {
+    height: 9px;
+    border-bottom-width: 1px;
+  }
+
+  .tile-name {
+    font-size: 0.42rem;
+    line-height: 1.05;
+    padding: 1px 1px 0 1px;
+  }
+
+  .tile-price {
+    font-size: 0.38rem;
+  }
+
+  .tile-tokens {
+    min-height: 12px;
+    gap: 1px;
+  }
+
+  .player-token-pin {
+    width: 13px;
+    height: 13px;
+    font-size: 0.5rem;
+    border-width: 1px;
+  }
+
+  /* When zoomed in on phones, restore crisp readable tile sizes */
+  .board-viewport.zoomed .color-bar {
+    height: 13px;
+  }
+  .board-viewport.zoomed .tile-name {
+    font-size: 0.56rem;
+    line-height: 1.1;
+  }
+  .board-viewport.zoomed .tile-price {
+    font-size: 0.5rem;
+  }
+  .board-viewport.zoomed .player-token-pin {
+    width: 17px;
+    height: 17px;
+    font-size: 0.65rem;
+  }
+  .board-viewport.zoomed .board-center {
+    padding: 14px;
+  }
+}
+
+/* Also ensure floating modal bodies scroll nicely on short phone screens */
+#incomingTradeContent,
+#auctionContent {
+  overflow-y: auto;
 }
 
 .panel-drag-handle {
